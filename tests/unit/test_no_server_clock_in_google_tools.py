@@ -213,6 +213,10 @@ FORA_COM_MOTIVO = {
     # UTC aqui e a escolha certa — nome de objeto de storage precisa ser estavel
     # e comparavel entre runs, nao relativo ao fuso de um cliente.
     "backup.py",
+    # `datetime.now(UTC)` e o INSTANTE comparado com o vencimento do token Meta
+    # (`expires_at`, epoch) e com a criacao das versoes do secret. Nenhuma conta
+    # anunciante nem data de relatorio entra: e relogio contra relogio, em UTC.
+    "meta_token_rotacao.py",
 }
 
 # O par `(objeto, atributo)` que fecha o caminho, DEPOIS de resolver alias.
