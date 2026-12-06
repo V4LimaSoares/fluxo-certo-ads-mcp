@@ -71,11 +71,26 @@ def test_papeis_do_deploy_iguais_ao_medido(comandos: list[bp.Comando]) -> None:
 
 
 def test_wif_restrito_ao_repo(comandos: list[bp.Comando]) -> None:
+    """Amarrado ao ID numérico do repo, não ao nome: o nome muda em rename e transferência
+    (BadWolf1509 -> V4LimaSoares, 06/12) e pode ser reclamado por outro dono; o ID não se reusa."""
     [provider] = _criacoes(comandos, "iam", "workload-identity-pools", "providers", "create-oidc")
-    assert (
-        _flag(provider, "--attribute-condition") == "assertion.repository=='BadWolf1509/v4-ads-mcp'"
+    assert _flag(provider, "--attribute-condition") == "assertion.repository_id=='1228102735'"
+    mapeamento = dict(
+        par.split("=", 1) for par in (_flag(provider, "--attribute-mapping") or "").split(",")
     )
+    # O principalSet só casa atributo mapeado.
+    assert mapeamento["attribute.repository_id"] == "assertion.repository_id"
+    assert mapeamento["google.subject"] == "assertion.sub"
     assert _flag(provider, "--issuer-uri") == "https://token.actions.githubusercontent.com"
+
+
+def test_deploy_sa_confia_no_id_do_repo(comandos: list[bp.Comando]) -> None:
+    [binding] = _criacoes(comandos, "iam", "service-accounts", "add-iam-policy-binding")
+    assert _flag(binding, "--role") == "roles/iam.workloadIdentityUser"
+    assert _flag(binding, "--member") == (
+        "principalSet://iam.googleapis.com/projects/<PROJECT_NUMBER>/locations/global/"
+        "workloadIdentityPools/github/attribute.repository_id/1228102735"
+    )
 
 
 @pytest.mark.parametrize(

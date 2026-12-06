@@ -27,7 +27,11 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-REPO_PADRAO = "BadWolf1509/v4-ads-mcp"
+# ID numérico de `V4LimaSoares/v4-ads-mcp` (`gh api repos/V4LimaSoares/v4-ads-mcp --jq .id`).
+# O WIF confia no ID, não no nome: o nome muda em rename e transferência (BadWolf1509 ->
+# V4LimaSoares em 06/12 derrubou a federação) e um nome liberado pode ser reclamado por
+# outro dono; o ID não se reusa (Google, "Use immutable attributes in attribute mappings").
+REPO_ID_PADRAO = "1228102735"
 LIFECYCLE = Path(__file__).with_name("lifecycle-backup.json")
 
 SERVICOS = (
@@ -110,7 +114,7 @@ def montar_comandos(
     project_id: str,
     region: str,
     alert_email: str,
-    repo: str = REPO_PADRAO,
+    repo_id: str = REPO_ID_PADRAO,
     project_number: str = "<PROJECT_NUMBER>",
 ) -> list[Comando]:
     p = f"--project={project_id}"
@@ -232,8 +236,9 @@ def montar_comandos(
                 "--workload-identity-pool=github",
                 "--location=global",
                 "--issuer-uri=https://token.actions.githubusercontent.com",
-                "--attribute-mapping=google.subject=assertion.sub,attribute.repository=assertion.repository",
-                f"--attribute-condition=assertion.repository=='{repo}'",
+                "--attribute-mapping=google.subject=assertion.sub,attribute.repository=assertion.repository,"
+                "attribute.repository_id=assertion.repository_id",
+                f"--attribute-condition=assertion.repository_id=='{repo_id}'",
                 p,
             ],
         )
@@ -248,7 +253,7 @@ def montar_comandos(
                 "add-iam-policy-binding",
                 sa["v4-ads-mcp-deploy"],
                 "--role=roles/iam.workloadIdentityUser",
-                f"--member=principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/github/attribute.repository/{repo}",
+                f"--member=principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/github/attribute.repository_id/{repo_id}",
                 p,
             ],
         )
@@ -436,7 +441,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--project-id", required=True)
     ap.add_argument("--region", required=True)
     ap.add_argument("--alert-email", required=True)
-    ap.add_argument("--repo", default=REPO_PADRAO)
+    ap.add_argument("--repo-id", default=REPO_ID_PADRAO)
     ap.add_argument("--apply", action="store_true", help="executa (sem isto, só imprime)")
     a = ap.parse_args(argv)
 
@@ -459,7 +464,7 @@ def _executar(a: argparse.Namespace, gcloud: str) -> int:
         project_id=a.project_id,
         region=a.region,
         alert_email=a.alert_email,
-        repo=a.repo,
+        repo_id=a.repo_id,
         project_number=numero,
     )
 
