@@ -50,9 +50,14 @@ def _flag(cmd: list[str], nome: str) -> str | None:
     return None
 
 
-def test_cria_os_tres_service_accounts(comandos: list[bp.Comando]) -> None:
+def test_cria_os_quatro_service_accounts(comandos: list[bp.Comando]) -> None:
     nomes = {c[4] for c in _criacoes(comandos, "iam", "service-accounts", "create")}
-    assert nomes == {"v4-ads-mcp-runtime", "v4-ads-mcp-deploy", "v4-ads-mcp-scheduler"}
+    assert nomes == {
+        "v4-ads-mcp-runtime",
+        "v4-ads-mcp-deploy",
+        "v4-ads-mcp-scheduler",
+        "v4-ads-mcp-meta-token",
+    }
 
 
 def test_papeis_do_deploy_iguais_ao_medido(comandos: list[bp.Comando]) -> None:
@@ -75,7 +80,12 @@ def test_wif_restrito_ao_repo(comandos: list[bp.Comando]) -> None:
 
 @pytest.mark.parametrize(
     ("tipo", "retries", "timeout"),
-    [("migrate", "1", "600s"), ("resync", "3", "600s"), ("backup", "1", "900s")],
+    [
+        ("migrate", "1", "600s"),
+        ("resync", "3", "600s"),
+        ("backup", "1", "900s"),
+        ("meta-token", "1", "300s"),
+    ],
 )
 def test_jobs_com_args_cnb(
     comandos: list[bp.Comando], tipo: str, retries: str, timeout: str
@@ -98,12 +108,60 @@ def test_schedulers_nascem_pausados(comandos: list[bp.Comando]) -> None:
     assert {c.criacao[5] for c in criados} == {
         "v4-ads-mcp-resync-daily",
         "v4-ads-mcp-backup-weekly",
+        "v4-ads-mcp-meta-token-6h",
     }
     for c in criados:
         assert c.apos_criar is not None
         assert c.apos_criar[1:4] == ["scheduler", "jobs", "pause"]
         assert c.apos_criar[4] == c.criacao[5]
     assert not any(c.criacao[1:4] == ["scheduler", "jobs", "pause"] for c in comandos)
+
+
+def test_cada_job_roda_com_a_sua_sa(comandos: list[bp.Comando]) -> None:
+    sas = {
+        c[4]: _flag(c, "--service-account") for c in _criacoes(comandos, "run", "jobs", "create")
+    }
+    assert sas == {
+        "v4-ads-mcp-migrate": "v4-ads-mcp-runtime@p-teste.iam.gserviceaccount.com",
+        "v4-ads-mcp-resync": "v4-ads-mcp-runtime@p-teste.iam.gserviceaccount.com",
+        "v4-ads-mcp-backup": "v4-ads-mcp-runtime@p-teste.iam.gserviceaccount.com",
+        "v4-ads-mcp-meta-token": "v4-ads-mcp-meta-token@p-teste.iam.gserviceaccount.com",
+    }
+
+
+def test_scheduler_do_token_a_cada_6h(comandos: list[bp.Comando]) -> None:
+    [c] = [
+        c
+        for c in _criacoes(comandos, "scheduler", "jobs", "create", "http")
+        if c[5] == "v4-ads-mcp-meta-token-6h"
+    ]
+    assert _flag(c, "--schedule") == "0 */6 * * *"
+    assert _flag(c, "--time-zone") == "America/Sao_Paulo"
+    assert (_flag(c, "--uri") or "").endswith("/jobs/v4-ads-mcp-meta-token:run")
+
+
+def test_sa_do_token_so_tem_papel_no_recurso(comandos: list[bp.Comando]) -> None:
+    """Least privilege (spec 2026-12-05): nada no projeto; escrita só no secret do token."""
+    membro = "serviceAccount:v4-ads-mcp-meta-token@p-teste.iam.gserviceaccount.com"
+    assert not [
+        c
+        for c in _criacoes(comandos, "projects", "add-iam-policy-binding")
+        if _flag(c, "--member") == membro
+    ]
+    papeis = {
+        (c[3], _flag(c, "--role"))
+        for c in _criacoes(comandos, "secrets", "add-iam-policy-binding")
+        if _flag(c, "--member") == membro
+    }
+    leitura = "roles/secretmanager.secretAccessor"
+    assert papeis == {
+        ("meta-app-id", leitura),
+        ("meta-app-secret", leitura),
+        ("meta-system-user-token", leitura),
+        ("database-url", leitura),
+        ("meta-system-user-token", "roles/secretmanager.secretVersionAdder"),
+        ("meta-system-user-token", "roles/secretmanager.secretVersionManager"),
+    }
 
 
 def test_cada_criacao_tem_checagem(comandos: list[bp.Comando]) -> None:
@@ -113,6 +171,7 @@ def test_cada_criacao_tem_checagem(comandos: list[bp.Comando]) -> None:
         ("iam", "service-accounts", "add-iam-policy-binding"),
         ("storage", "buckets", "add-iam-policy-binding"),
         ("run", "jobs", "add-iam-policy-binding"),
+        ("secrets", "add-iam-policy-binding"),
         ("storage", "buckets", "update"),
     }
     for c in comandos:
@@ -196,7 +255,11 @@ def test_primeira_execucao_pausa_scheduler_novo(monkeypatch: pytest.MonkeyPatch)
     monkeypatch.setattr(bp.subprocess, "run", rodada)
     assert bp.main(_ARGS_APPLY) == 0
     pausados = [c[4] for c in rodada.chamadas if c[1:4] == ["scheduler", "jobs", "pause"]]
-    assert pausados == ["v4-ads-mcp-resync-daily", "v4-ads-mcp-backup-weekly"]
+    assert pausados == [
+        "v4-ads-mcp-resync-daily",
+        "v4-ads-mcp-backup-weekly",
+        "v4-ads-mcp-meta-token-6h",
+    ]
 
 
 def test_valores_para_o_github() -> None:

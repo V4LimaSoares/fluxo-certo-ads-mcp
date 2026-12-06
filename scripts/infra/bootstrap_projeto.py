@@ -64,12 +64,31 @@ SECRETS = (
     "meta-app-secret",
     "meta-system-user-token",
 )
-# (tipo, max_retries, task_timeout) — medidos em 25/11.
-JOBS = (("migrate", "1", "600s"), ("resync", "3", "600s"), ("backup", "1", "900s"))
+# (tipo, max_retries, task_timeout, SA) — os 3 primeiros medidos em 25/11. O `meta-token`
+# (rotação do token do system user, spec 2026-12-05) roda com SA própria: só ele escreve
+# no secret do token.
+JOBS = (
+    ("migrate", "1", "600s", "v4-ads-mcp-runtime"),
+    ("resync", "3", "600s", "v4-ads-mcp-runtime"),
+    ("backup", "1", "900s", "v4-ads-mcp-runtime"),
+    ("meta-token", "1", "300s", "v4-ads-mcp-meta-token"),
+)
+# Papéis da SA do `meta-token`, todos NO SECRET (nenhum no projeto).
+PAPEIS_SA_META_TOKEN = (
+    ("meta-app-id", "roles/secretmanager.secretAccessor"),
+    ("meta-app-secret", "roles/secretmanager.secretAccessor"),
+    ("meta-system-user-token", "roles/secretmanager.secretAccessor"),
+    ("database-url", "roles/secretmanager.secretAccessor"),
+    ("meta-system-user-token", "roles/secretmanager.secretVersionAdder"),
+    ("meta-system-user-token", "roles/secretmanager.secretVersionManager"),
+)
 # (nome, cron, job) — fuso America/Sao_Paulo.
 SCHEDULERS = (
     ("v4-ads-mcp-resync-daily", "0 6 * * *", "v4-ads-mcp-resync"),
     ("v4-ads-mcp-backup-weekly", "0 5 * * 0", "v4-ads-mcp-backup"),
+    # Nasce pausado como os outros: dois projetos rodando a rotação revogariam o token
+    # um do outro (migração, DR). Retomar é passo de ativação, com aval.
+    ("v4-ads-mcp-meta-token-6h", "0 */6 * * *", "v4-ads-mcp-meta-token"),
 )
 # O primeiro deploy troca a imagem dos jobs (`gcloud run jobs update --image`).
 IMAGEM_PLACEHOLDER = "us-docker.pkg.dev/cloudrun/container/hello"
@@ -98,7 +117,12 @@ def montar_comandos(
     r = f"--region={region}"
     sa = {
         n: f"{n}@{project_id}.iam.gserviceaccount.com"
-        for n in ("v4-ads-mcp-runtime", "v4-ads-mcp-deploy", "v4-ads-mcp-scheduler")
+        for n in (
+            "v4-ads-mcp-runtime",
+            "v4-ads-mcp-deploy",
+            "v4-ads-mcp-scheduler",
+            "v4-ads-mcp-meta-token",
+        )
     }
     bucket = f"gs://{project_id}-backups"
     cmds: list[Comando] = []
@@ -275,7 +299,23 @@ def montar_comandos(
             )
         )
 
-    for tipo, retries, timeout in JOBS:
+    for secret, papel in PAPEIS_SA_META_TOKEN:
+        cmds.append(
+            Comando(
+                None,
+                [
+                    "gcloud",
+                    "secrets",
+                    "add-iam-policy-binding",
+                    secret,
+                    f"--member=serviceAccount:{sa['v4-ads-mcp-meta-token']}",
+                    f"--role={papel}",
+                    p,
+                ],
+            )
+        )
+
+    for tipo, retries, timeout, conta in JOBS:
         job = f"v4-ads-mcp-{tipo}"
         cmds.append(
             Comando(
@@ -292,7 +332,7 @@ def montar_comandos(
                     f"--task-timeout={timeout}",
                     "--memory=512Mi",
                     "--cpu=1",
-                    f"--service-account={sa['v4-ads-mcp-runtime']}",
+                    f"--service-account={sa[conta]}",
                     r,
                     p,
                 ],

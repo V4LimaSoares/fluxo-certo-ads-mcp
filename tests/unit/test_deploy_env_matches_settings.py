@@ -32,7 +32,8 @@ def _nomes_montados_no_deploy() -> set[str]:
     for flag in ("--set-env-vars", "--set-secrets"):
         for bloco in re.findall(re.escape(flag) + r'="([^"]*)"', texto):
             for par in bloco.split(","):
-                if "=" in par:
+                # `/caminho=secret:versao` e volume, nao env var (token Meta, 12/2026)
+                if "=" in par and not par.strip().startswith("/"):
                     nomes.add(par.split("=", 1)[0].strip().lower())
     return nomes
 
