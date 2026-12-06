@@ -102,6 +102,7 @@ async def _aposentar(
     sm: SecretManagerRest,
     http: httpx.AsyncClient,
     latest: VersaoDoSecret,
+    token_vigente: str,
     versoes: list[VersaoDoSecret],
 ) -> int:
     aposentadas = 0
@@ -110,7 +111,8 @@ async def _aposentar(
             continue
         valor = await sm.acessar(SECRET, str(v.numero))
         revogavel = False
-        if valor:
+        # Mesmo valor da `latest` (upload repetido): revogar derrubaria o token vigente.
+        if valor and valor != token_vigente:
             try:
                 info = await token_sistema.inspecionar(
                     http, token=valor, app_id=cfg.meta_app_id, app_secret=cfg.meta_app_secret
@@ -159,15 +161,21 @@ async def rodada(
 
         if latest_madura(latest, agora):
             aposentadas = await _aposentar(
-                cfg=cfg, sm=sm, http=http, latest=latest, versoes=versoes
+                cfg=cfg, sm=sm, http=http, latest=latest, token_vigente=token, versoes=versoes
             )
 
         if deve_renovar(info.expira_em, agora):
             novo = await token_sistema.renovar(
                 http, token=token, app_id=cfg.meta_app_id, app_secret=cfg.meta_app_secret
             )
+            if novo == token:
+                # Gravado, seria revogado pela rodada seguinte como "versão antiga".
+                raise _RodadaError("a renovação devolveu o mesmo token")
             await token_sistema.conferir_me(http, token=novo)
             info_novo = await _medir(http, cfg, novo)
+            if info_novo.expira_em is None or info_novo.expira_em <= info.expira_em:
+                # Sem isto o job renovaria a cada 6 h, sempre "renovado", sem alerta.
+                raise _RodadaError("a renovação não estendeu o vencimento do token")
             await sm.adicionar_versao(SECRET, novo)
             renovou = True
             assert info_novo.expira_em is not None

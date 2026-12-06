@@ -8,7 +8,11 @@ Mede, antes do merge da rotacao automatica:
   1. `oauth/access_token` aceita POST com corpo? (senao tenta GET e diz)
   2. o token ANTIGO continua valido depois da troca? (se NAO: pare, o desenho volta)
   3. que `scopes` o `debug_token` lista para o token novo
-  4. `oauth/revoke` aceita POST com corpo? (revoga um token falso: nada real e revogado)
+  4. `oauth/revoke` aceita POST com corpo? (com um token falso)
+  5. REVOGA o token antigo e confere que o novo continua valido (se nao: pare). Isto e
+     irreversivel e de proposito: a primeira revogacao real nao pode acontecer em producao
+     pelo job. Depois desta sonda so o token de `--saida` vale.
+Sai 1 em qualquer condicao de parada.
 
 Le token e segredo de ARQUIVO (nunca de argumento) e imprime so fatos, nunca valores.
 
@@ -91,6 +95,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"  is_valid={antigo.get('is_valid')} expires_at={antigo.get('expires_at')}")
         if antigo.get("is_valid") is not True:
             print("  PARE: a troca invalidou o token antigo; o desenho volta ao Wellington.")
+            return 1
 
         print("3. scopes do token novo")
         info = _debug(http, token=novo, app_id=app_id, segredo=segredo)
@@ -105,6 +110,24 @@ def main(argv: list[str] | None = None) -> int:
         )
         print(f"  HTTP {resp.status_code} {_erro(resp) if resp.status_code != 200 else ''}")
         print("  (405/metodo nao suportado = so GET; 400 com code de token = POST aceito)")
+
+        print("5. revoga o token ANTIGO e confere o novo")
+        resp = http.post(
+            f"{META_GRAPH_BASE_URL}/oauth/revoke",
+            data={"client_id": app_id, "client_secret": segredo, "revoke_token": token},
+            headers={"Authorization": f"Bearer {token}"},
+        )
+        print(
+            f"  revogar antigo: HTTP {resp.status_code} {_erro(resp) if resp.status_code != 200 else ''}"
+        )
+        antigo = _debug(http, token=token, app_id=app_id, segredo=segredo)
+        novo_info = _debug(http, token=novo, app_id=app_id, segredo=segredo)
+        print(
+            f"  antigo is_valid={antigo.get('is_valid')} novo is_valid={novo_info.get('is_valid')}"
+        )
+        if novo_info.get("is_valid") is not True:
+            print("  PARE: revogar o antigo derrubou o novo; o desenho volta ao Wellington.")
+            return 1
     return 0
 
 

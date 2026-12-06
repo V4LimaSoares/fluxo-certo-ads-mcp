@@ -298,3 +298,40 @@ def test_run_nao_usa_get_settings() -> None:
         a.name for n in ast.walk(arv) if isinstance(n, ast.ImportFrom) for a in n.names
     }
     assert "get_settings" not in nomes
+
+
+@pytest.mark.asyncio
+async def test_versao_antiga_com_o_mesmo_valor_da_latest_nao_e_revogada(
+    monkeypatch: pytest.MonkeyPatch, audit: AsyncMock
+) -> None:
+    """Revisao final C1: v2 == v3 (upload repetido). Revogar v2 revogaria o token vigente."""
+    g = Graph(monkeypatch, {ATUAL: _info(59)})
+    sm = FakeSM([(ATUAL, timedelta(days=2), "ENABLED"), (ATUAL, timedelta(days=1), "ENABLED")])
+    rc, _ = await _rodar(sm)
+    assert rc == 0
+    assert g.revogados == []
+    assert sm.desabilitadas == [1]
+
+
+@pytest.mark.asyncio
+async def test_renovacao_que_devolve_o_mesmo_token_falha_sem_gravar(
+    monkeypatch: pytest.MonkeyPatch, audit: AsyncMock
+) -> None:
+    """Revisao final C1: gravar o mesmo valor faria a rodada seguinte revoga-lo."""
+    g = Graph(monkeypatch, {ATUAL: _info(10)})
+    g.renovar.return_value = ATUAL
+    sm = FakeSM([(ATUAL, timedelta(days=50), "ENABLED")])
+    rc, _ = await _rodar(sm)
+    assert rc == 1 and sm.gravados == []
+
+
+@pytest.mark.asyncio
+async def test_renovacao_que_nao_estende_o_vencimento_falha_sem_gravar(
+    monkeypatch: pytest.MonkeyPatch, audit: AsyncMock
+) -> None:
+    """Revisao final I1: sem isto o job renovaria a cada 6 h, sem alerta, para sempre."""
+    Graph(monkeypatch, {ATUAL: _info(10), NOVO: _info(10)})
+    sm = FakeSM([(ATUAL, timedelta(days=50), "ENABLED")])
+    rc, logs = await _rodar(sm)
+    assert rc == 1 and sm.gravados == []
+    assert _batimento(logs)["resultado"] == "falhou"
