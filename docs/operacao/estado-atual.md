@@ -92,6 +92,11 @@ Nenhum. Os quatro de 25/11 fecharam no mesmo dia:
 
 ## Pendências que dependem do Wellington
 
+- **WIF do deploy (06/12):** o repo foi transferido para `V4LimaSoares/v4-ads-mcp` e o provider
+  `github-provider` e o binding do SA `v4-ads-mcp-deploy` exigiam o nome antigo `BadWolf1509/v4-ads-mcp`,
+  então todo deploy falhava no `Authenticate to GCP`. Conserto: confiar no ID `1228102735` (bootstrap e
+  `infra-setup.md`); os comandos de produção dependem de aval nominal e só se dão por prontos com um
+  deploy real autenticando.
 - Publicar o OAuth em Produção e entrar de novo (token emitido em Teste expira em 7 dias). Se estiver em
   Teste, a credencial Data Manager do n8n, conectada em 30/11, **cai por volta de 07/12**.
 - n8n: ver se `MO-TEMP-OCI-validateOnly-login` e `MO-Casador-DataManager-TEST` estão inativos; se a
