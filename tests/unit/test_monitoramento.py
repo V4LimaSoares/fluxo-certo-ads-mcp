@@ -24,9 +24,9 @@ VALORES = {
 }
 
 
-def test_modelos_tem_os_9_recursos() -> None:
+def test_modelos_tem_os_11_recursos() -> None:
     m = carregar_modelos()
-    assert [len(m[k]) for k in ("canal", "uptime", "metricas", "policies")] == [1, 1, 2, 5]
+    assert [len(m[k]) for k in ("canal", "uptime", "metricas", "policies")] == [1, 1, 3, 6]
 
 
 def test_renderizados_sem_marcador_nem_projeto_antigo() -> None:
@@ -46,6 +46,19 @@ def test_modelos_sem_campos_de_saida() -> None:
     for p in carregar_modelos()["policies"]:
         assert "name" not in p
         assert all("name" not in c for c in p["conditions"])
+
+
+def test_policy_de_ausencia_do_token_cabe_no_limite() -> None:
+    """A condicao de ausencia aceita no maximo 23,5 h (doc do Cloud Monitoring)."""
+    m = carregar_modelos()
+    [metrica] = [x for x in m["metricas"] if x["name"] == "meta_token_rodadas"]
+    assert 'jsonPayload.event="meta_token_rodada"' in metrica["filter"]
+    assert 'resource.labels.job_name="v4-ads-mcp-meta-token"' in metrica["filter"]
+    ausencias = [c for p in m["policies"] for c in p["conditions"] if "conditionAbsent" in c]
+    assert len(ausencias) == 1
+    cond = ausencias[0]["conditionAbsent"]
+    assert "logging.googleapis.com/user/meta_token_rodadas" in cond["filter"]
+    assert int(cond["duration"].rstrip("s")) <= 84600
 
 
 def test_rate_limit_so_em_policy_de_log() -> None:
@@ -115,26 +128,26 @@ class FakeApi:
         return real
 
 
-def test_projeto_vazio_dry_run_planeja_9_criar_e_nao_posta() -> None:
+def test_projeto_vazio_dry_run_planeja_11_criar_e_nao_posta() -> None:
     api = FakeApi()
     linhas = aplicar(api, **ARGS, apply=False)
-    assert [linha.acao for linha in linhas] == ["criar"] * 9
+    assert [linha.acao for linha in linhas] == ["criar"] * 11
     assert api.posts == []
     assert codigo_de_saida(linhas) == 0
 
 
-def test_apply_cria_9_e_segunda_rodada_e_toda_igual() -> None:
+def test_apply_cria_11_e_segunda_rodada_e_toda_igual() -> None:
     api = FakeApi()
-    assert [linha.acao for linha in aplicar(api, **ARGS, apply=True)] == ["criado"] * 9
-    assert [linha.acao for linha in aplicar(api, **ARGS, apply=True)] == ["igual"] * 9
-    assert len(api.posts) == 9
+    assert [linha.acao for linha in aplicar(api, **ARGS, apply=True)] == ["criado"] * 11
+    assert [linha.acao for linha in aplicar(api, **ARGS, apply=True)] == ["igual"] * 11
+    assert len(api.posts) == 11
 
 
 def test_ordem_canal_uptime_metricas_policies() -> None:
     api = FakeApi()
     aplicar(api, **ARGS, apply=True)
     assert [r for r, _ in api.posts] == (
-        ["notificationChannels", "uptimeCheckConfigs"] + ["metrics"] * 2 + ["alertPolicies"] * 5
+        ["notificationChannels", "uptimeCheckConfigs"] + ["metrics"] * 3 + ["alertPolicies"] * 6
     )
 
 
@@ -173,7 +186,7 @@ def test_diferente_nao_e_tocado_e_sai_1() -> None:
     api.dados["alertPolicies"][0]["enabled"] = False
     linhas = aplicar(api, **ARGS, apply=True)
     assert [linha.acao for linha in linhas].count("diferente") == 1
-    assert len(api.posts) == 9
+    assert len(api.posts) == 11
     assert api.dados["alertPolicies"][0]["enabled"] is False
     assert codigo_de_saida(linhas) == 1
 
@@ -241,7 +254,7 @@ def test_main_dry_run_nao_posta(
     rc = mon.main(["--project-id", "p", "--host", "h", "--alert-email", "e@x.com"])
     assert rc == 0
     assert api.posts == []
-    assert capsys.readouterr().out.count("criar") == 9
+    assert capsys.readouterr().out.count("criar") == 11
 
 
 # --- Revisão final: falha no meio, identidade do gcloud, duplicados, pai divergente -------------
@@ -321,7 +334,7 @@ def test_duplicado_e_apontado_e_sai_1() -> None:
     linhas = aplicar(api, **ARGS, apply=True)
     assert [linha.acao for linha in linhas].count("duplicado") == 1
     assert codigo_de_saida(linhas) == 1
-    assert len(api.posts) == 9
+    assert len(api.posts) == 11
 
 
 def test_check_divergente_bloqueia_so_a_policy_que_depende_dele() -> None:
@@ -338,7 +351,7 @@ def test_check_divergente_bloqueia_so_a_policy_que_depende_dele() -> None:
     por_chave = {linha.chave: linha.acao for linha in linhas}
     assert por_chave["v4-ads-mcp /health deep"] == "diferente"
     assert por_chave["Uptime: v4-ads-mcp /health?deep=1 falhou"] == "bloqueado"
-    assert [linha.acao for linha in linhas].count("criado") == 7  # canal, 2 métricas, 4 policies
+    assert [linha.acao for linha in linhas].count("criado") == 9  # canal, 3 métricas, 5 policies
     assert codigo_de_saida(linhas) == 1
 
 
@@ -349,5 +362,5 @@ def test_canal_divergente_bloqueia_todas_as_policies() -> None:
         {"type": "email", "displayName": "outro nome", "labels": {"email_address": "e@x.com"}},
     )
     linhas = aplicar(api, **ARGS, apply=True)
-    assert [linha.acao for linha in linhas if linha.tipo == "alertPolicies"] == ["bloqueado"] * 5
+    assert [linha.acao for linha in linhas if linha.tipo == "alertPolicies"] == ["bloqueado"] * 6
     assert not api.dados["alertPolicies"]
