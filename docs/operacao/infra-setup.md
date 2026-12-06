@@ -22,7 +22,9 @@ This document records the cloud-console actions performed once to bootstrap the 
   (**`" "`** = Meta indisponível; o `Settings` tira espaço das pontas). Valores entram por arquivo (F47).
 - **Service accounts, WIF, jobs, bucket:** iguais ao inventário do projeto antigo, conferidos recurso a
   recurso depois do `--apply`: `v4-ads-mcp-runtime`, `v4-ads-mcp-deploy`, `v4-ads-mcp-scheduler`; pool
-  `github`/provider `github-provider` restrito a `BadWolf1509/v4-ads-mcp`; jobs `migrate`/`resync`/`backup`
+  `github`/provider `github-provider` restrito ao **ID** do repo (`assertion.repository_id=='1228102735'`,
+  principalSet `attribute.repository_id/1228102735` no SA de deploy) desde 06/12 — antes era o nome
+  `BadWolf1509/v4-ads-mcp`, que a transferência para `V4LimaSoares` quebrou; jobs `migrate`/`resync`/`backup`
   com `--command=/cnb/process/<tipo>`; bucket `gs://fluxo-certo-ads-backups` (UBLA, lifecycle 90d).
 - **Cloud Scheduler:** `v4-ads-mcp-resync-daily` e `v4-ads-mcp-backup-weekly` **ligados** desde 25/11.
   Se pausar, religue com: `gcloud scheduler jobs resume <nome>
@@ -269,7 +271,9 @@ zero é o default e não é serializado. Não é bug: `COMPARISON_GT` com thresh
 ---
 
 ## GitHub
-- [x] Repo: `BadWolf1509/v4-ads-mcp` (private)
+- [x] Repo: `V4LimaSoares/v4-ads-mcp` (private; transferido de `BadWolf1509` em 06/12). ID imutável
+  `1228102735` (`gh api repos/V4LimaSoares/v4-ads-mcp --jq .id`) — é nele que o WIF confia, então
+  renomear ou transferir de novo não derruba o deploy; recriar o repo (ID novo) derruba.
 - [x] Branch protection on `main`: ha **required status check `test`** — o push de 2026-08-19 recebeu `remote: - Required status check "test" is expected.`, que o GitHub so emite quando a branch esta protegida. O fluxo e solo-dev com **admin bypass** (CLAUDE.md, "Git workflow"), entao o push passa mesmo com o check pendente; a protecao vale pra quem nao for admin. O checkbox ficou desmarcado por ~1 ano depois de a protecao existir.
 
 ## Supabase project

@@ -73,4 +73,4 @@ docs/
 
 ## Repositório
 
-`https://github.com/BadWolf1509/v4-ads-mcp` — solo dev em `main` (admin bypass); CI obrigatório.
+`https://github.com/V4LimaSoares/v4-ads-mcp` (transferido de `BadWolf1509` em 06/12) — solo dev em `main` (admin bypass); CI obrigatório.
