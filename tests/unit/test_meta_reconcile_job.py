@@ -47,7 +47,10 @@ def _patches(job, *, apply: bool, parceria: list[str]):
             "get_settings",
             MagicMock(
                 return_value=MagicMock(
-                    meta_system_user_token="tok", meta_business_id="bm", meta_reconcile_apply=apply
+                    meta_system_user_token="tok",
+                    meta_system_user_token_file="",
+                    meta_business_id="bm",
+                    meta_reconcile_apply=apply,
                 )
             ),
         ),
@@ -231,6 +234,7 @@ async def _reconcilia_sem_config(*, token: str, business_id: str, gravar_run: As
             MagicMock(
                 return_value=MagicMock(
                     meta_system_user_token=token,
+                    meta_system_user_token_file="",
                     meta_business_id=business_id,
                     meta_reconcile_apply=True,
                 )
@@ -300,7 +304,10 @@ async def test_leitura_parcial_bloqueia_aplicacao_mesmo_com_apply_ligado() -> No
     conn = MagicMock()
     conn.execute = AsyncMock(return_value="UPDATE 0")
     settings = MagicMock(
-        meta_system_user_token="tok", meta_business_id="bm", meta_reconcile_apply=True
+        meta_system_user_token="tok",
+        meta_system_user_token_file="",
+        meta_business_id="bm",
+        meta_reconcile_apply=True,
     )
     marca_alcance = AsyncMock()
     desativa = AsyncMock(return_value=0)
@@ -443,7 +450,10 @@ async def test_alcance_vem_da_sonda_e_o_indice_nao_e_chamado() -> None:
     }
     recusa = {"error": {"code": 200, "message": "(#200) Ad account owner has NOT grant"}}
     settings = MagicMock(
-        meta_system_user_token="tok", meta_business_id="bm", meta_reconcile_apply=False
+        meta_system_user_token="tok",
+        meta_system_user_token_file="",
+        meta_business_id="bm",
+        meta_reconcile_apply=False,
     )
     conn = MagicMock()
     conn.execute = AsyncMock(return_value="UPDATE 0")

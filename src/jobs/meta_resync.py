@@ -33,6 +33,7 @@ from src.logging import configure_logging
 from src.meta_ads.alcance import sondar_alcance
 from src.meta_ads.partnership import fetch_partnership
 from src.meta_ads.reconcile import Plan, build_plan
+from src.meta_ads.token import token_do_system_user
 
 log = structlog.get_logger(__name__)
 
@@ -84,7 +85,8 @@ async def reconcile_meta(conn: asyncpg.Connection, *, now: datetime | None = Non
     que `freezegun` não representa).
     """
     settings = get_settings()
-    if not settings.meta_system_user_token:
+    token = token_do_system_user(settings)
+    if not token:
         log.warning("meta_reconcile_no_token")
         return await _abortar_sem_configuracao(conn, "token do system user nao configurado")
     if not settings.meta_business_id:
@@ -97,7 +99,7 @@ async def reconcile_meta(conn: asyncpg.Connection, *, now: datetime | None = Non
     async with httpx.AsyncClient(timeout=60.0) as http:
         parceria = await fetch_partnership(
             http,
-            access_token=settings.meta_system_user_token,
+            access_token=token,
             business_id=settings.meta_business_id,
         )
         # F154: o alcance é MEDIDO — uma leitura mínima por conta da parceria, na
@@ -105,7 +107,7 @@ async def reconcile_meta(conn: asyncpg.Connection, *, now: datetime | None = Non
         # CHUTE 07, em 27/09), e a fila do painel mandava atribuir um SU que já lia.
         alcance = await sondar_alcance(
             http,
-            access_token=settings.meta_system_user_token,
+            access_token=token,
             contas=[(a["ad_account_id"], a.get("timezone_name")) for a in parceria.accounts],
             agora=agora,
         )

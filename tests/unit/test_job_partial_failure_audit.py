@@ -52,6 +52,7 @@ def _patch_resync(
 
     settings = MagicMock()
     settings.meta_system_user_token = "tok"
+    settings.meta_system_user_token_file = ""
     settings.meta_business_id = "bm"
     settings.meta_reconcile_apply = True
     monkeypatch.setattr(meta_resync, "get_settings", lambda: settings)

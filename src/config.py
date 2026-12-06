@@ -49,8 +49,12 @@ class Settings(BaseSettings):
     meta_app_id: str = ""
     meta_app_secret: str = ""
     # Meta Ads — system user token (Modelo B, Secret Manager: meta-system-user-token).
-    # Token NÃO expira; vazio = feature de execução Meta indisponível (erro PT-BR amigável).
+    # Token de 60 dias, renovado pelo job `meta_token_rotacao` (spec 2026-12-05). Leia SEMPRE
+    # por `src.meta_ads.token.token_do_system_user()`, nunca estes campos direto (guard).
+    # Vazio = feature de execução Meta indisponível (erro PT-BR amigável).
     meta_system_user_token: str = ""
+    # Produção: caminho do volume com `meta-system-user-token:latest`, relido a quente.
+    meta_system_user_token_file: str = ""
     # ID do BM do operador (o que tem a parceria com os BMs dos clientes). Não é segredo (é identificador), então env var
     # comum. Default vazio porque `/me/businesses` devolve 0 pro system user: sem
     # este valor não há como descobrir o BM, e o reconciliador vira no-op em vez

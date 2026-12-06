@@ -31,6 +31,7 @@ def _conn() -> MagicMock:
 async def test_reconcile_meta_records_audit(monkeypatch: pytest.MonkeyPatch) -> None:
     settings = MagicMock()
     settings.meta_system_user_token = "tok"
+    settings.meta_system_user_token_file = ""
     settings.meta_business_id = "bm"
     settings.meta_reconcile_apply = False
     monkeypatch.setattr(meta_resync, "get_settings", lambda: settings)
@@ -88,6 +89,7 @@ async def test_reconcile_meta_record_job_run_failure_is_non_fatal(
     """
     settings = MagicMock()
     settings.meta_system_user_token = "tok"
+    settings.meta_system_user_token_file = ""
     settings.meta_business_id = "bm"
     settings.meta_reconcile_apply = False
     monkeypatch.setattr(meta_resync, "get_settings", lambda: settings)
