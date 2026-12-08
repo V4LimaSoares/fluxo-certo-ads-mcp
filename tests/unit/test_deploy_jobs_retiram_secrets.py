@@ -42,9 +42,20 @@ def _comandos_de_job() -> dict[str, list[str]]:
 
 def test_todo_update_de_job_retira_os_secrets_aposentados() -> None:
     comandos = _comandos_de_job()
-    assert set(comandos) == {"v4-ads-mcp-migrate", "v4-ads-mcp-resync", "v4-ads-mcp-backup"}
-    flag = '--remove-secrets="${JOB_SECRETS_RETIRADOS}"'
-    sem_retirada = sorted(job for job, cmd in comandos.items() if flag not in cmd)
+    assert set(comandos) == {
+        "v4-ads-mcp-migrate",
+        "v4-ads-mcp-resync",
+        "v4-ads-mcp-backup",
+        "v4-ads-mcp-meta-token",
+    }
+    # O resync acrescenta à lista comum o que só ele montava (a env do token Meta, que
+    # virou volume em 12/2026); a lista comum tem que vir primeiro, inteira.
+    prefixo = '--remove-secrets="${JOB_SECRETS_RETIRADOS}'
+    sem_retirada = sorted(
+        job
+        for job, cmd in comandos.items()
+        if not any(arg.startswith(prefixo) and arg[len(prefixo)] in '",' for arg in cmd)
+    )
     assert not sem_retirada, f"jobs que nao retiram os secrets aposentados: {sem_retirada}"
 
 
@@ -53,3 +64,34 @@ def test_aposentado_nao_volta_a_ser_montado_nem_lido() -> None:
     assert "GOOGLE_ADS_DEVELOPER_TOKEN" in retirados
     assert not retirados & _lista("JOB_SECRETS")
     assert not {n.lower() for n in retirados} & set(Settings.model_fields)
+
+
+def test_resync_le_o_token_meta_pelo_volume_e_retira_a_env() -> None:
+    cmd = " ".join(_comandos_de_job()["v4-ads-mcp-resync"])
+    assert "/secrets/meta-token/token=meta-system-user-token:latest" in cmd
+    assert "META_SYSTEM_USER_TOKEN_FILE=/secrets/meta-token/token" in cmd
+    assert "META_SYSTEM_USER_TOKEN=meta-system-user-token" not in cmd
+    assert '--remove-secrets="${JOB_SECRETS_RETIRADOS},META_SYSTEM_USER_TOKEN"' in cmd
+
+
+def test_servico_le_o_token_meta_pelo_volume() -> None:
+    texto = _texto()
+    inicio = texto.index("gcloud run deploy v4-ads-mcp")
+    bloco = texto[inicio : texto.index("      - name:", inicio)]
+    assert "/secrets/meta-token/token=meta-system-user-token:latest" in bloco
+    assert "META_SYSTEM_USER_TOKEN_FILE=/secrets/meta-token/token" in bloco
+    assert "META_SYSTEM_USER_TOKEN=meta-system-user-token" not in bloco
+
+
+def test_job_do_token_nao_recebe_os_secrets_do_painel() -> None:
+    """Least privilege: a SA do `meta-token` só lê banco e Meta (spec 2026-12-05)."""
+    cmd = " ".join(_comandos_de_job()["v4-ads-mcp-meta-token"])
+    assert "${JOB_SECRETS}" not in cmd
+    for nome in (
+        "DATABASE_URL=database-url",
+        "META_APP_ID=meta-app-id",
+        "META_APP_SECRET=meta-app-secret",
+    ):
+        assert nome in cmd
+    assert "--command=/cnb/process/meta-token" in cmd
+    assert "GCP_PROJECT_ID=${PROJECT_ID}" in cmd

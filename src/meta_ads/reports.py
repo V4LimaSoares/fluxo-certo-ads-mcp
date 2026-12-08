@@ -30,6 +30,7 @@ from src.meta_ads.client import (
 )
 from src.meta_ads.errors import to_friendly_meta_error
 from src.meta_ads.graph import CorpoIlegivel, paginas_graph
+from src.meta_ads.token import token_do_system_user
 
 log = structlog.get_logger(__name__)
 
@@ -328,7 +329,7 @@ async def run_meta_graph_get(
             "o gate de acesso e a requisicao apontam para contas diferentes."
         )
 
-    token = settings.meta_system_user_token
+    token = token_do_system_user(settings)
     if not token:
         raise MetaSystemUserTokenMissingError(
             "Token do system user Meta não configurado. "

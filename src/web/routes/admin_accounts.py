@@ -4,7 +4,6 @@ import asyncpg
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import HTMLResponse, Response
 
-from src.config import get_settings
 from src.db import connection
 from src.db.repositories import (
     google_ads_accounts,
@@ -12,6 +11,7 @@ from src.db.repositories import (
     manager_meta_account_access,
     meta_ad_accounts,
 )
+from src.meta_ads.token import token_do_system_user
 from src.web.deps import CurrentUser, current_manager, pending_invites_count
 from src.web.routes._shared import (
     _GOOGLE_ACCOUNTS_FLASH_OK,
@@ -135,7 +135,7 @@ async def admin_accounts_meta(
 
     accounts, queues = await connection.run_with_reconnect(_load)
     pending = await pending_invites_count()
-    token_configured = bool(get_settings().meta_system_user_token)
+    token_configured = bool(token_do_system_user())
     return templates.TemplateResponse(
         request,
         "admin/accounts_meta.html",

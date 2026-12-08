@@ -106,9 +106,19 @@ Nenhum. Os quatro de 25/11 fecharam no mesmo dia:
   marca recusou por isso em 25/11.
 - **Meta:**
   - limpar a parceria do BM `619664032237208`: tirar os ex-clientes e incluir a Cabedelo;
-  - subir o token do system user e os 3 secrets;
+  - subir o token do system user e os 3 secrets — **agora com validade de 60 dias; a Meta ignora `scope=` (33 escopos, medido 08/12), então o menor privilégio vem dos ativos do system user**
+    (`ads_read`, `business_management`, `pages_show_list`, `pages_read_engagement`): a rotação
+    automática (branch `feat/meta-token-rotacao`, spec `2026-12-05-meta-token-rotacao-design.md`)
+    recusa token que não expira ou com escopo a mais;
+  - trocar o papel do `v4-ads-mcp-integracao` nas contas para análise (F129, papel);
   - aval para `vars.META_BUSINESS_ID`;
-  - dizer se o app `1522411803012799` é o desse system user.
+  - o app `1522411803012799` é do BM do Wellington (confirmado em 05/12).
+- **Ativação da rotação do token Meta** (cada passo com aval; ordem do spec): token novo no BM → 3
+  secrets por arquivo → sonda `python -m scripts.probe_meta_token_renovacao` (mede se o token antigo
+  sobrevive à troca; se não, o desenho volta) → `bootstrap_projeto --apply` **antes do merge** (cria SA
+  `v4-ads-mcp-meta-token`, job e Scheduler pausado; sem ele o deploy falha no `jobs update`) → merge e
+  deploy → `monitoramento --apply` → execução manual do job → `gcloud scheduler jobs resume
+  v4-ads-mcp-meta-token-6h` → revogar no BM o token antigo que não expira (projeto `v4-ads-mcp`).
 - MCC próprio; pedir à V4 que desvincule a MDO do MCC `6436352492` **depois** de o acesso próprio
   valer (o Google já vale, direto).
 - O que fazer com o projeto antigo `v4-ads-mcp` (parado) e com o app Meta "V4 MDO Stories"

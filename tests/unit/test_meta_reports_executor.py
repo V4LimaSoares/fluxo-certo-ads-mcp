@@ -304,6 +304,7 @@ async def test_run_meta_graph_get_raises_when_system_user_token_missing() -> Non
 
     settings_sem_token = MagicMock()
     settings_sem_token.meta_system_user_token = ""
+    settings_sem_token.meta_system_user_token_file = ""
 
     with (
         patch.object(reports, "get_settings", MagicMock(return_value=settings_sem_token)),

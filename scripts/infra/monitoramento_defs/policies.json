@@ -155,5 +155,36 @@
       "{CHANNEL}"
     ],
     "enabled": true
+  },
+  {
+    "displayName": "Meta: job de rotacao do token nao roda ha 23h30",
+    "documentation": {
+      "content": "O job v4-ads-mcp-meta-token (a cada 6 h) nao emitiu batimento em 23h30. Confira o Scheduler v4-ads-mcp-meta-token-6h (pausado?), o job e a SA do Scheduler. Sem o job, o token do system user vence em ate 60 dias e as tools Meta param.",
+      "mimeType": "text/markdown"
+    },
+    "combiner": "OR",
+    "conditions": [
+      {
+        "displayName": "meta_token_rodadas ausente por 23h30",
+        "conditionAbsent": {
+          "filter": "metric.type=\"logging.googleapis.com/user/meta_token_rodadas\" AND resource.type=\"cloud_run_job\"",
+          "duration": "84600s",
+          "trigger": {
+            "count": 1
+          },
+          "aggregations": [
+            {
+              "alignmentPeriod": "3600s",
+              "perSeriesAligner": "ALIGN_SUM",
+              "crossSeriesReducer": "REDUCE_SUM"
+            }
+          ]
+        }
+      }
+    ],
+    "notificationChannels": [
+      "{CHANNEL}"
+    ],
+    "enabled": true
   }
 ]

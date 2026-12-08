@@ -229,8 +229,8 @@ jobs:
             --cpu=1 \
             --memory=512Mi \
             --timeout=300 \
-            --set-env-vars="APP_ENV=production,LOG_LEVEL=info,BOOTSTRAP_ADMIN_EMAILS=wellington.ribeiro.eng@gmail.com,PUBLIC_BASE_URL=${{ vars.PUBLIC_BASE_URL }},META_BUSINESS_ID=${{ vars.META_BUSINESS_ID }},META_HABILITADA=${{ vars.META_HABILITADA || 'true' }},META_RECONCILE_APPLY=true,GOOGLE_RECONCILE_APPLY=true,MANAGER_OFFBOARDING_APPLY=true" \
-            --set-secrets="DATABASE_URL=database-url:latest,SESSION_SIGNING_KEY=session-signing-key:latest,AES_MASTER_KEY=aes-master-key:latest,GOOGLE_OAUTH_CLIENT_ID=google-oauth-client-id:latest,GOOGLE_OAUTH_CLIENT_SECRET=google-oauth-client-secret:latest,GOOGLE_ADS_LOGIN_CUSTOMER_ID=google-ads-login-customer-id:latest,META_APP_ID=meta-app-id:latest,META_APP_SECRET=meta-app-secret:latest,META_SYSTEM_USER_TOKEN=meta-system-user-token:latest"
+            --set-env-vars="APP_ENV=production,LOG_LEVEL=info,BOOTSTRAP_ADMIN_EMAILS=wellington.ribeiro.eng@gmail.com,PUBLIC_BASE_URL=${{ vars.PUBLIC_BASE_URL }},META_BUSINESS_ID=${{ vars.META_BUSINESS_ID }},META_HABILITADA=${{ vars.META_HABILITADA || 'true' }},META_RECONCILE_APPLY=true,GOOGLE_RECONCILE_APPLY=true,MANAGER_OFFBOARDING_APPLY=true,META_SYSTEM_USER_TOKEN_FILE=/secrets/meta-token/token" \
+            --set-secrets="DATABASE_URL=database-url:latest,SESSION_SIGNING_KEY=session-signing-key:latest,AES_MASTER_KEY=aes-master-key:latest,GOOGLE_OAUTH_CLIENT_ID=google-oauth-client-id:latest,GOOGLE_OAUTH_CLIENT_SECRET=google-oauth-client-secret:latest,GOOGLE_ADS_LOGIN_CUSTOMER_ID=google-ads-login-customer-id:latest,META_APP_ID=meta-app-id:latest,META_APP_SECRET=meta-app-secret:latest,/secrets/meta-token/token=meta-system-user-token:latest"
 
       - name: Route 100% traffic to latest revision
         env:
@@ -394,9 +394,9 @@ jobs:
             --command=/cnb/process/resync \
             --args="" \
             --region=${REGION} \
-            --update-env-vars="${JOB_ENV_VARS}" \
-            --update-secrets="${JOB_SECRETS},META_SYSTEM_USER_TOKEN=meta-system-user-token:latest" \
-            --remove-secrets="${JOB_SECRETS_RETIRADOS}"
+            --update-env-vars="${JOB_ENV_VARS},META_SYSTEM_USER_TOKEN_FILE=/secrets/meta-token/token" \
+            --update-secrets="${JOB_SECRETS},/secrets/meta-token/token=meta-system-user-token:latest" \
+            --remove-secrets="${JOB_SECRETS_RETIRADOS},META_SYSTEM_USER_TOKEN"
 
       # Job de backup semanal (dump csv.gz por tabela → GCS). Re-aponta imagem +
       # process a cada deploy (self-healing contra drift, igual migrate/resync).
@@ -415,4 +415,22 @@ jobs:
             --region=${REGION} \
             --update-env-vars="${JOB_ENV_VARS}" \
             --update-secrets="${JOB_SECRETS}" \
+            --remove-secrets="${JOB_SECRETS_RETIRADOS}"
+
+      # Rotacao do token do system user Meta (spec 2026-12-05), a cada 6 h pelo Scheduler.
+      # NAO usa JOB_SECRETS: o job nao chama get_settings() (ConfigRotacao: so banco e
+      # Meta) e a SA dele (`v4-ads-mcp-meta-token`, criada pelo bootstrap) so le esses
+      # secrets. O token ele le e grava pela API do Secret Manager, nao por montagem.
+      - name: Update meta-token job image
+        env:
+          PROJECT_ID: ${{ secrets.GCP_PROJECT_ID }}
+          REGION: ${{ secrets.GCP_REGION }}
+        run: |
+          gcloud run jobs update v4-ads-mcp-meta-token \
+            --image=${{ secrets.GCP_REGION }}-docker.pkg.dev/${PROJECT_ID}/v4-ads-mcp/app:${{ github.sha }} \
+            --command=/cnb/process/meta-token \
+            --args="" \
+            --region=${REGION} \
+            --update-env-vars="META_HABILITADA=${{ vars.META_HABILITADA || 'true' }},GCP_PROJECT_ID=${PROJECT_ID}" \
+            --update-secrets="DATABASE_URL=database-url:latest,META_APP_ID=meta-app-id:latest,META_APP_SECRET=meta-app-secret:latest" \
             --remove-secrets="${JOB_SECRETS_RETIRADOS}"

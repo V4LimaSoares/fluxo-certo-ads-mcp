@@ -29,7 +29,9 @@ def test_public_base_url_vem_de_vars() -> None:
 
 def test_registry_deriva_da_regiao() -> None:
     assert "southamerica-east1-docker.pkg.dev" not in DEPLOY
-    assert DEPLOY.count("${{ secrets.GCP_REGION }}-docker.pkg.dev/") == 5
+    assert (
+        DEPLOY.count("${{ secrets.GCP_REGION }}-docker.pkg.dev/") == 6
+    )  # build, migrate, servico, resync, backup, meta-token
 
 
 def test_deploy_exige_public_base_url() -> None:

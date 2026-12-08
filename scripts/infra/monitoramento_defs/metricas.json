@@ -38,5 +38,26 @@
       "description": "Avisos do limitador Meta no servico v4-ads-mcp: meta_rate_limit_warning (algum sinal de quota medido acima de 75%, campo acima_de_75) e meta_buc_nao_lido (cabecalho BUC ausente ou ilegivel). src/governance/rate_limit.py:record_actual_meta, F194.",
       "displayName": "Avisos Meta de quota e BUC"
     }
+  },
+  {
+    "name": "meta_token_rodadas",
+    "description": "Batimento do job de rotacao do token Meta: uma linha meta_token_rodada por execucao do v4-ads-mcp-meta-token, com resultado verificado|renovado|desligada|falhou (src/jobs/meta_token_rotacao.py, spec 2026-12-05).",
+    "filter": "resource.type=\"cloud_run_job\" AND resource.labels.job_name=\"v4-ads-mcp-meta-token\" AND jsonPayload.event=\"meta_token_rodada\"",
+    "labelExtractors": {
+      "resultado": "EXTRACT(jsonPayload.resultado)"
+    },
+    "metricDescriptor": {
+      "labels": [
+        {
+          "key": "resultado",
+          "description": "verificado, renovado, desligada ou falhou"
+        }
+      ],
+      "metricKind": "DELTA",
+      "valueType": "INT64",
+      "unit": "1",
+      "description": "Batimento do job de rotacao do token Meta: uma linha meta_token_rodada por execucao do v4-ads-mcp-meta-token, com resultado verificado|renovado|desligada|falhou (src/jobs/meta_token_rotacao.py, spec 2026-12-05).",
+      "displayName": "Rodadas do job de rotacao do token Meta"
+    }
   }
 ]

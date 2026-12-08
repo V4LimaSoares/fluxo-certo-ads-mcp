@@ -457,6 +457,7 @@ def _patches_do_job(*, apply: bool):
             MagicMock(
                 return_value=MagicMock(
                     meta_system_user_token="tok",
+                    meta_system_user_token_file="",
                     meta_business_id="bm",
                     meta_reconcile_apply=apply,
                 )

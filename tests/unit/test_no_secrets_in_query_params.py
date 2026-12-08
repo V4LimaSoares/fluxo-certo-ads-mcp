@@ -62,7 +62,14 @@ _CHAVES_SECRETAS = {
 # O que saiu da URL na mesma migracao foi o `app_id|app_secret` desse mesmo
 # request — o segredo PERMANENTE. O `input_token` e um token de gestor, que
 # expira. Sobra risco, mas de outra ordem de grandeza.
-_RESIDUO_CONHECIDO: set[tuple[str, str]] = set()
+#
+# VOLTOU em 12/2026 com a rotacao do token (spec 2026-12-05): o job
+# `meta_token_rotacao` mede o proprio token do system user por `/debug_token`
+# (`src/meta_ads/token_sistema.py::inspecionar`). Mesmo motivo de cima, e o
+# `app_id|app_secret` segue no header. O `input_token` agora e o token do system
+# user, que passou a vencer em 60 dias e e renovado pelo mesmo job; o logger do
+# httpx fica em WARNING (F82), entao a URL nao chega ao Cloud Logging.
+_RESIDUO_CONHECIDO: set[tuple[str, str]] = {("inspecionar", "input_token")}
 
 
 def _funcao_que_contem(arvore: ast.Module, alvo: ast.AST) -> str | None:
