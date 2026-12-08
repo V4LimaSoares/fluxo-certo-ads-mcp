@@ -1,6 +1,6 @@
 # Sessão 26–30/11/2026 — handoff: resync conferido e conversões offline de volta (Data Manager)
 
-> Anterior: [`session-2026-11-24-25-handoff.md`](session-2026-11-24-25-handoff.md).
+> Anterior: [`session-2026-11-24-25-handoff.md`](../_archive/handoffs/session-2026-11-24-25-handoff.md).
 
 Horários em Brasília. Nada de código mudou no repositório; a mudança de produção foi no n8n
 (`n8n.fluxocerto.dev.br`) e uma API habilitada no `fluxo-certo-ads`.

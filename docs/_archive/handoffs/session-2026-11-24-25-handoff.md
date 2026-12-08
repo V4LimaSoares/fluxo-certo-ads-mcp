@@ -1,7 +1,7 @@
 # Sessão 24–25/11/2026 — handoff: desligamento da V4, migração para `fluxo-certo-ads` e escopo de um cliente
 
-> Mapa da sessão. O estado vivo está no [`estado-atual.md`](estado-atual.md); a infra, no
-> [`infra-setup.md`](infra-setup.md) (seção autoritativa do projeto novo).
+> Mapa da sessão. O estado vivo está no [`estado-atual.md`](../../operacao/estado-atual.md); a infra, no
+> [`infra-setup.md`](../../operacao/infra-setup.md) (seção autoritativa do projeto novo).
 
 ## O que aconteceu
 
@@ -135,7 +135,7 @@ Primeiro: conferir o resync agendado de 26/11, 06:00 BRT. O esperado:
 - `meta_reconcile` `{desligada: true}`;
 - `manager_offboarding_reconcile` com `conexoes_a_revogar=0`.
 
-Depois, o "Próximo trabalho" e as pendências do Wellington no [`estado-atual.md`](estado-atual.md):
+Depois, o "Próximo trabalho" e as pendências do Wellington no [`estado-atual.md`](../../operacao/estado-atual.md):
 - Meta própria;
 - MCC próprio;
 - domínio e marca do OAuth.

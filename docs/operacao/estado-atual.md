@@ -6,18 +6,17 @@
 > `_archive/`, e aqui fica uma linha. O recorte de 11 a 24/11 (projeto antigo) está em
 > [`_archive/estado-atual-2026-11-11-a-11-24.md`](../_archive/estado-atual-2026-11-11-a-11-24.md).
 
-> **Última sessão:** [`session-2026-12-04-handoff.md`](session-2026-12-04-handoff.md) — 04/12: Meta passa a
-> complementar o MCP oficial; `meta_search_geolocation` em produção (#294), à espera do token.
+> **Última sessão:** [`session-2026-12-05-08-handoff.md`](session-2026-12-05-08-handoff.md) — 05–08/12:
+> **rotação automática do token Meta em produção** (#299, #301), WIF pelo ID do repo (#300). Token de 60
+> dias com 33 escopos (a Meta ignora `scope=`). A Meta segue desligada até a restrição de ativos.
+>
+> Antes: [`session-2026-12-04-handoff.md`](session-2026-12-04-handoff.md) — 04/12: Meta passa a
+> complementar o MCP oficial; `meta_search_geolocation` em produção (#294).
 >
 > Antes: [`session-2026-11-30-handoff.md`](session-2026-11-30-handoff.md) — 26–30/11: resync conferido
-> e conversões offline da MDO (n8n → Data Manager) tiradas do projeto antigo e do MCC da V4.
->
-> Antes: [`session-2026-11-24-25-handoff.md`](session-2026-11-24-25-handoff.md) — 24–25/11:
-> desligamento da V4, **migração para o projeto `fluxo-certo-ads`** (#283, #284), rebrand para
-> **Fluxo Certo Ads**, Google Ads API no nível **Básico**. Na parte 2, ainda em 25/11:
-> - backup corrigido (#286);
-> - alertas recriados e versionados (#288);
-> - resync com escopo de um cliente (#289), com inventário só da MDO e resync ligado.
+> e conversões offline da MDO (n8n → Data Manager) tiradas do projeto antigo e do MCC da V4. O de 24–25/11
+> (migração para `fluxo-certo-ads`, #283–#289) foi para
+> [`_archive/handoffs/`](../_archive/handoffs/session-2026-11-24-25-handoff.md).
 
 ## Direção (desde 24/11)
 
@@ -31,29 +30,30 @@
 - **Meta (decisão de 04/12):** o BM `619664032237208` ("V4 Lima Soares & Co") é do Wellington; a Meta
   volta com o system user e o token que já usava. Ela **complementa o MCP oficial** da Meta e não
   repete o que ele faz ([desenho](../superpowers/specs/2026-12-04-meta-complemento-do-oficial-design.md)).
-  Até o token subir, segue desligada (secrets com `" "`, que o `Settings` lê como vazio).
+  O token subiu em 08/12 (rotação automática, #299); a Meta segue desligada até a restrição de ativos
+  do system user (decisão de 08/12).
 - O "teste de 30 dias até 02/12" e a Fase 2B (soak de gestores) perderam o objeto com a saída dos
   gestores; ficam no arquivo.
 
-## Produção — medido em 25/11
+## Produção — medido em 25/11 (linhas datadas quando atualizadas depois)
 
 | | |
 |---|---|
 | Projeto GCP | **`fluxo-certo-ads`** (número `505452482961`), sem organização, owner e faturamento do Gmail |
 | URL | **`https://v4-ads-mcp-505452482961.southamerica-east1.run.app`** — a única cadastrada no OAuth; o endereço alternativo `v4-ads-mcp-nbuw3bjhpq-rj.a.run.app` também responde, mas o login falha por ele |
-| Revisão | `v4-ads-mcp-00005-fbz`, 100% (#294, run `47404363538`, commit `4588174`) |
-| Saúde | `/health?deep=1` ok (`db: ok`, 84 tools, medido em 04/12); `/mcp` sem token → 401 |
+| Revisão | `v4-ads-mcp-00009-7bk`, 100% (#301, run `48169056560`, commit `3da0bac6`, 08/12) |
+| Saúde | `/health?deep=1` ok (`db: ok`, 85 tools, medido em 08/12); `/mcp` sem token → 401 |
 | Google Ads API | nível **Básico** (15.000 ops/dia) no projeto; medido com `plan_keyword_ideas` real |
 | Login-customer-id | **`7862230676`** (a própria MDO, acesso direto do Gmail) — **provisório**, sem MCC próprio |
 | Admin | `wellington.ribeiro.eng@gmail.com` (`bootstrap-admin`, audit `cli_bootstrap_admin`) |
 | OAuth | cliente web do projeto novo; marca **não verificada**; publicação em Produção pedida ao Wellington (em Teste, o token expira em 7 dias) — **não conferido** |
-| Agendamentos | **os dois ligados**: `v4-ads-mcp-backup-weekly` (25/11, backup manual provado: 13 tabelas, audit 12853) e `v4-ads-mcp-resync-daily` (25/11, depois de uma rodada sem aplicar com exit 0: audits 12931–12935). Primeira rodada agendada aplicando, em 26/11 às 06:00 BRT (`v4-ads-mcp-resync-rz4c4`, audits 12936–12940): sucesso, 1 conta Google, nada adicionado, removido ou com `bumped`, Meta `{desligada: true}` e `conexoes_a_revogar=0` |
+| Agendamentos | **`v4-ads-mcp-meta-token-6h` ligado em 08/12** (rotação do token Meta; execução manual `rnhh4`: `verificado`, 59 dias); e os dois de 25/11 ligados: `v4-ads-mcp-backup-weekly` (25/11, backup manual provado: 13 tabelas, audit 12853) e `v4-ads-mcp-resync-daily` (25/11, depois de uma rodada sem aplicar com exit 0: audits 12931–12935). Primeira rodada agendada aplicando, em 26/11 às 06:00 BRT (`v4-ads-mcp-resync-rz4c4`, audits 12936–12940): sucesso, 1 conta Google, nada adicionado, removido ou com `bumped`, Meta `{desligada: true}` e `conexoes_a_revogar=0` |
 | Escopo | **1 conta Google** (`7862230676`) e **1 Meta** (`act_27798855556414269`) ativas; 23 + 25 descomissionadas em 25/11 (`cli_decommission`, 48 linhas `*_access_cleanup`); 1 grant vivo por plataforma e 1 conexão OAuth viva, todos do Gmail |
-| Meta | **desligada explícita**: var `META_HABILITADA=false` (a etapa grava `meta_reconcile` `{desligada: true}` e não derruba o job); os 3 secrets Meta com `" "`; `vars.META_BUSINESS_ID` ausente (medido em 04/12). A conta da Cabedelo nunca entrou no cadastro |
-| Alertas | canal do Gmail + uptime + 2 métricas + **5 policies** (IDs no `infra-setup.md`), versionados em `scripts/infra/monitoramento_defs/`; e-mail do job falho forçado **chegou** (confirmado pelo Wellington em 25/11) |
+| Meta | **desligada explícita no produto**: var `META_HABILITADA=false`; `vars.META_BUSINESS_ID` ausente. Os 3 secrets na **v2** desde 08/12 (token do system user de 60 dias, vence ~06/02/2027, renovação automática ~07/01). **O job de rotação roda mesmo com a Meta desligada** (o interruptor só pesa sem token). A conta da Cabedelo nunca entrou no cadastro |
+| Alertas | canal do Gmail + uptime + 3 métricas + **6 policies** (+ `meta_token_rodadas` e "job de rotação não roda há 23h30", 08/12) (IDs no `infra-setup.md`), versionados em `scripts/infra/monitoramento_defs/`; e-mail do job falho forçado **chegou** (confirmado pelo Wellington em 25/11) |
 | Conversões offline | fora deste repo: n8n `LW6C5uJNEytDfp07` (Casador, versão `ca23ac9a`) → Data Manager API, login `7862230676`. Acesso provado com `validateOnly` em 30/11; **importação e upload agendado não medidos** ([handoff](session-2026-11-30-handoff.md)) |
 | Banco | o mesmo Supabase (Session Pooler `:5432`), 11 migrations, `audit_log` íntegro |
-| Catálogo | até **F215** (~6.400 linhas, 631 KB); 14 candidatos sem catalogar: 10 no handoff de 24–25/11, 2 no de 30/11 e 2 no de 04/12 |
+| Catálogo | até **F215** (~6.400 linhas, 631 KB); 21 candidatos sem catalogar: 10 no handoff de 24–25/11, 2 no de 30/11, 2 no de 04/12 e 7 no de 05–08/12 |
 
 **Projeto antigo `v4-ads-mcp` (`299432068772`):** dentro da organização `v4company.com`, faturamento
 **desligado em 24/11 às 21:30 BRT** pela própria conta `@v4company.com` (log de auditoria), serviço 503.
@@ -79,9 +79,11 @@ Nenhum. Os quatro de 25/11 fecharam no mesmo dia:
 
 1. **Conversões offline:** conferir a `loc-22737` na ação `7628619509` (a partir de 02/12) e a primeira
    linha nova que o Casador gravar.
-2. **Meta** (ordem no [handoff de 04/12](session-2026-12-04-handoff.md)):
-   1. Pré-requisitos do Wellington.
-   2. Resync sem aplicar e, só então, `META_HABILITADA=true`.
+2. **Meta** (ordem no [handoff de 05–08/12](session-2026-12-05-08-handoff.md)):
+   1. Stories fora do system user da BM V4 (sessão separada) e restrição de ativos do
+      `v4-ads-mcp-integracao` à conta e à página de JP.
+   2. Só então `vars.META_BUSINESS_ID` + `META_HABILITADA=true`: ligada antes, o resync reativaria 23
+      contas descomissionadas.
    3. Sonda 1 da busca de localização.
    4. Planos das partes 2 a 4: regras, WhatsApp da Página e remoção das 11 leituras duplicadas.
 3. **Domínio próprio** na frente do Cloud Run (F67) — pré-requisito da verificação de marca do OAuth
@@ -92,11 +94,6 @@ Nenhum. Os quatro de 25/11 fecharam no mesmo dia:
 
 ## Pendências que dependem do Wellington
 
-- **WIF do deploy (06/12):** o repo foi transferido para `V4LimaSoares/v4-ads-mcp` e o provider
-  `github-provider` e o binding do SA `v4-ads-mcp-deploy` exigiam o nome antigo `BadWolf1509/v4-ads-mcp`,
-  então todo deploy falhava no `Authenticate to GCP`. Conserto: confiar no ID `1228102735` (bootstrap e
-  `infra-setup.md`); os comandos de produção dependem de aval nominal e só se dão por prontos com um
-  deploy real autenticando.
 - Publicar o OAuth em Produção e entrar de novo (token emitido em Teste expira em 7 dias). Se estiver em
   Teste, a credencial Data Manager do n8n, conectada em 30/11, **cai por volta de 07/12**.
 - n8n: ver se `MO-TEMP-OCI-validateOnly-login` e `MO-Casador-DataManager-TEST` estão inativos; se a
@@ -105,20 +102,17 @@ Nenhum. Os quatro de 25/11 fecharam no mesmo dia:
 - Search Console: verificar `fluxocerto.dev.br` com o Gmail (TXT no Registro.br) — a verificação de
   marca recusou por isso em 25/11.
 - **Meta:**
-  - limpar a parceria do BM `619664032237208`: tirar os ex-clientes e incluir a Cabedelo;
-  - subir o token do system user e os 3 secrets — **agora com validade de 60 dias; a Meta ignora `scope=` (33 escopos, medido 08/12), então o menor privilégio vem dos ativos do system user**
-    (`ads_read`, `business_management`, `pages_show_list`, `pages_read_engagement`): a rotação
-    automática (branch `feat/meta-token-rotacao`, spec `2026-12-05-meta-token-rotacao-design.md`)
-    recusa token que não expira ou com escopo a mais;
-  - trocar o papel do `v4-ads-mcp-integracao` nas contas para análise (F129, papel);
-  - aval para `vars.META_BUSINESS_ID`;
-  - o app `1522411803012799` é do BM do Wellington (confirmado em 05/12).
-- **Ativação da rotação do token Meta** (cada passo com aval; ordem do spec): token novo no BM → 3
-  secrets por arquivo → sonda `python -m scripts.probe_meta_token_renovacao` (mede se o token antigo
-  sobrevive à troca; se não, o desenho volta) → `bootstrap_projeto --apply` **antes do merge** (cria SA
-  `v4-ads-mcp-meta-token`, job e Scheduler pausado; sem ele o deploy falha no `jobs update`) → merge e
-  deploy → `monitoramento --apply` → execução manual do job → `gcloud scheduler jobs resume
-  v4-ads-mcp-meta-token-6h` → revogar no BM o token antigo que não expira (projeto `v4-ads-mcp`).
+  - **restringir os ativos do `v4-ads-mcp-integracao`** (hoje admin de 24 contas e 23 páginas) à conta
+    de JP com papel de análise (F129) e à página de JP: é o que limita os 33 escopos do token. Depende de
+    o Stories sair desse system user;
+  - incluir a Cabedelo; aval para `vars.META_BUSINESS_ID` e `META_HABILITADA=true`;
+  - **Stories (n8n):** tokens vindos das BMs de JP (`3771852976434166`) e Cabedelo; ligar o mascaramento
+    das execuções (hoje o token fica em texto puro no histórico); os tokens do Stories não expiram e não
+    têm rotação;
+  - **"Anular tokens" no `v4-ads-mcp-integracao` derruba o token do MCP** e, em cascata, todo token de
+    página derivado dele;
+  - gerar token desse system user pede aprovação de outro admin de acesso total (Configurações > Pedidos);
+  - o app `1522411803012799` é do BM do Wellington (confirmado em 05/12); revisar os 6 admins do BM.
 - MCC próprio; pedir à V4 que desvincule a MDO do MCC `6436352492` **depois** de o acesso próprio
   valer (o Google já vale, direto).
 - O que fazer com o projeto antigo `v4-ads-mcp` (parado) e com o app Meta "V4 MDO Stories"
@@ -134,7 +128,7 @@ Nenhum. Os quatro de 25/11 fecharam no mesmo dia:
 | **F187** | resumo no topo × detalhe embaixo — 4 instâncias |
 | **F214** | log `conversion_upload_executed` diz `success` num upload 100% recusado quando o audit não pega conexão |
 | **F186** | smoke autenticado do `/mcp` desarmado no pipeline (`SMOKE_MCP_BEARER`) |
-| — | candidatos a finding desta sessão (só o Wellington cataloga, `/findings-add`): ver os handoffs de [24–25/11](session-2026-11-24-25-handoff.md) , de [30/11](session-2026-11-30-handoff.md) e de [04/12](session-2026-12-04-handoff.md) |
+| — | candidatos a finding desta sessão (só o Wellington cataloga, `/findings-add`): ver os handoffs de [24–25/11](../_archive/handoffs/session-2026-11-24-25-handoff.md) , de [30/11](session-2026-11-30-handoff.md) , de [04/12](session-2026-12-04-handoff.md) e de [05–08/12](session-2026-12-05-08-handoff.md) |
 
 O defeito de cada finding está no [catálogo](findings-catalog.md). 🔑 A lição que atravessa todos:
 **existia a regra e não existia o mecanismo**.
