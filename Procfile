@@ -2,4 +2,4 @@ web: uvicorn src.app:app --host 0.0.0.0 --port $PORT --workers 1 --proxy-headers
 migrate: python -m src.db.migrate
 resync: python -m src.jobs.account_resync
 backup: python -m src.jobs.backup
-meta-token: python -m src.jobs.meta_token_rotacao
+meta_token: python -m src.jobs.meta_token_rotacao

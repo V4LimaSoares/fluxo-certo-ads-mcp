@@ -428,7 +428,7 @@ jobs:
         run: |
           gcloud run jobs update v4-ads-mcp-meta-token \
             --image=${{ secrets.GCP_REGION }}-docker.pkg.dev/${PROJECT_ID}/v4-ads-mcp/app:${{ github.sha }} \
-            --command=/cnb/process/meta-token \
+            --command=/cnb/process/meta_token \
             --args="" \
             --region=${REGION} \
             --update-env-vars="META_HABILITADA=${{ vars.META_HABILITADA || 'true' }},GCP_PROJECT_ID=${PROJECT_ID}" \

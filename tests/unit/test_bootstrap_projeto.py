@@ -109,7 +109,7 @@ def test_jobs_com_args_cnb(
         c for c in _criacoes(comandos, "run", "jobs", "create") if c[4] == f"v4-ads-mcp-{tipo}"
     ]
     # F66: imagem CNB com só `--args` sobe o process `web` e o job pendura; o deploy usa `--command`.
-    assert _flag(job, "--command") == f"/cnb/process/{tipo}"
+    assert _flag(job, "--command") == f"/cnb/process/{tipo.replace('-', '_')}"
     assert _flag(job, "--args") is None
     assert _flag(job, "--max-retries") == retries
     assert _flag(job, "--task-timeout") == timeout

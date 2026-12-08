@@ -332,7 +332,7 @@ def montar_comandos(
                     "create",
                     job,
                     f"--image={IMAGEM_PLACEHOLDER}",
-                    f"--command=/cnb/process/{tipo}",
+                    f"--command=/cnb/process/{tipo.replace('-', '_')}",  # buildpack: tipo é \w+, sem hífen
                     f"--max-retries={retries}",
                     f"--task-timeout={timeout}",
                     "--memory=512Mi",
