@@ -93,5 +93,5 @@ def test_job_do_token_nao_recebe_os_secrets_do_painel() -> None:
         "META_APP_SECRET=meta-app-secret",
     ):
         assert nome in cmd
-    assert "--command=/cnb/process/meta-token" in cmd
+    assert "--command=/cnb/process/meta_token" in cmd
     assert "GCP_PROJECT_ID=${PROJECT_ID}" in cmd
