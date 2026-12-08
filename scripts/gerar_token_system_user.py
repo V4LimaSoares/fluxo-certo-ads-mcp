@@ -1,8 +1,14 @@
 """Gera o token do system user Meta com `scope` explícito e validade de 60 dias.
 
 Por que existe: o app V4 Ads MCP tem 14 casos de uso, que a Meta não deixa remover,
-e o "Gerar token" do BM oferece as 32 permissões travadas. A API aceita `scope`, e o
-token sai só com o que for pedido (spec 2026-12-05: os 4 escopos de leitura).
+e o "Gerar token" do BM oferece as 32 permissões travadas. O script pede `scope` com os
+4 escopos de leitura, mas a Meta IGNORA esse parâmetro (medido 08/12/2026: o token saiu
+com 33 escopos). Por isso o relato vem do debug_token, não do pedido; o menor privilégio
+fica nos ativos atribuídos ao system user.
+
+Neste BM a chamada não devolve token na primeira vez: abre um pedido que outro admin de
+acesso total aprova em Configurações > Pedidos (a API responde 400 "Unsupported request"
+ou 500 code=2). Depois de aprovado, a MESMA chamada devolve o token (medido 08/12/2026).
 
 Entrada por ARQUIVO, nunca por argumento nem chat:
   --admin-token-file  token do SEU usuário (administrador do BM) com business_management,
@@ -11,7 +17,7 @@ Entrada por ARQUIVO, nunca por argumento nem chat:
 Saída: o token novo gravado em --saida. Imprime só fatos, nunca valores. Apague os três
 arquivos depois de subir o token como versão nova de `meta-system-user-token`.
 
-    python -m scripts.gerar_token_system_user --system-user-id 61590110716028 \
+    python -m scripts.gerar_token_system_user --system-user-id 122108089587337023 \
         --app-id 1522411803012799 --admin-token-file admin.txt \
         --app-secret-file segredo.txt --saida token-novo.txt
 """
@@ -77,9 +83,31 @@ def main(argv: list[str] | None = None) -> int:
         print("Falhou: resposta sem access_token")
         return 1
     Path(a.saida).write_text(novo, encoding="utf-8")
-    print(f"OK: token com {', '.join(ESCOPOS)} e validade de 60 dias gravado em {a.saida}")
-    print("Confira os escopos na sonda (debug_token) antes de anular o token antigo.")
+    print(f"OK: token gravado em {a.saida}")
+    _relatar_escopos(novo, app_id=a.app_id.strip(), segredo=segredo)
     return 0
+
+
+def _relatar_escopos(token: str, *, app_id: str, segredo: str) -> None:
+    """Relata o que o debug_token MEDE, não o que foi pedido."""
+    resp = httpx.get(
+        f"{META_GRAPH_BASE_URL}/debug_token",
+        params={"input_token": token},
+        headers={"Authorization": f"Bearer {app_id}|{segredo}"},
+        timeout=30.0,
+    )
+    if resp.status_code != 200:
+        print(f"Escopos NÃO medidos: debug_token HTTP {resp.status_code}")
+        return
+    dados = resp.json().get("data") or {}
+    escopos = sorted(dados.get("scopes") or [])
+    print(
+        f"{len(escopos)} escopos medidos (is_valid={dados.get('is_valid')}, "
+        f"expires_at={dados.get('expires_at')})"
+    )
+    alem = [e for e in escopos if e not in ESCOPOS_ESPERADOS]
+    if alem:
+        print(f"Além dos 4 pedidos: {', '.join(alem)}")
 
 
 if __name__ == "__main__":

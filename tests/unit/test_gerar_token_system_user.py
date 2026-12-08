@@ -39,6 +39,14 @@ def _argv(tmp_path: Path) -> list[str]:
     ]
 
 
+def _mock_debug(escopos: list[str]) -> respx.Route:
+    return respx.get(f"{META_GRAPH_BASE_URL}/debug_token").mock(
+        return_value=httpx.Response(
+            200, json={"data": {"is_valid": True, "expires_at": 1801939130, "scopes": escopos}}
+        )
+    )
+
+
 @respx.mock
 def test_pede_so_os_4_escopos_com_60_dias_e_grava_sem_imprimir(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
@@ -46,6 +54,7 @@ def test_pede_so_os_4_escopos_com_60_dias_e_grava_sem_imprimir(
     rota = respx.post(f"{META_GRAPH_BASE_URL}/{_SU}/access_tokens").mock(
         return_value=httpx.Response(200, json={"access_token": _NOVO})
     )
+    _mock_debug(["ads_read", "business_management", "pages_show_list", "pages_read_engagement"])
     assert gerar.main(_argv(tmp_path)) == 0
 
     req = rota.calls[0].request
@@ -83,3 +92,32 @@ def test_erro_da_meta_sai_1_sem_gravar_e_sem_ecoar_segredo(
     saida = capsys.readouterr().out
     assert "code=100" in saida
     assert _ADMIN not in saida and _SEGREDO not in saida
+
+
+@respx.mock
+def test_relata_os_escopos_medidos_nao_os_pedidos(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """A Meta ignora `scope=` (medido 08/12/2026): o relato vem do debug_token."""
+    respx.post(f"{META_GRAPH_BASE_URL}/{_SU}/access_tokens").mock(
+        return_value=httpx.Response(200, json={"access_token": _NOVO})
+    )
+    rota = _mock_debug(
+        [
+            "ads_read",
+            "business_management",
+            "pages_show_list",
+            "pages_read_engagement",
+            "ads_management",
+        ]
+    )
+    assert gerar.main(_argv(tmp_path)) == 0
+    req = rota.calls[0].request
+    assert req.url.params["input_token"] == _NOVO
+    assert req.headers["Authorization"] == f"Bearer {_APP}|{_SEGREDO}"
+    saida = capsys.readouterr().out
+    assert "5 escopos medidos" in saida
+    assert "ads_management" in saida
+    assert "token com ads_read" not in saida
+    for valor in (_ADMIN, _SEGREDO, _NOVO):
+        assert valor not in saida

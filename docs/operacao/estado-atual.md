@@ -106,7 +106,7 @@ Nenhum. Os quatro de 25/11 fecharam no mesmo dia:
   marca recusou por isso em 25/11.
 - **Meta:**
   - limpar a parceria do BM `619664032237208`: tirar os ex-clientes e incluir a Cabedelo;
-  - subir o token do system user e os 3 secrets — **agora com validade de 60 dias e só 4 escopos**
+  - subir o token do system user e os 3 secrets — **agora com validade de 60 dias; a Meta ignora `scope=` (33 escopos, medido 08/12), então o menor privilégio vem dos ativos do system user**
     (`ads_read`, `business_management`, `pages_show_list`, `pages_read_engagement`): a rotação
     automática (branch `feat/meta-token-rotacao`, spec `2026-12-05-meta-token-rotacao-design.md`)
     recusa token que não expira ou com escopo a mais;

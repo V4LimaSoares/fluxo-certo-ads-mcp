@@ -45,7 +45,7 @@ def test_conforme_nao_tem_violacao() -> None:
         ({"valido": False}, "inválido"),
         ({"app_id": "999"}, "outro app"),
         ({"expira_em": None}, "não expira"),
-        ({"escopos": ts.ESCOPOS_ESPERADOS | {"ads_management"}}, "ads_management"),
+        ({"escopos": ts.ESCOPOS_ESPERADOS | {"escopo_fora_do_medido"}}, "escopo_fora_do_medido"),
     ],
 )
 def test_violacoes(campos: dict[str, object], trecho: str) -> None:
@@ -55,6 +55,57 @@ def test_violacoes(campos: dict[str, object], trecho: str) -> None:
 
 def test_escopo_a_menos_nao_e_violacao() -> None:
     assert ts.violacoes(_info(escopos=frozenset({"ads_read"})), app_id=_APP) == []
+
+
+# Os 33 escopos que o debug_token mediu em 08/12/2026 nos tokens A e B do system user:
+# a Meta ignora `scope=` na geração e a renovação mantém o conjunto.
+_MEDIDOS_0812 = frozenset(
+    {
+        "ads_management",
+        "ads_read",
+        "business_management",
+        "catalog_management",
+        "facebook_branded_content_ads_brand",
+        "instagram_basic",
+        "instagram_branded_content_ads_brand",
+        "instagram_branded_content_brand",
+        "instagram_content_publish",
+        "instagram_manage_comments",
+        "instagram_manage_contents",
+        "instagram_manage_insights",
+        "instagram_manage_messages",
+        "instagram_shopping_tag_products",
+        "leads_retrieval",
+        "manage_app_solution",
+        "pages_manage_ads",
+        "pages_manage_engagement",
+        "pages_manage_metadata",
+        "pages_manage_posts",
+        "pages_messaging",
+        "pages_read_engagement",
+        "pages_read_user_content",
+        "pages_show_list",
+        "pages_utility_messaging",
+        "paid_marketing_messages",
+        "public_profile",
+        "publish_video",
+        "read_insights",
+        "threads_business_basic",
+        "whatsapp_business_manage_events",
+        "whatsapp_business_management",
+        "whatsapp_business_messaging",
+    }
+)
+
+
+def test_conjunto_medido_em_0812_nao_e_violacao() -> None:
+    assert len(_MEDIDOS_0812) == 33
+    assert ts.violacoes(_info(escopos=_MEDIDOS_0812), app_id=_APP) == []
+
+
+def test_escopo_alem_do_medido_ainda_e_violacao() -> None:
+    v = ts.violacoes(_info(escopos=_MEDIDOS_0812 | {"escopo_novo_da_meta"}), app_id=_APP)
+    assert len(v) == 1 and "escopo_novo_da_meta" in v[0]
 
 
 @pytest.mark.asyncio
@@ -132,7 +183,10 @@ async def test_revogar_posta_no_corpo() -> None:
     assert r == "revogado"
     req = rota.calls[0].request
     assert str(req.url) == f"{META_GRAPH_BASE_URL}/oauth/revoke"
-    assert dict(httpx.QueryParams(req.content.decode()))["revoke_token"] == _TOKEN
+    corpo = dict(httpx.QueryParams(req.content.decode()))
+    assert corpo["revoke_token"] == _TOKEN
+    # Sem access_token a Meta responde 500 code=1 (medido 08/12/2026).
+    assert corpo["access_token"] == _TOKEN
 
 
 @pytest.mark.asyncio

@@ -248,12 +248,12 @@ async def test_versao_ja_desabilitada_e_ignorada(
 
 @pytest.mark.asyncio
 async def test_violacao_de_escopo_sai_1(monkeypatch: pytest.MonkeyPatch, audit: AsyncMock) -> None:
-    Graph(monkeypatch, {ATUAL: _info(40, escopos=ts.ESCOPOS_ESPERADOS | {"ads_management"})})
+    Graph(monkeypatch, {ATUAL: _info(40, escopos=ts.ESCOPOS_ESPERADOS | {"escopo_fora_do_medido"})})
     sm = FakeSM([(ATUAL, timedelta(days=20), "ENABLED")])
     rc, logs = await _rodar(sm)
     assert rc == 1
     assert _batimento(logs)["resultado"] == "falhou"
-    assert "ads_management" in audit.await_args.kwargs["error_message"]
+    assert "escopo_fora_do_medido" in audit.await_args.kwargs["error_message"]
 
 
 @pytest.mark.asyncio

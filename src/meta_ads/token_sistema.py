@@ -23,9 +23,45 @@ from src.meta_ads.client import META_GRAPH_BASE_URL
 ESCOPOS_ESPERADOS: frozenset[str] = frozenset(
     {"ads_read", "business_management", "pages_show_list", "pages_read_engagement"}
 )
-# Escopos que a Meta acrescenta sozinha ao token e não são concessão nossa. Preenchido
-# pela sonda (`scripts/probe_meta_token_renovacao.py`), com a data da medição.
-ESCOPOS_TOLERADOS: frozenset[str] = frozenset()
+# Escopos que o token traz além dos 4 e que não conseguimos tirar. Medido em 08/12/2026
+# pela sonda (`scripts/probe_meta_token_renovacao.py`) e por debug_token: a Meta IGNORA
+# `scope=` no POST /{system-user}/access_tokens e dá ao token tudo o que o app tem no
+# system user (33 escopos); a renovação mantém o conjunto. O limite real de privilégio
+# vem dos ATIVOS atribuídos ao system user (só a conta e a página da MDO, em leitura).
+# Esta lista é a fotografia medida: escopo que surgir fora dela vira violação e alerta.
+ESCOPOS_TOLERADOS: frozenset[str] = frozenset(
+    {
+        "ads_management",
+        "catalog_management",
+        "facebook_branded_content_ads_brand",
+        "instagram_basic",
+        "instagram_branded_content_ads_brand",
+        "instagram_branded_content_brand",
+        "instagram_content_publish",
+        "instagram_manage_comments",
+        "instagram_manage_contents",
+        "instagram_manage_insights",
+        "instagram_manage_messages",
+        "instagram_shopping_tag_products",
+        "leads_retrieval",
+        "manage_app_solution",
+        "pages_manage_ads",
+        "pages_manage_engagement",
+        "pages_manage_metadata",
+        "pages_manage_posts",
+        "pages_messaging",
+        "pages_read_user_content",
+        "pages_utility_messaging",
+        "paid_marketing_messages",
+        "public_profile",
+        "publish_video",
+        "read_insights",
+        "threads_business_basic",
+        "whatsapp_business_manage_events",
+        "whatsapp_business_management",
+        "whatsapp_business_messaging",
+    }
+)
 
 _TIMEOUT = 30.0
 _CODIGO_TOKEN_INVALIDO = 190
@@ -76,7 +112,7 @@ def violacoes(info: InfoDoToken, *, app_id: str) -> list[str]:
         problemas.append("token não expira (gere com validade de 60 dias)")
     sobrando = info.escopos - ESCOPOS_ESPERADOS - ESCOPOS_TOLERADOS
     if sobrando:
-        problemas.append(f"escopos além dos 4 esperados: {', '.join(sorted(sobrando))}")
+        problemas.append(f"escopos fora do conjunto medido em 08/12: {', '.join(sorted(sobrando))}")
     return problemas
 
 
@@ -141,7 +177,14 @@ async def revogar(
 ) -> Literal["revogado", "ja_invalido"]:
     resp = await http.post(
         f"{META_GRAPH_BASE_URL}/oauth/revoke",
-        data={"client_id": app_id, "client_secret": app_secret, "revoke_token": token},
+        # `access_token` = o próprio token revogado. Sem ele a Meta responde 500 code=1
+        # (medido 08/12/2026, token real e falso); com ele, 200 {"success": true}.
+        data={
+            "client_id": app_id,
+            "client_secret": app_secret,
+            "revoke_token": token,
+            "access_token": token,
+        },
         headers={"Authorization": f"Bearer {token}"},
         timeout=_TIMEOUT,
     )
