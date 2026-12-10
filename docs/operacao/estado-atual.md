@@ -8,7 +8,7 @@
 
 > **Última sessão:** [`session-2026-12-05-08-handoff.md`](session-2026-12-05-08-handoff.md) — 05–10/12:
 > **rotação automática do token Meta em produção** (#299, #301), WIF pelo ID do repo (#300). Token de 60
-> dias com 33 escopos (a Meta ignora `scope=`). A Meta segue desligada até a restrição de ativos.
+> dias com 33 escopos (a Meta ignora `scope=`). Ativos restritos a JP e Cabedelo (10/12); tools Meta leem, sincronização Meta desligada até limpar a parceria do BM.
 >
 > Antes: [`session-2026-12-04-handoff.md`](session-2026-12-04-handoff.md) — 04/12: Meta passa a
 > complementar o MCP oficial; `meta_search_geolocation` em produção (#294).
