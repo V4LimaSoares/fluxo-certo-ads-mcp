@@ -1,4 +1,4 @@
-# Sessão 05–08/12/2026: handoff da rotação automática do token Meta (em produção)
+# Sessão 05–10/12/2026: handoff da rotação automática do token Meta (em produção) e da restrição de ativos
 
 > Anterior: [`session-2026-12-04-handoff.md`](session-2026-12-04-handoff.md).
 > Spec: [`2026-12-05-meta-token-rotacao-design.md`](../superpowers/specs/2026-12-05-meta-token-rotacao-design.md).
@@ -96,3 +96,40 @@ A numeração continua a do handoff de 04/12.
    - apagar os arquivos `stories-*` de `C:\temp`;
    - ligar o mascaramento das execuções no n8n;
    - revisar os 6 admins da BM V4.
+
+## Atualização 10/12
+
+**Decisões do Wellington:**
+
+- Restringir os ativos do `v4-ads-mcp-integracao` a JP e Cabedelo.
+- Ligar a Meta para a Cabedelo entrar no cadastro, e depois **desligar a sincronização de novo e descomissionar** as contas reativadas.
+- **Manter o system user como Admin por ora**, como risco aceito.
+
+**Feito:**
+
+- **Restrição de ativos pela tela do BM.** O system user caiu de mais de 50 ativos para 13:
+  - contas JP e Cabedelo com ANALYZE;
+  - páginas e Instagram de JP e Cabedelo;
+  - app V4 Ads MCP;
+  - 2 domínios, 2 contas de WhatsApp e 2 contas de mensagens, que ficaram para decidir.
+- **Meta ligada e desligada no mesmo dia:**
+  - ligada pelo deploy `48650429054`;
+  - resync manual `nnl8p`: **reativou 26 contas**, entre elas a Cabedelo, sem revogar nada;
+  - `admin descomissionar --apply`: 24 contas, 0 grants;
+  - desligada pelo deploy `48651814772`, revisão `00011-nhs`.
+- **Cabedelo liberada no painel** pelo Wellington, e a leitura foi confirmada pela sessão "Verificação do dia".
+
+**Medido:**
+
+- O inventário Meta vem da parceria do BM (`client_ad_accounts` + `owned_ad_accounts`, em `src/meta_ads/partnership.py`), e não dos ativos do system user.
+- Um system user **Admin** lê toda conta do BM, mesmo sem atribuição: a conta V4 Lima Soares e a Fardim responderam 200 depois de removidas dos ativos.
+- O papel do system user não muda depois de criado: a tela "Editar informações" só permite mudar o nome e a função financeira.
+- As tools Meta leem com `META_HABILITADA=false`. O interruptor controla só a etapa Meta do resync e a reconciliação.
+
+**Erro desta sessão:** a página "Vagas JP" foi removida sem querer. A lista se deslocou depois de uma remoção e o clique pegou a linha errada. Dá para reverter em "Adicionar ativos".
+
+### Candidatos a finding (continuação)
+
+- **22. Restrição de ativos não limita system user Admin.** O token lê o BM inteiro. Família: guard mais estreito que a invariante (o controle aparente não é o controle real).
+- **23. O inventário Meta vem da parceria do BM, não do alcance do system user.** Restringir ativos não muda o que o resync reativa. Família: afirmação sem probe, porque eu previ "o resync verá só JP" sem ler `partnership.py`.
+- **24. Remoção em massa pela tela do BM desloca a lista.** Uma página ficou presa ao Instagram, a lista se deslocou e um clique removeu um ativo que não era o alvo. Família: ação destrutiva sem conferência por item. A conferência por diálogo pegou quase tudo, menos o clique que abriu o diálogo de outra linha.
