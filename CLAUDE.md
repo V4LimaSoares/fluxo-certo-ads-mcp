@@ -8,7 +8,7 @@ Operado pelo Wellington para **um único cliente**, a Mestre da Obra JP + Cabede
 
 - **Production:** `https://v4-ads-mcp-505452482961.southamerica-east1.run.app` — projeto GCP **`fluxo-certo-ads`** (Gmail do Wellington é owner e paga; migrado em 25/11 do `v4-ads-mcp`, que ficou na organização da V4 com faturamento desligado). Custom domain pendente (F67, via LB).
 - **Google Ads:** sem MCC próprio — login-customer-id **provisório** `7862230676` (a MDO, acesso direto do Gmail). API no nível **Básico** do projeto. O MCC `6436352492` é da V4.
-- **Meta Ads:** **desligada no produto** até a restrição de ativos do system user (decisão de 08/12). O token já subiu e **rotaciona sozinho** (job `v4-ads-mcp-meta-token`, 6 h, mesmo com a Meta desligada). **Nunca "Anular tokens" no `v4-ads-mcp-integracao`:** derruba o token do MCP e os tokens de página derivados. O BM `619664032237208` é do Wellington (decisão de 04/12). A Meta do produto **complementa o MCP oficial** da Meta: ver `estado-atual.md`.
+- **Meta Ads:** tools Meta **leem** (JP e Cabedelo); a **sincronização** segue desligada (`META_HABILITADA=false`) até limpar a parceria do BM — o inventário vem da parceria, e religar reativa contas de ex-clientes (10/12). O token já subiu e **rotaciona sozinho** (job `v4-ads-mcp-meta-token`, 6 h, mesmo com a Meta desligada). **Nunca "Anular tokens" no `v4-ads-mcp-integracao`:** derruba o token do MCP e os tokens de página derivados. O BM `619664032237208` é do Wellington (decisão de 04/12). A Meta do produto **complementa o MCP oficial** da Meta: ver `estado-atual.md`.
 - **Admin:** `wellington.ribeiro.eng@gmail.com` (os gestores `@v4company` estão sendo desativados — ver `estado-atual.md`)
 
 ## Stack
