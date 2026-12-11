@@ -73,4 +73,4 @@ docs/
 
 ## Repositório
 
-`https://github.com/V4LimaSoares/v4-ads-mcp` (transferido de `BadWolf1509` em 06/12) — solo dev em `main` (admin bypass); CI obrigatório.
+`https://github.com/V4LimaSoares/fluxo-certo-ads-mcp` (transferido de `BadWolf1509` em 06/12, renomeado de `v4-ads-mcp` em 10/12) — solo dev em `main` (admin bypass); CI obrigatório.

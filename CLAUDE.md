@@ -109,7 +109,7 @@ Solo dev on `main` (admin bypass). Commits: `feat(scope): …` / `fix(scope): �
 
 
 - **gcloud** ativo como `wellington.ribeiro.eng@gmail.com`, **owner** do projeto `fluxo-certo-ads` (`--project=fluxo-certo-ads`). A conta `@v4company.com` ainda está no `gcloud auth list`, mas o projeto dela (`v4-ads-mcp`) está sem faturamento. `git push` → deploy (WIF/`GCP_DEPLOY_SA`). Bootstrap de projeto novo: `python -m scripts.infra.bootstrap_projeto` (`infra-setup.md`).
-- **gh** authed `BadWolf1509`; o repo é `V4LimaSoares/v4-ads-mcp` desde 06/12 (transferido). O WIF do deploy confia no **ID** do repo (`1228102735`), não no nome.
+- **gh** authed `BadWolf1509`; o repo é `V4LimaSoares/fluxo-certo-ads-mcp` (transferido em 06/12, renomeado de `v4-ads-mcp` em 10/12; o diretório local e os recursos GCP seguem `v4-ads-mcp`). O WIF do deploy confia no **ID** do repo (`1228102735`), não no nome.
 - **Secret Manager:** `gcloud secrets versions access latest --secret=<NAME> --project=fluxo-certo-ads`. Secret novo entra no serviço e no `--set-secrets` do `deploy.yml`; lista em `convencoes/processo.md`.
 - **No psql no Windows** — `python+asyncpg` pra DB direto.
 - **Supabase MCP** em config; **Meta MCP oficial** (`ads_get_field_context` pra validar fields Meta) é conector da conta, com OAuth do usuário. **Claude in Chrome** disponível pra smoke visual — podem estar conectados dois Chromes; use o que tem a sessão do painel (`list_connected_browsers` → `select_browser`).

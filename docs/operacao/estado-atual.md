@@ -9,6 +9,8 @@
 > **Última sessão:** [`session-2026-12-05-08-handoff.md`](session-2026-12-05-08-handoff.md) — 05–10/12:
 > **rotação automática do token Meta em produção** (#299, #301), WIF pelo ID do repo (#300). Token de 60
 > dias com 33 escopos (a Meta ignora `scope=`). Ativos restritos a JP e Cabedelo (10/12); tools Meta leem, sincronização Meta desligada até limpar a parceria do BM.
+> Ainda em 10/12: 5 bumps do Dependabot consolidados (#304), OAuth em Produção conferido e repositório
+> renomeado para `fluxo-certo-ads-mcp`.
 >
 > Antes: [`session-2026-12-04-handoff.md`](session-2026-12-04-handoff.md) — 04/12: Meta passa a
 > complementar o MCP oficial; `meta_search_geolocation` em produção (#294).
@@ -41,17 +43,18 @@
 |---|---|
 | Projeto GCP | **`fluxo-certo-ads`** (número `505452482961`), sem organização, owner e faturamento do Gmail |
 | URL | **`https://v4-ads-mcp-505452482961.southamerica-east1.run.app`** — a única cadastrada no OAuth; o endereço alternativo `v4-ads-mcp-nbuw3bjhpq-rj.a.run.app` também responde, mas o login falha por ele |
-| Revisão | `v4-ads-mcp-00011-nhs`, 100% (deploy manual `48651814772`, commit `b3bb427a`, 10/12) |
+| Revisão | `v4-ads-mcp-00012-9lr`, 100% (CI + deploy `48661729490`, commit `6a2a4e76`, 10/12: #304, 5 bumps do Dependabot consolidados — anyio, google-auth, python-dotenv, python-multipart, uvloop); prova: leitura Google e Meta reais e job `meta-token` `mwj4q` `verificado` |
 | Saúde | `/health?deep=1` ok (`db: ok`, 85 tools, medido em 10/12); `/mcp` sem token → 401 |
+| Repositório | **`V4LimaSoares/fluxo-certo-ads-mcp`** (renomeado de `v4-ads-mcp` em 10/12; ID `1228102735`, no qual o WIF confia, então o deploy não mudou) |
 | Google Ads API | nível **Básico** (15.000 ops/dia) no projeto; medido com `plan_keyword_ideas` real |
 | Login-customer-id | **`7862230676`** (a própria MDO, acesso direto do Gmail) — **provisório**, sem MCC próprio |
 | Admin | `wellington.ribeiro.eng@gmail.com` (`bootstrap-admin`, audit `cli_bootstrap_admin`) |
-| OAuth | cliente web do projeto novo; marca **não verificada**; publicação em Produção pedida ao Wellington (em Teste, o token expira em 7 dias) — **não conferido** |
+| OAuth | cliente web do projeto novo; marca **não verificada**; app **"Em produção"** (Externo, 2 usuários), **conferido em 10/12** na tela de consentimento — sem o prazo de 7 dias do modo Teste |
 | Agendamentos | **`v4-ads-mcp-meta-token-6h` ligado em 08/12** (rotação do token Meta; execução manual `rnhh4`: `verificado`, 59 dias); e os dois de 25/11 ligados: `v4-ads-mcp-backup-weekly` (25/11, backup manual provado: 13 tabelas, audit 12853) e `v4-ads-mcp-resync-daily` (25/11, depois de uma rodada sem aplicar com exit 0: audits 12931–12935). Primeira rodada agendada aplicando, em 26/11 às 06:00 BRT (`v4-ads-mcp-resync-rz4c4`, audits 12936–12940): sucesso, 1 conta Google, nada adicionado, removido ou com `bumped`, Meta `{desligada: true}` e `conexoes_a_revogar=0` |
 | Escopo | **1 conta Google** (`7862230676`) e **2 Meta** (JP `act_27798855556414269` e Cabedelo `act_1792928835110525`, liberada em 10/12) ativas; 24 Meta descomissionadas de novo em 10/12 (o resync com a Meta ligada as reativou); 23 + 25 descomissionadas em 25/11 (`cli_decommission`, 48 linhas `*_access_cleanup`); grants vivos: 1 Google e 2 Meta; 1 conexão OAuth viva, todos do Gmail |
 | Meta | **sincronização desligada** (`META_HABILITADA=false`, `vars.META_BUSINESS_ID=619664032237208`): as **tools Meta leem** normalmente; o que para é a etapa Meta do resync e a reconciliação. **Não religar antes de limpar a parceria do BM:** o inventário vem de `client_ad_accounts` + `owned_ad_accounts` do BM, não dos ativos do system user (medido 10/12: 26 contas reativadas). Os 3 secrets na **v2** desde 08/12 (token do system user de 60 dias, vence ~06/02/2027, renovação automática ~07/01). **O job de rotação roda mesmo com a Meta desligada** (o interruptor só pesa sem token). **Risco aceito (10/12):** o `v4-ads-mcp-integracao` é **Admin** do BM e o token lê toda conta do BM, mesmo as que saíram dos ativos dele (medido: 200); o papel não muda depois de criado (a tela só edita nome e função financeira). Ativos atribuídos: contas JP e Cabedelo em ANALYZE, páginas e Instagram de JP e Cabedelo, app V4 Ads MCP, 2 domínios, 2 WhatsApp, 2 contas de mensagens |
 | Alertas | canal do Gmail + uptime + 3 métricas + **6 policies** (+ `meta_token_rodadas` e "job de rotação não roda há 23h30", 08/12) (IDs no `infra-setup.md`), versionados em `scripts/infra/monitoramento_defs/`; e-mail do job falho forçado **chegou** (confirmado pelo Wellington em 25/11) |
-| Conversões offline | fora deste repo: n8n `LW6C5uJNEytDfp07` (Casador, versão `ca23ac9a`) → Data Manager API, login `7862230676`. Acesso provado com `validateOnly` em 30/11; **importação e upload agendado não medidos** ([handoff](session-2026-11-30-handoff.md)) |
+| Conversões offline | fora deste repo: n8n `LW6C5uJNEytDfp07` (Casador, versão `ca23ac9a`) → Data Manager API, login `7862230676`. Acesso provado com `validateOnly` em 30/11; **envio agendado medido em 10/12**: último envio `loc-24068`, 09/12 às 09h00, status `ok` (depois da data em que a credencial cairia em modo Teste). Não medido: se a credencial do n8n usa o cliente OAuth deste projeto ([handoff](session-2026-11-30-handoff.md)) |
 | Banco | o mesmo Supabase (Session Pooler `:5432`), 11 migrations, `audit_log` íntegro |
 | Catálogo | até **F215** (~6.400 linhas, 631 KB); 24 candidatos sem catalogar: 10 no handoff de 24–25/11, 2 no de 30/11, 2 no de 04/12 e 10 no de 05–10/12 |
 
@@ -92,8 +95,6 @@ Nenhum. Os quatro de 25/11 fecharam no mesmo dia:
 
 ## Pendências que dependem do Wellington
 
-- Publicar o OAuth em Produção e entrar de novo (token emitido em Teste expira em 7 dias). Se estiver em
-  Teste, a credencial Data Manager do n8n, conectada em 30/11, **cai por volta de 07/12**.
 - n8n: ver se `MO-TEMP-OCI-validateOnly-login` e `MO-Casador-DataManager-TEST` estão inativos; se a
   credencial `Google Ads MDO JP` usa o cliente `299432068772`; e se a instância Evolution `Wellington
   Ribeiro V4`, por onde saem os alertas, continua sua.
