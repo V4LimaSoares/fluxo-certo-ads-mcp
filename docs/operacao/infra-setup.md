@@ -274,8 +274,9 @@ zero é o default e não é serializado. Não é bug: `COMPARISON_GT` com thresh
 ---
 
 ## GitHub
-- [x] Repo: `V4LimaSoares/v4-ads-mcp` (private; transferido de `BadWolf1509` em 06/12). ID imutável
-  `1228102735` (`gh api repos/V4LimaSoares/v4-ads-mcp --jq .id`) — é nele que o WIF confia, então
+- [x] Repo: `V4LimaSoares/fluxo-certo-ads-mcp` (private; transferido de `BadWolf1509` em 06/12,
+  renomeado de `v4-ads-mcp` em 10/12). ID imutável
+  `1228102735` (`gh api repos/V4LimaSoares/fluxo-certo-ads-mcp --jq .id`) — é nele que o WIF confia, então
   renomear ou transferir de novo não derruba o deploy; recriar o repo (ID novo) derruba.
 - [x] Branch protection on `main`: ha **required status check `test`** — o push de 2026-08-19 recebeu `remote: - Required status check "test" is expected.`, que o GitHub so emite quando a branch esta protegida. O fluxo e solo-dev com **admin bypass** (CLAUDE.md, "Git workflow"), entao o push passa mesmo com o check pendente; a protecao vale pra quem nao for admin. O checkbox ficou desmarcado por ~1 ano depois de a protecao existir.
 

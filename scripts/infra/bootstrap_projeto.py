@@ -27,7 +27,7 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-# ID numérico de `V4LimaSoares/v4-ads-mcp` (`gh api repos/V4LimaSoares/v4-ads-mcp --jq .id`).
+# ID numérico de `V4LimaSoares/fluxo-certo-ads-mcp` (`gh api repos/V4LimaSoares/fluxo-certo-ads-mcp --jq .id`).
 # O WIF confia no ID, não no nome: o nome muda em rename e transferência (BadWolf1509 ->
 # V4LimaSoares em 06/12 derrubou a federação) e um nome liberado pode ser reclamado por
 # outro dono; o ID não se reusa (Google, "Use immutable attributes in attribute mappings").
