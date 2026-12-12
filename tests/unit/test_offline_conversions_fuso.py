@@ -1,7 +1,7 @@
 """F146: `import_offline_conversions` assumia `-03:00` fixo — e 2 das 25 contas sao UTC-4.
 
 Achado pelo guard AST do F141 na primeira execucao. Dois lugares, mesma
-premissa ("V4 BR-invariant"):
+premissa ("invariante do produto"):
 
 - `_validate_payload_shape` interpretava o `conversion_date_time` (naive, digitado
   pelo gestor no relogio local) como `-03:00`. Numa conta UTC-4 isso torna o

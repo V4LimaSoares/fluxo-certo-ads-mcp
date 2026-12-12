@@ -116,11 +116,11 @@ def build_create_campaign(client: Any, customer_id: str, payload: dict[str, Any]
     MutateGoogleAdsRequest. Google replaces temp resource names with real IDs
     post-create. F13 (Sprint 3b.15) auto-returns resource_names array.
 
-    V4 invariants hardcoded:
+    product invariants hardcoded:
     - status PAUSED on create
     - advertising_channel_type SEARCH (v0)
     - network: target_google_search=True, target_search_network=False,
-      target_content_network=False (V4 defaults)
+      target_content_network=False (product defaults)
     - language: languageConstants/1014 (Portuguese)
     - budget delivery_method STANDARD
 
@@ -139,7 +139,7 @@ def build_create_campaign(client: Any, customer_id: str, payload: dict[str, Any]
     (``campaign.target_cpa.target_cpa_micros = X``) initialises the oneof in one step.
 
     Sprint 3b.24.4 F34: Google now REQUIRES ``contains_eu_political_advertising`` on
-    Campaign create. V4 is Brazilian — hardcoded DOES_NOT_CONTAIN_EU_POLITICAL_ADVERTISING.
+    Campaign create. The product is Brazil-only — hardcoded DOES_NOT_CONTAIN_EU_POLITICAL_ADVERTISING.
 
     Sprint 3b.24.4 F35: ``manual_cpc.enhanced_cpc_enabled`` is deprecated by Google and
     is rejected on Campaign create (OPERATION_NOT_PERMITTED_FOR_CONTEXT). Removed from
@@ -164,7 +164,7 @@ def build_create_campaign(client: Any, customer_id: str, payload: dict[str, Any]
     budget.name = f"{payload['name']} - budget"
     budget.amount_micros = brl_para_micros(payload["daily_budget_brl"])
     budget.delivery_method = budget_delivery_enum.STANDARD
-    budget.explicitly_shared = False  # V4 invariant — standalone budget; shared=True is only
+    budget.explicitly_shared = False  # product invariant — standalone budget; shared=True is only
     # for portfolio bidding strategies. Standalone strategies (MAX_CONVERSIONS, TARGET_CPA, etc)
     # require explicitly_shared=False. Sprint 3b.24.2 F32 fix.
     operations.append(budget_op_wrap)
@@ -175,17 +175,17 @@ def build_create_campaign(client: Any, customer_id: str, payload: dict[str, Any]
     campaign = campaign_op.create
     campaign.resource_name = campaign_temp_path
     campaign.name = payload["name"]
-    campaign.status = status_enum.PAUSED  # V4 invariant
+    campaign.status = status_enum.PAUSED  # product invariant
     campaign.advertising_channel_type = channel_enum.SEARCH  # v0
     campaign.campaign_budget = budget_temp_path  # temp ref
 
     # F34 (Sprint 3b.24.4): Google added contains_eu_political_advertising as
-    # REQUIRED on Campaign create. V4 is Brazilian — no EU political ads (hardcoded).
+    # REQUIRED on Campaign create. The product is Brazil-only — no EU political ads (hardcoded).
     campaign.contains_eu_political_advertising = (
         client.enums.EuPoliticalAdvertisingStatusEnum.DOES_NOT_CONTAIN_EU_POLITICAL_ADVERTISING
     )
 
-    # Network settings V4 invariants
+    # Network settings product invariants
     campaign.network_settings.target_google_search = True
     campaign.network_settings.target_search_network = False  # No Search Partners
     campaign.network_settings.target_content_network = False  # No Display
@@ -272,7 +272,7 @@ def build_create_campaign(client: Any, customer_id: str, payload: dict[str, Any]
     lang_op = lang_op_wrap.campaign_criterion_operation
     lang_crit = lang_op.create
     lang_crit.campaign = campaign_temp_path  # temp ref
-    lang_crit.language.language_constant = "languageConstants/1014"  # PT (V4)
+    lang_crit.language.language_constant = "languageConstants/1014"  # PT (pt-BR)
     operations.append(lang_op_wrap)
 
     return operations

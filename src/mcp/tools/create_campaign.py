@@ -8,7 +8,7 @@ pattern (Sprint 3b.19B established): N+M+2 ops em single MutateGoogleAdsRequest:
 - N campaign_criterion_operations (locations, references temp campaign path)
 - 1 campaign_criterion_operation (PT language, references temp campaign path)
 
-V4 invariants hardcoded (no schema fields):
+product invariants hardcoded (no schema fields):
 - status = PAUSED on create
 - advertising_channel_type = SEARCH (v0 only)
 - network: Search Partners OFF, Display Network OFF
@@ -161,7 +161,7 @@ async def create_campaign(args: dict[str, Any]) -> dict[str, Any]:
     if shape_error:
         return error_envelope("create_campaign", shape_error)
 
-    # Pre-flight: V4 BR-invariant geo validation
+    # Pre-flight: product invariant geo validation
     error = await validate_geo_target_constants_br_only(
         manager_id=ctx.manager_id,
         session_id=ctx.session_id,

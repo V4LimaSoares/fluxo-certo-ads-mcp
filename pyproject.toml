@@ -1,7 +1,7 @@
 [project]
 name = "v4-ads-mcp"
 version = "0.1.0"
-description = "V4 Ads MCP — Google Ads + Meta Ads control via MCP"
+description = "Fluxo Certo Ads — Google Ads + Meta Ads control via MCP"
 requires-python = ">=3.12,<3.14"
 dependencies = [
     "fastapi>=0.115.0",

@@ -3,7 +3,7 @@
 O botão "Copiar mensagem" de /admin/invites copia `data-v4-copy-text`. A
 mensagem era montada num `{% set %}` em bloco, que sob autoescape vira
 `Markup` e não é re-escapada no atributo: a `"` de `(botão "Entrar com
-Google V4")` fechava o atributo e o gestor recebia o texto cortado ali
+Google V4", marca antiga)` fechava o atributo e o gestor recebia o texto cortado ali
 (07/10, convite do Luiz Felipe).
 
 O teste lê o atributo como o browser lê — via parser de HTML, depois de

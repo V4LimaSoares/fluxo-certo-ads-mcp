@@ -1,18 +1,18 @@
 # bucket: defer
 """Tool: import_offline_conversions — upload N offline conversions via ConversionUploadService.
 
-Sprint 3b.26. First V4 tool that does NOT use GoogleAdsService.mutate. Uses
+Sprint 3b.26. First tool that does NOT use GoogleAdsService.mutate. Uses
 ConversionUploadService.UploadClickConversions instead — different request/response
 shape. F13 cross-cutting NOT applied (custom response with applied_count + failures).
 
 Always-CONFIRM (creates ROAS-attribution signals — sensitive per spec §7.1).
 partial_failure=True per Google docs: individual conversion failures don't block batch.
 
-V4 invariants hardcoded (no schema fields):
+product invariants hardcoded (no schema fields):
 - currency_code = "BRL"
 - conversion_date_time e interpretado no FUSO DA CONTA (google_ads_accounts.time_zone) e o
   builder anexa o offset desse fuso (F146: era "-03:00" fixo; 2 contas sao UTC-4)
-- consent.ad_user_data = GRANTED (LGPD V4-aligned — gestor confirma consent antes CRM)
+- consent.ad_user_data = GRANTED (LGPD-aligned — gestor confirma consent antes CRM)
 - partial_failure = True (Google's recommendation)
 - debug_enabled = False
 

@@ -239,7 +239,7 @@ async def test_upload_constructs_request_with_correct_customer_id_and_partial_fa
 
 @pytest.mark.asyncio
 async def test_upload_sets_currency_brl_per_v4_invariant():
-    """ProtoFieldCapture: asserts ClickConversion.currency_code = 'BRL' (V4 invariant).
+    """ProtoFieldCapture: asserts ClickConversion.currency_code = 'BRL' (product invariant).
 
     Uses make_capture_client so an accidental field removal would raise at test
     time instead of silently passing (F42-recurrence mitigation).
@@ -298,7 +298,7 @@ async def test_upload_appends_minus_03_timezone_per_v4_invariant():
 
 @pytest.mark.asyncio
 async def test_upload_sets_consent_granted_per_v4_invariant_lgpd():
-    """ProtoFieldCapture: asserts consent.ad_user_data = GRANTED (LGPD V4 invariant).
+    """ProtoFieldCapture: asserts consent.ad_user_data = GRANTED (LGPD product invariant).
 
     Nested field accessed via op.field('consent.ad_user_data') — CapturedOp
     traverses the _SubCapture chain for nested proto messages.

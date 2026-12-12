@@ -5,7 +5,7 @@ Always-CONFIRM (creates sao sensitive per spec §7.1). Pre-flight validates
 parent campaigns: existence, not REMOVED, channel type compatibility, and
 F12-style bidding strategy check if cpc_bid_micros provided.
 
-Default status: PAUSED (safe default — match V4 playbook setup → review →
+Default status: PAUSED (safe default — match the playbook setup → review →
 activate flow). Newly-created ad_group has no keywords/ads yet.
 
 Not idempotent from MCP side, but Google enforces name uniqueness within

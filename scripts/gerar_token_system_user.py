@@ -1,6 +1,6 @@
 """Gera o token do system user Meta com `scope` explícito e validade de 60 dias.
 
-Por que existe: o app V4 Ads MCP tem 14 casos de uso, que a Meta não deixa remover,
+Por que existe: o app Fluxo Certo Ads tem 14 casos de uso, que a Meta não deixa remover,
 e o "Gerar token" do BM oferece as 32 permissões travadas. O script pede `scope` com os
 4 escopos de leitura, mas a Meta IGNORA esse parâmetro (medido 08/12/2026: o token saiu
 com 33 escopos). Por isso o relato vem do debug_token, não do pedido; o menor privilégio
@@ -12,7 +12,7 @@ ou 500 code=2). Depois de aprovado, a MESMA chamada devolve o token (medido 08/1
 
 Entrada por ARQUIVO, nunca por argumento nem chat:
   --admin-token-file  token do SEU usuário (administrador do BM) com business_management,
-                      tirado no Graph API Explorer com o app V4 Ads MCP selecionado;
+                      tirado no Graph API Explorer com o app Fluxo Certo Ads selecionado;
   --app-secret-file   segredo do app (para o appsecret_proof).
 Saída: o token novo gravado em --saida. Imprime só fatos, nunca valores. Apague os três
 arquivos depois de subir o token como versão nova de `meta-system-user-token`.

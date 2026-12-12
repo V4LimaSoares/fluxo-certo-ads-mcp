@@ -1,7 +1,7 @@
 """Static catalog of GAQL resources + their commonly attributable fields.
 
-Used by list_gaql_resources tool. A lista e curada (os recursos mais usados na
-V4), nao um espelho completo do SDK, e fica travada contra o proto de
+Used by list_gaql_resources tool. A lista e curada (os recursos mais usados pelos
+gestores), nao um espelho completo do SDK, e fica travada contra o proto de
 `GoogleAdsRow` pelo teste `tests/unit/test_catalogo_gaql_estatico.py`: campo
 que o proto nao tem derruba o teste.
 """

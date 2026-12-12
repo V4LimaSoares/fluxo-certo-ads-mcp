@@ -43,7 +43,7 @@ def test_normalize_and_hash_phone_e164_already_formatted():
 
 
 def test_normalize_and_hash_phone_default_to_br_plus55():
-    """V4 invariant: phone sem country code → assume +55 BR."""
+    """product invariant: phone sem country code → assume +55 BR."""
     from src.google_ads.customer_match import _normalize_and_hash_phone
 
     result_no_prefix = _normalize_and_hash_phone("11987654321")

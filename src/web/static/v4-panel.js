@@ -1,4 +1,4 @@
-/* Comportamento do painel V4.
+/* Comportamento do painel Fluxo Certo Ads.
  *
  * Existe pra que a CSP possa rodar sem `script-src 'unsafe-inline'`: todo
  * handler que antes vivia em atributo (onclick/oninput/onchange/hx-on) virou

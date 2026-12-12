@@ -1,4 +1,4 @@
-# V4 Ads MCP — agent context
+# Fluxo Certo Ads — agent context
 
 **O contexto canônico deste repo é o [`CLAUDE.md`](CLAUDE.md). Leia-o primeiro — ele vale integralmente para o Codex.**
 

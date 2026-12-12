@@ -620,7 +620,7 @@ async def validate_geo_target_constants_br_only(
 
     Validates each geo_target_constant resource_name:
     1. Exists in Google Ads (queryable via GAQL)
-    2. country_code == "BR" (V4 invariant — all V4 accounts in Brazil)
+    2. country_code == "BR" (product invariant — all accounts are in Brazil)
 
     Performs 1 GAQL batch lookup. Returns first-offender error in INPUT order.
 

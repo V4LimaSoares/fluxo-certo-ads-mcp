@@ -317,7 +317,7 @@ def make_capture_client() -> MagicMock:
     client.enums.BudgetDeliveryMethodEnum = _BareEnumDict()
     client.enums.AdvertisingChannelTypeEnum = _BareEnumDict()
     client.enums.CampaignStatusEnum = _BareEnumDict()
-    # F34 (Sprint 3b.24.4): EU political advertising compliance — V4 always
+    # F34 (Sprint 3b.24.4): EU political advertising compliance — the product always
     # DOES_NOT_CONTAIN_EU_POLITICAL_ADVERTISING (Brazilian advertiser).
     client.enums.EuPoliticalAdvertisingStatusEnum = _BareEnumDict()
 

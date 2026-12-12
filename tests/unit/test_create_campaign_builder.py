@@ -41,7 +41,7 @@ def test_builder_happy_path_max_conversions_minimal():
     assert campaign_op.field("campaign_operation.create.status") == "PAUSED"
     assert campaign_op.field("campaign_operation.create.advertising_channel_type") == "SEARCH"
     assert "campaignBudgets/-1" in campaign_op.field("campaign_operation.create.campaign_budget")
-    # Network settings V4 defaults
+    # Network settings product defaults
     assert (
         campaign_op.field("campaign_operation.create.network_settings.target_google_search") is True
     )
@@ -120,7 +120,7 @@ def test_builder_manual_cpc_marks_oneof():
 def test_builder_sets_eu_political_advertising_field():
     """F34 (Sprint 3b.24.4): contains_eu_political_advertising must be set on every create.
 
-    Google added this as REQUIRED. V4 is Brazilian — always DOES_NOT_CONTAIN.
+    Google added this as REQUIRED. The product is Brazil-only — always DOES_NOT_CONTAIN.
     """
     from src.google_ads.mutates.campaigns import build_create_campaign
 

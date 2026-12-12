@@ -5,7 +5,7 @@ Always-CONFIRM (creates sensitive per spec §7.1; rules affect ROAS attribution
 via conditional value boost). Chained mutation: N rule operations + 1 RuleSet
 operation em single MutateGoogleAdsRequest.
 
-V4 invariants:
+product invariants:
 - status: always ENABLED on create
 - geo targets validated as BR-only via pre-flight
 - attachment to CUSTOMER (account-wide) or CAMPAIGN (campaign-scoped)

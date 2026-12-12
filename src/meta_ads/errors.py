@@ -1,4 +1,4 @@
-"""Map Meta Graph API errors → PT-BR friendly errors for V4 gestores."""
+"""Map Meta Graph API errors → PT-BR friendly errors for gestores."""
 
 import re
 from dataclasses import dataclass

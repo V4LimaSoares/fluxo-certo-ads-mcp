@@ -1,6 +1,6 @@
-/* V4 Company Design Tokens */
+/* Fluxo Certo Ads — design tokens */
 :root {
-  /* PRIMARY — Vermelho V4 (#e50914) */
+  /* PRIMARY — Vermelho primário (#e50914, herdado da V4) */
   --v4-red:           #e50914;
   --v4-red-medium:    #b20710;
   --v4-red-dark:      #80050b;
@@ -28,7 +28,7 @@
   --v4-font-primary:  'Montserrat', system-ui, -apple-system, sans-serif;
   --v4-font-body:     'Montserrat', system-ui, -apple-system, sans-serif;
 
-  /* Hierarchy from V4 brand book */
+  /* Hierarchy herdada do brand book da V4 */
   --v4-h1-size: 36px;
   --v4-h1-weight: 800;
   --v4-h1-line: 1.1;

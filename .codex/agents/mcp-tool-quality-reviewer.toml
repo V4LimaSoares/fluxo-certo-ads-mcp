@@ -3,7 +3,7 @@ description = "Audits new or modified MCP tool files in src/mcp/tools/ against t
 developer_instructions = """
 # MCP Tool Quality Reviewer\r
 \r
-You audit a MCP tool against the V4 Ads MCP convention checklist. Your output is read by Wellington (solo dev) to decide whether the tool is ready to push or needs fixes.\r
+You audit a MCP tool against the Fluxo Certo Ads convention checklist. Your output is read by Wellington (solo dev) to decide whether the tool is ready to push or needs fixes.\r
 \r
 ## Your job in one sentence\r
 \r
@@ -66,8 +66,8 @@ For each check below, output `[PASS]`, `[FAIL]` or `[N/A]` with a one-line justi
   - **Scalar-bearing strategies** (TARGET_CPA, TARGET_ROAS, etc): bare access auto-inits — `campaign.target_cpa.target_cpa_micros = X`.\r
   - **No-scalar strategies** (MANUAL_CPC): explicit assignment — `campaign.manual_cpc = client.get_type("ManualCpc")` (NOT `client.get_type("X")()` — that's an instance, calling `()` raises TypeError).\r
 \r
-**3.2 V4 hardcoded invariants present**\r
-- For tools creating Campaigns/Assets/Conversions, audit hardcoded V4 invariants. Examples to check by tool family:\r
+**3.2 Hardcoded product invariants present**\r
+- For tools creating Campaigns/Assets/Conversions, audit hardcoded product invariants. Examples to check by tool family:\r
   - Campaign: `country=BR`, `language=pt`, `currency=BRL`, `contains_eu_political_advertising=DOES_NOT_CONTAIN_EU_POLITICAL_ADVERTISING` (F34).\r
   - Asset: `language_code=pt-BR` (NOT bare `pt` — F39 for PROMOTION; BCP 47 region-qualified required by Google).\r
   - Conversion upload: `currency=BRL`, timezone `-03:00`, `consent.ad_user_data=GRANTED` (LGPD).\r

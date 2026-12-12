@@ -73,7 +73,7 @@ class MatchedSearchTerm:
 
 @dataclass(frozen=True, slots=True)
 class SuggestedNegative:
-    """Suggestion pra add_negative_keywords (V4 manual apply)."""
+    """Suggestion pra add_negative_keywords (manual apply)."""
 
     text: str
     match_type: str  # "EXACT" | "PHRASE"

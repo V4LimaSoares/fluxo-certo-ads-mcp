@@ -146,7 +146,7 @@ async def test_dispatcher_creates_job_with_customer_match_metadata(fake_ctx):
 
 @pytest.mark.asyncio
 async def test_dispatcher_consent_lgpd_invariants_granted(fake_ctx):
-    """V4 invariant: consent.ad_user_data + consent.ad_personalization GRANTED."""
+    """product invariant: consent.ad_user_data + consent.ad_personalization GRANTED."""
     from src.google_ads.customer_match import run_offline_user_data_job
 
     client, service = _make_capture_client_with_offline_user_data_job_service()
@@ -180,7 +180,7 @@ async def test_dispatcher_consent_lgpd_invariants_granted(fake_ctx):
 
 @pytest.mark.asyncio
 async def test_dispatcher_add_operations_partial_failure_true(fake_ctx):
-    """V4 invariant: enable_partial_failure=True na add_operations request."""
+    """product invariant: enable_partial_failure=True na add_operations request."""
     from src.google_ads.customer_match import run_offline_user_data_job
 
     client, service = _make_capture_client_with_offline_user_data_job_service()

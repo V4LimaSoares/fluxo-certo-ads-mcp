@@ -1,5 +1,5 @@
 # bucket: always
-"""Tool: detect_drift — auditar mudanças NÃO-autorizadas pós-batch V4.
+"""Tool: detect_drift — auditar mudanças NÃO-autorizadas pós-lote.
 
 Sprint 3b.33 — W1 do dogfood 2026-05-21 MO-JP+CAB (ICE 486).
 Wrapper sobre get_change_history + pure aggregator com 3 flags acionáveis.

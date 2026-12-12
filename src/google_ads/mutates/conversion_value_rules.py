@@ -13,7 +13,7 @@ Chained mutation pattern (validated via context7 + Google Ads API docs):
 - Google Ads server executes em ordem; replaces temp paths com real IDs
 - F13 retorna real resource_names no apply response
 
-V4 invariants:
+product invariants:
 - status: sempre ENABLED on create (consistent com 3b.19A ConversionAction)
 - geo targets validated as BR-only via pre-flight helper (Task 1)
 
@@ -104,7 +104,7 @@ def build_create_conversion_value_rule_set(
                 geo_cond.get("geo_match_type", "ANY")
             ]
 
-        rule.status = rule_status_enum.ENABLED  # V4 invariant: always ENABLED on create
+        rule.status = rule_status_enum.ENABLED  # product invariant: always ENABLED on create
         operations.append(op)
 
     # Build RuleSet op referencing temp paths
@@ -129,7 +129,7 @@ def build_create_conversion_value_rule_set(
     # Google API only accepts empty / [STORE_VISIT] / [STORE_SALE] for this
     # field; the 13-cat whitelist herdada de 3b.19A was invalid here.
 
-    rs.status = set_status_enum.ENABLED  # V4 invariant: always ENABLED on create
+    rs.status = set_status_enum.ENABLED  # product invariant: always ENABLED on create
 
     # Reference temp paths via rs.conversion_value_rules (repeated STRING field)
     # "The conversion_value_rules field lists the resource names of the rules

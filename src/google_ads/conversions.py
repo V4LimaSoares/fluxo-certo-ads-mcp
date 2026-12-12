@@ -131,10 +131,10 @@ async def run_conversion_upload(
                 f"{conv['conversion_date_time']}{utc_offset(conv['conversion_date_time'], zone)}"
             )
             click_conv.conversion_value = float(conv["conversion_value_brl"])
-            click_conv.currency_code = "BRL"  # V4 invariant
+            click_conv.currency_code = "BRL"  # product invariant
             if "order_id" in conv:
                 click_conv.order_id = conv["order_id"]
-            # V4 invariant: LGPD consent GRANTED
+            # product invariant: LGPD consent GRANTED
             click_conv.consent.ad_user_data = consent_granted
             request.conversions.append(click_conv)
 

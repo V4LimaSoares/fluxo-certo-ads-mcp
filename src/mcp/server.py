@@ -86,7 +86,7 @@ def build_server() -> Any:
         # Expose bucket classification via 2 _meta fields:
         #
         # 1. `com.v4company/bucket` (always present) — reverse-DNS namespacing
-        #    per MCP spec, value "always" or "defer". V4-specific introspection.
+        #    per MCP spec, value "always" or "defer". Product-specific introspection.
         #
         # 2. `anthropic/alwaysLoad` (only when bucket="always") — Anthropic Claude
         #    Code standard MCP field (D3 finding 3b.39). With ENABLE_TOOL_SEARCH

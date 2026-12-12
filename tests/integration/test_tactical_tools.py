@@ -122,7 +122,7 @@ async def test_ad_performance_includes_headlines(ctx_mcp):
             "status": "ENABLED",
             "type": "RESPONSIVE_SEARCH_AD",
             "ad_strength": "GOOD",
-            "headlines": ["V4 Ads", "Loja oficial", "Promocao"],
+            "headlines": ["Fluxo Ads", "Loja oficial", "Promocao"],
             "descriptions": ["Compre agora", "Frete gratis"],
             "final_urls": ["https://v4company.com"],
             "ad_group_id": "g1",

@@ -1,10 +1,10 @@
 """Mutate builders for conversion_action operations.
 
 Sprint 3b.19A — primeiro arquivo dessa categoria. ConversionAction é
-customer-level (sem parent campaign/ad_group). V4 invariants:
+customer-level (sem parent campaign/ad_group). product invariants:
 - status: sempre ENABLED on create (diferente de create_ad_group/create_rsa
   que defaultam PAUSED — gestor quer ativacao imediata)
-- currency_code: hardcoded "BRL" (V4 = Brazil only)
+- currency_code: hardcoded "BRL" (Brazil-only product)
 - counting_type: defaults to ONE_PER_CLICK when omitted
 
 Proto attribute notes (validated via context7 google-ads-python pre-Task 2):
@@ -52,14 +52,14 @@ def build_create_conversion_action(
         ca.name = spec["name"]
         ca.category = cat_enum[spec["category"]]
         ca.type_ = type_enum[spec["type"]]
-        ca.status = status_enum.ENABLED  # V4 invariant: always ENABLED on create
+        ca.status = status_enum.ENABLED  # product invariant: always ENABLED on create
         ca.counting_type = counting_enum[
-            spec.get("counting_type", "ONE_PER_CLICK")  # V4 invariant default
+            spec.get("counting_type", "ONE_PER_CLICK")  # product invariant default
         ]
 
         if "value_settings" in spec:
             vs = spec["value_settings"]
-            ca.value_settings.default_currency_code = "BRL"  # V4 invariant
+            ca.value_settings.default_currency_code = "BRL"  # product invariant
             if "default_value_brl" in vs:
                 ca.value_settings.default_value = vs["default_value_brl"]
             if "always_use_default_value" in vs:

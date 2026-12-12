@@ -28,7 +28,7 @@ def test_builder_sets_name_category_type() -> None:
 
 
 def test_builder_sets_status_enabled_default() -> None:
-    """status always ENABLED on create (V4 invariant — diferente de create_ad_group/create_rsa)."""
+    """status always ENABLED on create (product invariant — diferente de create_ad_group/create_rsa)."""
     client = make_capture_client()
     ops = build_create_conversion_action(
         client,
@@ -64,7 +64,7 @@ def test_builder_sets_counting_type_many_per_click_when_provided() -> None:
 
 
 def test_builder_value_settings_with_brl_hardcode() -> None:
-    """value_settings provided → currency_code='BRL' (V4 invariant), default_value + always_use_default_value set."""
+    """value_settings provided → currency_code='BRL' (product invariant), default_value + always_use_default_value set."""
     client = make_capture_client()
     ops = build_create_conversion_action(
         client,
