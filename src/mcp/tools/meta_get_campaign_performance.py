@@ -2,7 +2,7 @@
 """meta_get_campaign_performance — Performance por campanha Meta (Sprint M.3).
 
 Paridade com Google get_campaign_performance: flat list ordenada por spend DESC.
-Bucket=always (Pareto Meta top usage — primeira pergunta gestor V4).
+Bucket=always (Pareto Meta top usage — primeira pergunta do gestor).
 """
 
 from copy import deepcopy

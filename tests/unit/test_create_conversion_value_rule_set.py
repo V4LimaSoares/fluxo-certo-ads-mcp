@@ -150,7 +150,7 @@ async def test_preflight_rejects_non_br_geo_target(ctx_mcp) -> None:
             AsyncMock(
                 return_value=(
                     "Geo target 'United States' (geoTargetConstants/2840) tem "
-                    "country_code 'US', esperado 'BR' (V4 invariant)."
+                    "country_code 'US', esperado 'BR' (product invariant)."
                 )
             ),
         ),

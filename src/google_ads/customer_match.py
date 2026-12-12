@@ -4,7 +4,7 @@ Sprint 3b.28 — segundo dispatcher non-mutate fora de GoogleAdsService.mutate
 (paralelo a src/google_ads/conversions.py do Sprint 3b.26).
 
 SHA-256 hex digest client-side per Google Ads Customer Match spec.
-V4 invariants: phone default country_code +55 (BR-only V4), LGPD consent
+product invariants: phone default country_code +55 (Brazil-only product), LGPD consent
 GRANTED hardcoded em metadata, enable_partial_failure=True.
 """
 
@@ -47,7 +47,7 @@ def _normalize_and_hash_email(plaintext: str) -> str:
 def _normalize_and_hash_phone(plaintext: str) -> str:
     """E.164 normalize + SHA-256 hex digest.
 
-    V4 invariant: phone sem country code prefix (+) → assume +55 (BR).
+    product invariant: phone sem country code prefix (+) → assume +55 (BR).
     Strip non-digit chars except leading +. Numero BR começando com 0 (DDD
     legacy) tem 0 removido antes de adicionar +55.
 

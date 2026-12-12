@@ -2,7 +2,7 @@
 """Tool: get_change_history - audit-log of recent changes to the account.
 
 Wraps the change_event GAQL resource with structured filters and a summary
-block. Two V4 skills (auditoria-google-ads + analise-performance-google-ads)
+block. Two traffic skills (auditoria-google-ads + analise-performance-google-ads)
 call this as 'CRITICO antes de tudo' to detect:
 - Auto-apply Recommendations (client_type em AUTO_APPLY_CLIENT_TYPES)
 - Structural changes (geo settings, conversion actions, bidding strategy)
@@ -22,7 +22,7 @@ MO-JP+CAB pós-reverts Pedro 21/05):
   afeta MÚLTIPLOS campos, não apenas `campaign.status` — também
   `ai_max_setting.enable_ai_max`, `asset_automation_settings`,
   `text_guidelines.messaging_restrictions`, etc.
-- Padrão V4 pra validar estado ATUAL pós-mutação (revert/incident recovery):
+- Padrão pra validar estado ATUAL pós-mutação (revert/incident recovery):
   use `run_gaql FROM campaign` como LEADING indicator (real-time) e
   `get_change_history` como LAGGING (audit log). Se divergirem, confie no
   leading. Se um campo opcional não retornar no GAQL, está vazio/removido.

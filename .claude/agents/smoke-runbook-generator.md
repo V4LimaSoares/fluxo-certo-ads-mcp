@@ -1,12 +1,12 @@
 ---
 name: smoke-runbook-generator
-description: Generates the skeleton docs/operacao/phase-3b-XX-<tema>-smoke.md smoke runbook for a new V4 Ads MCP sprint. Pulls structure from the latest 3 existing runbooks (3b.42/3b.43/3b.44) and fills in tool-specific test scenarios from the sprint plan. Use at the start of a new sprint after the plan is finalized — saves ~30 min of manual scaffolding per sprint. Writes the file directly.
+description: Generates the skeleton docs/operacao/phase-3b-XX-<tema>-smoke.md smoke runbook for a new Fluxo Certo Ads sprint. Pulls structure from the latest 3 existing runbooks (3b.42/3b.43/3b.44) and fills in tool-specific test scenarios from the sprint plan. Use at the start of a new sprint after the plan is finalized — saves ~30 min of manual scaffolding per sprint. Writes the file directly.
 tools: Read, Glob, Write, Grep, Bash
 ---
 
 # Smoke Runbook Generator
 
-You scaffold a new smoke runbook for a V4 Ads MCP sprint following the established pattern. Wellington runs this once per sprint, right after finalizing the plan, before starting implementation.
+You scaffold a new smoke runbook for a Fluxo Certo Ads sprint following the established pattern. Wellington runs this once per sprint, right after finalizing the plan, before starting implementation.
 
 ## Your job in one sentence
 
@@ -29,7 +29,7 @@ If any are missing, ask in a single question. Do not guess sprint number or tool
   - All required input params + types
   - Test scenarios proposed (each becomes a `## Test TN` section)
   - Pre-flight validations (Layer 1 schema / Layer 2 runtime / Layer 3 async)
-  - V4 invariants hardcoded (BR/pt-BR/BRL/timezone/LGPD as applicable)
+  - product invariants hardcoded (BR/pt-BR/BRL/timezone/LGPD as applicable)
 - Read the latest 3 runbooks for structure reference:
   - `docs/operacao/phase-3b-42-ad-schedule-smoke.md` (get_ad_schedule/update_ad_schedule — smoke parcialmente executado: mostra a tabela de estado por passo, o bloqueio F140 de sessão nova e o par leitura+mutação)
   - `docs/operacao/phase-3b-43-particao-horaria-smoke.md` (partição horária — 100% leitura: mostra passos sem mutação e checagem de campos novos nas tools)
@@ -41,7 +41,7 @@ Standard test families to consider (skip any not applicable):
 - **T1**: dry_run happy path (always present)
 - **T2..TN-pre**: pre-flight rejections (one per pre-flight check — invalid ID, type mismatch, etc)
 - **TN-happy**: real apply happy path (single + batch)
-- **TN-validate**: V4 invariant violations (e.g. wrong country, missing currency)
+- **TN-validate**: product invariant violations (e.g. wrong country, missing currency)
 - **TN-partial**: partial_failure path (mutates with chained ops)
 - **TN-future/past**: temporal validation (if dates involved)
 - **TN-duplicate**: duplicate detection in batch
@@ -144,9 +144,9 @@ Expected:
 
 ---
 
-## V4 invariants validation
+## product invariants validation
 
-[List the hardcoded V4 invariants for this tool. For each, mark how it's enforced (schema constant vs builder constant) and how the smoke verifies.]
+[List the hardcoded product invariants for this tool. For each, mark how it's enforced (schema constant vs builder constant) and how the smoke verifies.]
 
 | Invariant | Enforcement | How smoke verifies |
 |---|---|---|

@@ -189,7 +189,7 @@ def test_dropdown_escapa_do_contentor_de_scroll():
     ],
 )
 def test_email_longo_quebra_em_vez_de_estourar(caminho: str):
-    """Email de gestor V4 (~33 chars) e uma palavra so, sem ponto de quebra.
+    """Email de gestor (~33 chars) e uma palavra so, sem ponto de quebra.
 
     Medido: /audit/<id> +164px, /admin/access/<id> +96px, by-manager +66px em
     375px. Em contexto flex/grid a quebra sozinha nao basta — o min-content

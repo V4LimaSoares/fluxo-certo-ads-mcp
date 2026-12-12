@@ -6,7 +6,7 @@ pattern (Sprint 3b.19B established): 2N ops em single MutateGoogleAdsRequest:
 - N asset_operation.create
 - N {customer|campaign|ad_group}_asset_operation.create (refs temp asset paths)
 
-V4 invariants hardcoded (no schema fields):
+product invariants hardcoded (no schema fields):
 - country_code = "BR" (CALL)
 - language_code = "pt" (PROMOTION)
 - currency_code = "BRL" (PROMOTION.money_amount_off)
@@ -29,7 +29,7 @@ _ATTACHMENT_LEVELS = ["CUSTOMER", "CAMPAIGN", "AD_GROUP"]
 # Google rejects ALL_CAPS values like "SERVICE_CATALOG" with "input string value is invalid".
 # API expects display strings from Google's localized whitelist at
 # https://developers.google.com/google-ads/api/data/structured-snippet-headers
-# V4 BR-invariant: use Portuguese (pt-BR) display strings.
+# product invariant: use Portuguese (pt-BR) display strings.
 #
 # Empirically verified PT-BR values (Sprint 3b.25.x per-value probe em Nutry 2026-05-20):
 # - "Comodidades" ✅

@@ -61,7 +61,7 @@ def test_single_email_match_no_drift():
 
 
 def test_multi_email_match_partial_drift():
-    """V4 multi-gestor: 2 emails autorizados, 1 não-autorizado."""
+    """Multi-gestor: 2 emails autorizados, 1 não-autorizado."""
     rows = [
         _make_row(user_email="wellinton@v4company.com"),
         _make_row(user_email="lucas@v4company.com"),

@@ -6,9 +6,9 @@ ROAS attribution + Smart Bidding strategies). Pre-flight rejects duplicate
 names via GAQL batch lookup. ConversionActions are customer-level (no parent
 campaign/ad_group required).
 
-V4 invariants:
+product invariants:
 - status: always ENABLED on create (gestor wants immediate activation)
-- currency_code: hardcoded "BRL" (V4 = Brazil only)
+- currency_code: hardcoded "BRL" (Brazil-only product)
 - counting_type: defaults ONE_PER_CLICK when omitted
 
 Out of scope v0:

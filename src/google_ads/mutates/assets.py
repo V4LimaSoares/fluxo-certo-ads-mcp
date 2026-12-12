@@ -8,7 +8,7 @@ emits 2N ops in single MutateGoogleAdsRequest:
 Atomic: all 2N ops succeed or all fail. Google substitutes real IDs at apply
 time. F13 (Sprint 3b.15) auto-extracts 2N resource_names from response.
 
-V4 invariants hardcoded (no schema fields):
+product invariants hardcoded (no schema fields):
 - CallAsset.country_code = "BR"
 - PromotionAsset.language_code = "pt-BR" (F39 Sprint 3b.25.1: BCP 47 region-qualified;
   Google rejects bare "pt" with "The language code is not supported.")
@@ -84,7 +84,7 @@ def build_create_and_link_assets(
 
         elif atype == "CALL":
             asset.call_asset.phone_number = a["phone_number"]
-            asset.call_asset.country_code = "BR"  # V4 invariant
+            asset.call_asset.country_code = "BR"  # product invariant
 
         elif atype == "PROMOTION":
             promo = asset.promotion_asset
@@ -99,9 +99,9 @@ def build_create_and_link_assets(
             else:
                 # 1 BRL = 1_000_000 micros
                 promo.money_amount_off.amount_micros = brl_para_micros(a["money_amount_off_brl"])
-                promo.money_amount_off.currency_code = "BRL"  # V4 invariant
+                promo.money_amount_off.currency_code = "BRL"  # product invariant
             promo.language_code = (
-                "pt-BR"  # V4 invariant (F39 Sprint 3b.25.1: BCP 47 region-qualified)
+                "pt-BR"  # product invariant (F39 Sprint 3b.25.1: BCP 47 region-qualified)
             )
             for url in a["final_urls"]:
                 asset.final_urls.append(url)

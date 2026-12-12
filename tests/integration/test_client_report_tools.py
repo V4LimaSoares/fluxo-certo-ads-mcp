@@ -63,7 +63,7 @@ async def test_top_keywords_creatives_default_metric_cost(ctx_mcp):
     fake_ads = [
         {
             "ad_id": "a1",
-            "headlines": ["V4 Ads"],
+            "headlines": ["Fluxo Ads"],
             "descriptions": ["Compre"],
             "ad_strength": "GOOD",
             "campaign_name": "Brand",

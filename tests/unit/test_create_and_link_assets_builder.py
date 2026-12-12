@@ -100,7 +100,7 @@ def test_builder_structured_snippet_sets_header_and_values():
 
 
 def test_builder_call_sets_phone_and_country_code_br():
-    """V4 invariant assertion — country_code MUST be hardcoded BR."""
+    """product invariant assertion — country_code MUST be hardcoded BR."""
     from src.google_ads.mutates.assets import build_create_and_link_assets
 
     asset = {
@@ -161,7 +161,7 @@ def test_builder_promotion_percent_off_arredonda_em_vez_de_truncar():
 
 
 def test_builder_promotion_money_amount_off_sets_amount_micros_and_brl():
-    """V4 invariant: currency_code hardcoded BRL."""
+    """product invariant: currency_code hardcoded BRL."""
     from src.google_ads.mutates.assets import build_create_and_link_assets
 
     asset = {
@@ -321,7 +321,7 @@ def test_builder_field_type_set_on_link_op():
 
 
 def test_builder_mixed_types_and_levels_in_single_call():
-    """V4 onboarding workflow — mixed types and levels in one batch."""
+    """Onboarding workflow — mixed types and levels in one batch."""
     from src.google_ads.mutates.assets import build_create_and_link_assets
 
     sitelink_camp = _sitelink_minimal()  # CAMPAIGN
@@ -356,12 +356,12 @@ def test_builder_mixed_types_and_levels_in_single_call():
 
 
 # ============================================================================
-# V4 invariant explicit assertions (3 tests)
+# product invariant explicit assertions (3 tests)
 # ============================================================================
 
 
 def test_builder_call_always_sets_country_code_br():
-    """Regardless of phone format, country_code MUST be BR (V4 invariant)."""
+    """Regardless of phone format, country_code MUST be BR (product invariant)."""
     from src.google_ads.mutates.assets import build_create_and_link_assets
 
     for phone in ["1198765432", "(11) 98765-4321", "11 9 8765 4321"]:
@@ -377,7 +377,7 @@ def test_builder_call_always_sets_country_code_br():
 
 
 def test_builder_promotion_always_sets_language_code_pt_br():
-    """V4 invariant: language_code hardcoded pt-BR regardless of payload.
+    """product invariant: language_code hardcoded pt-BR regardless of payload.
 
     F39 Sprint 3b.25.1: was "pt" — Google rejects with "The language code is not
     supported." BCP 47 requires region-qualified for Google PROMOTION asset.
@@ -399,7 +399,7 @@ def test_builder_promotion_always_sets_language_code_pt_br():
 
 
 def test_builder_promotion_money_amount_off_always_brl():
-    """V4 invariant: BRL currency hardcoded."""
+    """product invariant: BRL currency hardcoded."""
     from src.google_ads.mutates.assets import build_create_and_link_assets
 
     asset = {
