@@ -46,7 +46,7 @@
       <summary class="cursor-pointer font-semibold py-2">Claude Desktop</summary>
       {{ code_block('{
   "mcpServers": {
-    "fc-ads": {
+    "v4-ads": {
       "url": "' ~ mcp_url ~ '",
       "headers": {
         "Authorization": "Bearer mcp_xxxxxxxxxxxxxxxxxxxx"
@@ -58,10 +58,10 @@
 
     <details class="mb-4">
       <summary class="cursor-pointer font-semibold py-2">Codex CLI</summary>
-      {{ code_block('[mcp_servers.fc-ads]
+      {{ code_block('[mcp_servers.v4-ads]
 url = "' ~ mcp_url ~ '"
 
-[mcp_servers.fc-ads.headers]
+[mcp_servers.v4-ads.headers]
 Authorization = "Bearer mcp_xxxxxxxxxxxxxxxxxxxx"', filename="~/.codex/config.toml") }}
     </details>
 
@@ -69,7 +69,7 @@ Authorization = "Bearer mcp_xxxxxxxxxxxxxxxxxxxx"', filename="~/.codex/config.to
       <summary class="cursor-pointer font-semibold py-2">Cursor</summary>
       {{ code_block('{
   "mcpServers": {
-    "fc-ads": {
+    "v4-ads": {
       "url": "' ~ mcp_url ~ '",
       "headers": {
         "Authorization": "Bearer mcp_xxxxxxxxxxxxxxxxxxxx"

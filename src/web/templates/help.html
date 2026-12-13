@@ -14,7 +14,7 @@
 {%- set claude_desktop_snippet -%}
 {
   "mcpServers": {
-    "fc-ads": {
+    "v4-ads": {
       "url": "{{ mcp_url }}",
       "headers": {
         "Authorization": "Bearer mcp_xxxxxxxxxxxxxxxxxxxx"
@@ -25,24 +25,24 @@
 {%- endset -%}
 
 {%- set claude_code_snippet -%}
-claude mcp add fc-ads \
+claude mcp add v4-ads \
   --transport http \
   --url {{ mcp_url }} \
   --header "Authorization: Bearer mcp_xxxxxxxxxxxxxxxxxxxx"
 {%- endset -%}
 
 {%- set codex_snippet -%}
-[mcp_servers.fc-ads]
+[mcp_servers.v4-ads]
 url = "{{ mcp_url }}"
 
-[mcp_servers.fc-ads.headers]
+[mcp_servers.v4-ads.headers]
 Authorization = "Bearer mcp_xxxxxxxxxxxxxxxxxxxx"
 {%- endset -%}
 
 {%- set cursor_snippet -%}
 {
   "mcpServers": {
-    "fc-ads": {
+    "v4-ads": {
       "url": "{{ mcp_url }}",
       "headers": {
         "Authorization": "Bearer mcp_xxxxxxxxxxxxxxxxxxxx"
@@ -154,7 +154,7 @@ Authorization = "Bearer mcp_xxxxxxxxxxxxxxxxxxxx"
           Edite <code class="bg-fc-gray-50 px-1 py-0.5 rounded text-sm">%APPDATA%\Claude\claude_desktop_config.json</code>
           (Windows) ou <code class="bg-fc-gray-50 px-1 py-0.5 rounded text-sm">~/Library/Application Support/Claude/claude_desktop_config.json</code>
           (Mac). Se já houver outros <code class="bg-fc-gray-50 px-1 py-0.5 rounded text-sm">mcpServers</code> configurados,
-          adicione <code class="bg-fc-gray-50 px-1 py-0.5 rounded text-sm">"fc-ads"</code> dentro do bloco existente.
+          adicione <code class="bg-fc-gray-50 px-1 py-0.5 rounded text-sm">"v4-ads"</code> dentro do bloco existente.
         </p>
         {{ code_block(claude_desktop_snippet, filename="claude_desktop_config.json") }}
         <p class="mt-4 text-sm text-fc-gray-700">
