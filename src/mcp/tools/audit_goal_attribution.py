@@ -28,7 +28,7 @@ from src.mcp.context import get_current
 from src.mcp.tools._conversion_categories import CATEGORIAS_AUDITAVEIS
 from src.mcp.tools._registry import register_tool
 
-_V4_CATEGORIES = CATEGORIAS_AUDITAVEIS
+_CATEGORIAS = CATEGORIAS_AUDITAVEIS
 
 _SCHEMA: dict[str, Any] = {
     "type": "object",
@@ -36,7 +36,7 @@ _SCHEMA: dict[str, Any] = {
         "customer_id": {"type": "string", "pattern": "^[0-9]{10}$"},
         "category": {
             "type": "string",
-            "enum": _V4_CATEGORIES,
+            "enum": _CATEGORIAS,
             "description": (
                 "Opcional. Filtra audit a uma única ConversionAction.category. "
                 "Default sem filtro = retorna todas categories da conta agrupadas "

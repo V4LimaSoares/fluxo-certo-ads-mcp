@@ -6,7 +6,7 @@ nada, e o toast otimista mentiria.
 
 from pathlib import Path
 
-JS = Path(__file__).parents[2] / "src" / "web" / "static" / "v4-panel.js"
+JS = Path(__file__).parents[2] / "src" / "web" / "static" / "fc-panel.js"
 
 
 def test_js_nao_decide_o_texto_do_toast_pelo_checkbox():

@@ -22,7 +22,7 @@ _STATIC = _ROOT / "src" / "web" / "static"
 _TEMPLATES = _ROOT / "src" / "web" / "templates"
 
 # Classes que abrem um contentor de scroll horizontal para tabela.
-_MARCADORES_SCROLL = ("v4-table-wrap", "overflow-x-auto")
+_MARCADORES_SCROLL = ("fc-table-wrap", "overflow-x-auto")
 
 
 def _templates() -> list[Path]:
@@ -110,11 +110,11 @@ def test_sparkline_nao_estoura_o_container():
     /admin renderiza sparkline(width=600) e media 669px de scrollWidth num
     viewport de 375. Com max-width o viewBox reescala pra 222px.
     """
-    css = (_STATIC / "v4-components.css").read_text(encoding="utf-8")
-    bloco = re.search(r"\.v4-sparkline\s*\{[^}]*\}", css)
-    assert bloco, ".v4-sparkline sumiu do design system"
+    css = (_STATIC / "fc-components.css").read_text(encoding="utf-8")
+    bloco = re.search(r"\.fc-sparkline\s*\{[^}]*\}", css)
+    assert bloco, ".fc-sparkline sumiu do design system"
     assert "max-width: 100%" in bloco.group(0), (
-        ".v4-sparkline precisa de max-width:100% — svg nao herda o reset de img"
+        ".fc-sparkline precisa de max-width:100% — svg nao herda o reset de img"
     )
 
 
@@ -126,7 +126,7 @@ def test_layout_de_pagina_nao_vaza_para_main_aninhado():
     295px. Escopar a regra ao main de topo mata a classe inteira; a template
     tambem para de emitir dois landmarks `main`.
     """
-    css = (_STATIC / "v4-base.css").read_text(encoding="utf-8")
+    css = (_STATIC / "fc-base.css").read_text(encoding="utf-8")
     assert not re.search(r"(?m)^main\s*\{", css), (
         "regra de layout no seletor de elemento `main` vaza pra qualquer <main> "
         "aninhado; escope (ex.: `body > main`)"
@@ -150,9 +150,9 @@ def test_header_nao_estoura_entre_768_e_800():
     fixes testados que NAO muda a altura do header, e os offsets sticky do F79
     estao calibrados em 65/61px.
     """
-    css = (_STATIC / "v4-base.css").read_text(encoding="utf-8")
-    bloco = re.search(r"\.v4-header__user\s*\{[^}]*\}", css)
-    assert bloco, ".v4-header__user sumiu"
+    css = (_STATIC / "fc-base.css").read_text(encoding="utf-8")
+    bloco = re.search(r"\.fc-header__user\s*\{[^}]*\}", css)
+    assert bloco, ".fc-header__user sumiu"
     assert "min-width: 0" in bloco.group(0), (
         "sem min-width:0 o item flex nao encolhe abaixo do min-content e empurra "
         "o header pra fora da tela"
@@ -169,14 +169,14 @@ def test_dropdown_escapa_do_contentor_de_scroll():
     tela. Sem isso, envolver a tabela tiraria do admin a acao de promover ou
     desativar gestor no celular.
     """
-    js = (_STATIC / "v4-panel.js").read_text(encoding="utf-8")
-    css = (_STATIC / "v4-components.css").read_text(encoding="utf-8")
-    assert "is-detached" in js, "v4DropdownToggle precisa destacar o menu no scroller"
-    assert ".v4-dropdown__menu.is-detached" in css, (
+    js = (_STATIC / "fc-panel.js").read_text(encoding="utf-8")
+    css = (_STATIC / "fc-components.css").read_text(encoding="utf-8")
+    assert "is-detached" in js, "fcDropdownToggle precisa destacar o menu no scroller"
+    assert ".fc-dropdown__menu.is-detached" in css, (
         "a classe que troca o menu pra position:fixed sumiu do design system"
     )
     assert "position: fixed" in re.search(
-        r"\.v4-dropdown__menu\.is-detached\s*\{[^}]*\}", css
+        r"\.fc-dropdown__menu\.is-detached\s*\{[^}]*\}", css
     ).group(0)
 
 

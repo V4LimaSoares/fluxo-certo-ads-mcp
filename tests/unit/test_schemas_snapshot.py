@@ -7,7 +7,7 @@ o contrato silenciosamente: o teste aponta qual tool divergiu.
 
 Mudanca DELIBERADA de description/schema: regrave o fixture com
 
-    V4_REGRAVAR_SCHEMAS=1 python -m pytest tests/unit/test_schemas_snapshot.py
+    FC_REGRAVAR_SCHEMAS=1 python -m pytest tests/unit/test_schemas_snapshot.py
 
 e revise o diff do JSON no mesmo commit. O fixture vai num repo publico: nenhum
 dado de cliente em description.
@@ -21,7 +21,7 @@ from mcp import types
 from src.mcp.server import build_server
 
 FIXTURE = Path(__file__).parent / "fixtures" / "schemas_das_tools.json"
-_REGRAVAR = "V4_REGRAVAR_SCHEMAS"
+_REGRAVAR = "FC_REGRAVAR_SCHEMAS"
 
 
 async def _tools_do_handshake() -> dict[str, dict]:

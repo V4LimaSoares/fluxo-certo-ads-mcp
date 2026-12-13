@@ -69,7 +69,7 @@ ANCORAS = (
     "conn.cursor(...)",  # 12
     "pool.acquire()",  # 13
     "python scripts/build_tailwind.py",  # 14
-    "--v4-gray-300",  # 15
+    "--fc-gray-300",  # 15
     "--universal",  # 16
     "por ordem de criação",  # 17
     "run_blocking",  # 18
@@ -153,7 +153,7 @@ PISO_DE_OCORRENCIAS = {
     "conn.cursor(...)": 2,
     "pool.acquire()": 1,
     "python scripts/build_tailwind.py": 3,
-    "--v4-gray-300": 2,
+    "--fc-gray-300": 2,
     "por ordem de criação": 1,
     "-03:00": 1,
     "change_event": 1,

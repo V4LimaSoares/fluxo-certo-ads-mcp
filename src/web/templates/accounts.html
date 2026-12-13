@@ -7,17 +7,17 @@
 <section class="max-w-5xl mx-auto py-6 px-4">
   <header class="mb-6">
     <h1 class="text-3xl font-extrabold tracking-tight">Contas</h1>
-    <p class="text-sm text-v4-gray-700">Suas conexões Google e contas Google Ads acessíveis.</p>
+    <p class="text-sm text-fc-gray-700">Suas conexões Google e contas Google Ads acessíveis.</p>
   </header>
 
-  <div class="v4-card">
-    <div class="v4-card__header">
-      <h3 class="v4-card__title">Conexões Google</h3>
-      <a href="/oauth/google/start?mode=panel_login" class="v4-btn v4-btn--primary v4-btn--small">+ Conectar nova conta</a>
+  <div class="fc-card">
+    <div class="fc-card__header">
+      <h3 class="fc-card__title">Conexões Google</h3>
+      <a href="/oauth/google/start?mode=panel_login" class="fc-btn fc-btn--primary fc-btn--small">+ Conectar nova conta</a>
     </div>
     {% if connections %}
-    <div class="v4-table-wrap" tabindex="0" role="region" aria-label="Conexões Google">
-    <table class="v4-table v4-table--compact">
+    <div class="fc-table-wrap" tabindex="0" role="region" aria-label="Conexões Google">
+    <table class="fc-table fc-table--compact">
       <thead>
         <tr>
           <th scope="col">Email Google</th>
@@ -37,12 +37,12 @@
           </td>
           <td class="text-right">
             {% if not c.revoked_at %}
-            <button type="button" class="v4-btn v4-btn--small v4-btn--danger"
-                    data-v4-action="confirm"
-                    data-v4-confirm-title="Revogar conexão?"
-                    data-v4-confirm-message="Você precisará reconectar com Google para usar Google Ads de novo."
-                    data-v4-confirm-ok="Revogar"
-                    data-v4-post="/accounts/{{ c.id }}/revoke">Revogar</button>
+            <button type="button" class="fc-btn fc-btn--small fc-btn--danger"
+                    data-fc-action="confirm"
+                    data-fc-confirm-title="Revogar conexão?"
+                    data-fc-confirm-message="Você precisará reconectar com Google para usar Google Ads de novo."
+                    data-fc-confirm-ok="Revogar"
+                    data-fc-post="/accounts/{{ c.id }}/revoke">Revogar</button>
             {% endif %}
           </td>
         </tr>
@@ -55,16 +55,16 @@
     {% endif %}
   </div>
 
-  <div class="v4-card">
-    <div class="v4-card__header">
-      <h3 class="v4-card__title">Contas Google Ads acessíveis ({{ accounts|length }})</h3>
+  <div class="fc-card">
+    <div class="fc-card__header">
+      <h3 class="fc-card__title">Contas Google Ads acessíveis ({{ accounts|length }})</h3>
     </div>
     {% if accounts %}
       <div class="mb-3">
-        {{ search_input("acc-search", placeholder="Buscar por nome ou ID da conta...", attrs='data-v4-filter="#accounts-table" data-v4-filter-fields="name,id"', aria_label="Buscar conta Google Ads por nome ou ID") }}
+        {{ search_input("acc-search", placeholder="Buscar por nome ou ID da conta...", attrs='data-fc-filter="#accounts-table" data-fc-filter-fields="name,id"', aria_label="Buscar conta Google Ads por nome ou ID") }}
       </div>
-      <div class="v4-table-wrap" tabindex="0" role="region" aria-label="Contas Google Ads acessíveis">
-      <table class="v4-table v4-table--compact" id="accounts-table">
+      <div class="fc-table-wrap" tabindex="0" role="region" aria-label="Contas Google Ads acessíveis">
+      <table class="fc-table fc-table--compact" id="accounts-table">
         <thead>
           <tr>
             <th scope="col">ID da conta</th>
@@ -90,13 +90,13 @@
     {% endif %}
   </div>
 
-  <div class="v4-card mt-6">
-    <div class="v4-card__header"><h3 class="v4-card__title">Contas Meta Ads acessíveis ({{ meta_accounts|length }})</h3></div>
+  <div class="fc-card mt-6">
+    <div class="fc-card__header"><h3 class="fc-card__title">Contas Meta Ads acessíveis ({{ meta_accounts|length }})</h3></div>
     {% if not meta_accounts %}
       {{ alert("Nenhuma conta Meta liberada ainda. Peça ao admin.", "info") }}
     {% else %}
-    <div class="v4-table-wrap" tabindex="0" role="region" aria-label="Contas Meta Ads acessíveis">
-      <table class="v4-table v4-table--compact">
+    <div class="fc-table-wrap" tabindex="0" role="region" aria-label="Contas Meta Ads acessíveis">
+      <table class="fc-table fc-table--compact">
         <thead>
           <tr>
             <th scope="col">Conta</th>
@@ -108,9 +108,9 @@
         <tbody>
           {% for a in meta_accounts %}
           <tr>
-            <td><strong>{{ a.account_name }}</strong><div class="text-xs font-mono text-v4-gray-500">{{ a.ad_account_id }}</div></td>
+            <td><strong>{{ a.account_name }}</strong><div class="text-xs font-mono text-fc-gray-500">{{ a.ad_account_id }}</div></td>
             <td>{{ a.business_name or "—" }}</td>
-            <td>{% if a.account_status == 1 %}<span class="text-v4-green-text">● {{ a.account_status | meta_status_label }}</span>{% else %}<span class="text-v4-red-medium">● {{ a.account_status | meta_status_label }}</span>{% endif %}</td>
+            <td>{% if a.account_status == 1 %}<span class="text-fc-green-text">● {{ a.account_status | meta_status_label }}</span>{% else %}<span class="text-fc-red-medium">● {{ a.account_status | meta_status_label }}</span>{% endif %}</td>
             <td>{{ a.currency or "—" }}</td>
           </tr>
           {% endfor %}

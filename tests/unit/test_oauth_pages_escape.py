@@ -39,7 +39,7 @@ def test_paginas_do_oauth_usam_o_css_do_painel_e_nao_style_inline():
     for nome, resp in paginas.items():
         body = resp.body.decode()
         assert "<style" not in body, f"{nome}: <style> inline volta a ser bloqueado pela CSP"
-        assert "/static/v4-tailwind.css?v=" in body, f"{nome}: sem o CSS versionado do painel"
+        assert "/static/fc-tailwind.css?v=" in body, f"{nome}: sem o CSS versionado do painel"
 
     assert paginas["sucesso"].status_code == 200
     assert "Conectado" in paginas["sucesso"].body.decode()
@@ -67,7 +67,7 @@ async def test_callback_de_verdade_renderiza_o_erro_com_o_css_do_painel(
 
     assert resp.status_code == 400
     assert "<style" not in resp.text
-    assert "/static/v4-tailwind.css?v=" in resp.text
+    assert "/static/fc-tailwind.css?v=" in resp.text
     assert "access_denied" in resp.text
     # A pagina e servida sob a CSP que bloqueava o <style> — e ela continua estrita.
     csp = resp.headers["content-security-policy"]

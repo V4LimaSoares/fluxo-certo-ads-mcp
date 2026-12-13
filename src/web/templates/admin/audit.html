@@ -8,8 +8,8 @@
   <header class="mb-6 flex flex-wrap items-end justify-between gap-3">
     <h1 class="text-3xl font-extrabold tracking-tight">Auditoria global</h1>
     <div class="flex gap-2">
-      <a href="/admin/audit?status=error&days={{ filter_days }}" class="v4-btn v4-btn--small v4-btn--secondary">⚠ Só erros</a>
-      <a href="/admin/audit/export.csv?{{ query_string }}" class="v4-btn v4-btn--small v4-btn--secondary">⤓ Exportar CSV</a>
+      <a href="/admin/audit?status=error&days={{ filter_days }}" class="fc-btn fc-btn--small fc-btn--secondary">⚠ Só erros</a>
+      <a href="/admin/audit/export.csv?{{ query_string }}" class="fc-btn fc-btn--small fc-btn--secondary">⤓ Exportar CSV</a>
     </div>
   </header>
 
@@ -17,50 +17,50 @@
         {# max-sm:static — no celular o grid vira 2 colunas e a barra vai a
            240px; com header + subnav isso prenderia 356px (~42%) da tela. #}
         {# F97 data-sticky-measure: o cabecalho da tabela gruda ABAIXO desta
-           barra, cuja altura muda com o embrulho. O literal de v4-tokens.css
+           barra, cuja altura muda com o embrulho. O literal de fc-tokens.css
            foi aferido na barra de /audit (flex), nao neste grid de 5 colunas. #}
-        class="sticky max-sm:static top-[var(--v4-tab-bar-offset)] z-[10] bg-white border-b border-v4-gray-100 py-3 mb-4 grid grid-cols-2 md:grid-cols-5 gap-3 items-end"
+        class="sticky max-sm:static top-[var(--fc-tab-bar-offset)] z-[10] bg-white border-b border-fc-gray-100 py-3 mb-4 grid grid-cols-2 md:grid-cols-5 gap-3 items-end"
         {# Esta pagina TEM a subnav admin acima, entao a barra fica embaixo da
-           pilha header+subnav. Com --v4-subnav-offset ela grudava no mesmo
+           pilha header+subnav. Com --fc-subnav-offset ela grudava no mesmo
            topo da subnav e a cobria por inteiro (mesmo z-index, DOM depois). #}>
-    <div class="v4-form__group m-0">
-      <label class="v4-form__label" for="manager_id">Gestor</label>
-      <select id="manager_id" name="manager_id" class="v4-select" data-v4-autosubmit>
+    <div class="fc-form__group m-0">
+      <label class="fc-form__label" for="manager_id">Gestor</label>
+      <select id="manager_id" name="manager_id" class="fc-select" data-fc-autosubmit>
         <option value="">Todos</option>
         {% for m in managers_list %}
           <option value="{{ m.id }}" {% if filter_manager_id == m.id|string %}selected{% endif %}>{{ m.email }}</option>
         {% endfor %}
       </select>
     </div>
-    <div class="v4-form__group m-0">
-      <label class="v4-form__label" for="customer_id">Conta</label>
-      <select id="customer_id" name="customer_id" class="v4-select" data-v4-autosubmit>
+    <div class="fc-form__group m-0">
+      <label class="fc-form__label" for="customer_id">Conta</label>
+      <select id="customer_id" name="customer_id" class="fc-select" data-fc-autosubmit>
         <option value="">Todas</option>
         {% for a in accounts %}
           <option value="{{ a.customer_id }}" {% if filter_customer_id == a.customer_id %}selected{% endif %}>{{ a.descriptive_name }}</option>
         {% endfor %}
       </select>
     </div>
-    <div class="v4-form__group m-0">
-      <label class="v4-form__label" for="action_type">Tipo</label>
-      <select id="action_type" name="action_type" class="v4-select" data-v4-autosubmit>
+    <div class="fc-form__group m-0">
+      <label class="fc-form__label" for="action_type">Tipo</label>
+      <select id="action_type" name="action_type" class="fc-select" data-fc-autosubmit>
         <option value="all" {% if filter_action_type == "all" %}selected{% endif %}>Todos</option>
         <option value="mutate" {% if filter_action_type == "mutate" %}selected{% endif %}>Mutações</option>
         <option value="read" {% if filter_action_type == "read" %}selected{% endif %}>Reads</option>
       </select>
     </div>
-    <div class="v4-form__group m-0">
-      <label class="v4-form__label" for="status">Status</label>
-      <select id="status" name="status" class="v4-select" data-v4-autosubmit>
+    <div class="fc-form__group m-0">
+      <label class="fc-form__label" for="status">Status</label>
+      <select id="status" name="status" class="fc-select" data-fc-autosubmit>
         <option value="all" {% if filter_status == "all" %}selected{% endif %}>Todos</option>
         <option value="success" {% if filter_status == "success" %}selected{% endif %}>OK</option>
         <option value="error" {% if filter_status == "error" %}selected{% endif %}>Erros</option>
         <option value="denied" {% if filter_status == "denied" %}selected{% endif %}>Negados</option>
       </select>
     </div>
-    <div class="v4-form__group m-0">
-      <label class="v4-form__label" for="days">Período</label>
-      <select id="days" name="days" class="v4-select" data-v4-autosubmit>
+    <div class="fc-form__group m-0">
+      <label class="fc-form__label" for="days">Período</label>
+      <select id="days" name="days" class="fc-select" data-fc-autosubmit>
         {% for n in [1, 7, 14, 30, 90] %}
           <option value="{{ n }}" {% if filter_days == n %}selected{% endif %}>{{ n }} dias</option>
         {% endfor %}
@@ -75,8 +75,8 @@
      — que gruda contra a PAGINA, e nao contra o wrapper — segue funcionando.
      Abaixo, ele degrada em silencio: perder o cabecalho fixo custa menos que
      desalinhar o layout todo. #}
-  <div class="v4-table-wrap v4-table-wrap--wide" tabindex="0" role="region" aria-label="Auditoria global">
-  <table class="v4-table v4-table--compact v4-table--sticky-head v4-table--sticky-head-under-filters">
+  <div class="fc-table-wrap fc-table-wrap--wide" tabindex="0" role="region" aria-label="Auditoria global">
+  <table class="fc-table fc-table--compact fc-table--sticky-head fc-table--sticky-head-under-filters">
     <thead>
       <tr>
         <th scope="col">Quando</th>
@@ -108,7 +108,7 @@
           {% else %}{{ badge(r.status, "neutral") }}{% endif %}
         </td>
         <td>{{ r.target_count or "—" }}</td>
-        <td><a href="/audit/{{ r.id }}" class="v4-btn v4-btn--ghost v4-btn--small">→</a></td>
+        <td><a href="/audit/{{ r.id }}" class="fc-btn fc-btn--ghost fc-btn--small">→</a></td>
       </tr>
       {% endfor %}
     </tbody>

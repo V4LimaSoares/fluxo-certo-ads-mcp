@@ -9,13 +9,13 @@
 
   {# F197: o botao "Sincronizar contas" saiu — so o resync diario escreve o
      inventario, contra a parceria do BM. #}
-  <div class="v4-card mb-4 flex flex-wrap items-center gap-3">
+  <div class="fc-card mb-4 flex flex-wrap items-center gap-3">
     <span class="font-semibold">Token do system user:</span>
     {% if token_configured %}
-      <span class="v4-badge v4-badge--success">configurado ✓</span>
+      <span class="fc-badge fc-badge--success">configurado ✓</span>
     {% else %}
-      <span class="v4-badge v4-badge--error">não configurado</span>
-      <span class="text-sm text-v4-gray-700">Suba o secret <code>meta-system-user-token</code>.</span>
+      <span class="fc-badge fc-badge--error">não configurado</span>
+      <span class="text-sm text-fc-gray-700">Suba o secret <code>meta-system-user-token</code>.</span>
     {% endif %}
   </div>
 
@@ -24,24 +24,24 @@
      alcance" do F128 (d) — aquela nao cruzava grants nem lia su_reachable,
      entao nao dava pra saber qual das tres o admin precisava fazer. #}
   {% if sem_delegacao %}
-  <div class="v4-card">
-    <div class="v4-card__header">
-      <h3 class="v4-card__title">Aguardando delegação ({{ sem_delegacao|length }})</h3>
+  <div class="fc-card">
+    <div class="fc-card__header">
+      <h3 class="fc-card__title">Aguardando delegação ({{ sem_delegacao|length }})</h3>
     </div>
     {{ alert(
       "Já está na parceria e sincronizada, mas nenhum gestor tem acesso ainda. Delegue em
        <a href=\"/admin/access/meta\" class=\"underline\">Acessos → Meta</a>.",
       "info"
     ) }}
-    <div class="v4-table-wrap" tabindex="0" role="region" aria-label="Contas aguardando delegação">
-    <table class="v4-table v4-table--compact">
+    <div class="fc-table-wrap" tabindex="0" role="region" aria-label="Contas aguardando delegação">
+    <table class="fc-table fc-table--compact">
       <thead><tr><th scope="col">Conta</th><th scope="col">Cliente</th><th scope="col">Última sync</th></tr></thead>
       <tbody>
         {% for a in sem_delegacao %}
         <tr>
-          <td><strong>{{ a.account_name }}</strong><div class="text-xs font-mono text-v4-gray-500">{{ a.ad_account_id }}</div></td>
+          <td><strong>{{ a.account_name }}</strong><div class="text-xs font-mono text-fc-gray-500">{{ a.ad_account_id }}</div></td>
           <td>{{ a.business_name or "—" }}</td>
-          <td class="text-xs text-v4-gray-500">{{ a.synced_at|hora_brasilia('%d/%m %H:%M') }}</td>
+          <td class="text-xs text-fc-gray-500">{{ a.synced_at|hora_brasilia('%d/%m %H:%M') }}</td>
         </tr>
         {% endfor %}
       </tbody>
@@ -51,9 +51,9 @@
   {% endif %}
 
   {% if sem_su %}
-  <div class="v4-card">
-    <div class="v4-card__header">
-      <h3 class="v4-card__title">Sem o system user atribuído ({{ sem_su|length }})</h3>
+  <div class="fc-card">
+    <div class="fc-card__header">
+      <h3 class="fc-card__title">Sem o system user atribuído ({{ sem_su|length }})</h3>
     </div>
     {{ alert(
       "Na parceria, mas o system user ainda não foi adicionado à conta no Business
@@ -61,15 +61,15 @@
        inventário; isto não é churn.",
       "warning"
     ) }}
-    <div class="v4-table-wrap" tabindex="0" role="region" aria-label="Contas sem o system user atribuído">
-    <table class="v4-table v4-table--compact">
+    <div class="fc-table-wrap" tabindex="0" role="region" aria-label="Contas sem o system user atribuído">
+    <table class="fc-table fc-table--compact">
       <thead><tr><th scope="col">Conta</th><th scope="col">Cliente</th><th scope="col">Última sync</th></tr></thead>
       <tbody>
         {% for a in sem_su %}
         <tr>
-          <td><strong>{{ a.account_name }}</strong><div class="text-xs font-mono text-v4-gray-500">{{ a.ad_account_id }}</div></td>
+          <td><strong>{{ a.account_name }}</strong><div class="text-xs font-mono text-fc-gray-500">{{ a.ad_account_id }}</div></td>
           <td>{{ a.business_name or "—" }}</td>
-          <td class="text-xs text-v4-gray-500">{{ a.synced_at|hora_brasilia('%d/%m %H:%M') }}</td>
+          <td class="text-xs text-fc-gray-500">{{ a.synced_at|hora_brasilia('%d/%m %H:%M') }}</td>
         </tr>
         {% endfor %}
       </tbody>
@@ -83,9 +83,9 @@
      Por isso a chave e "ainda tem grant revogado por churn", nao "esta
      desativada", e cada linha diz em qual dos dois estados ela esta. #}
   {% if saiu_da_parceria %}
-  <div class="v4-card">
-    <div class="v4-card__header">
-      <h3 class="v4-card__title">Saíram da parceria ({{ saiu_da_parceria|length }})</h3>
+  <div class="fc-card">
+    <div class="fc-card__header">
+      <h3 class="fc-card__title">Saíram da parceria ({{ saiu_da_parceria|length }})</h3>
     </div>
     {{ alert(
       "Contas cujos acessos a reconciliação revogou. Enquanto a conta estiver fora,
@@ -95,32 +95,32 @@
        <a href=\"/admin/access/meta\" class=\"underline\">Acessos → Meta</a>.",
       "error"
     ) }}
-    <div class="v4-table-wrap" tabindex="0" role="region" aria-label="Contas que saíram da parceria">
-    <table class="v4-table v4-table--compact">
+    <div class="fc-table-wrap" tabindex="0" role="region" aria-label="Contas que saíram da parceria">
+    <table class="fc-table fc-table--compact">
       <thead><tr><th scope="col">Conta</th><th scope="col">Cliente</th><th scope="col">Situação</th><th scope="col">Grants revogados</th><th scope="col"></th></tr></thead>
       <tbody>
         {% for a, revogados in saiu_da_parceria %}
         <tr>
-          <td><strong>{{ a.account_name }}</strong><div class="text-xs font-mono text-v4-gray-500">{{ a.ad_account_id }}</div></td>
+          <td><strong>{{ a.account_name }}</strong><div class="text-xs font-mono text-fc-gray-500">{{ a.ad_account_id }}</div></td>
           <td>{{ a.business_name or "—" }}</td>
           <td>
             {% if a.is_active %}
-              <span class="v4-badge v4-badge--success">Voltou à parceria</span>
+              <span class="fc-badge fc-badge--success">Voltou à parceria</span>
             {% else %}
-              <span class="v4-badge v4-badge--error">Fora da parceria</span>
+              <span class="fc-badge fc-badge--error">Fora da parceria</span>
             {% endif %}
           </td>
           <td>{{ revogados }}</td>
           <td class="text-right">
             {% if a.is_active %}
-            <button type="button" class="v4-btn v4-btn--small v4-btn--secondary"
-                    data-v4-action="confirm"
-                    data-v4-confirm-title="Restaurar acesso?"
-                    data-v4-confirm-message="Reconcede os {{ revogados }} grant(s) que a saída da parceria revogou pra {{ a.account_name }}. Acesso revogado por outro motivo não é afetado."
-                    data-v4-confirm-ok="Restaurar"
-                    data-v4-post="/admin/accounts/meta/{{ a.ad_account_id }}/restore">Restaurar</button>
+            <button type="button" class="fc-btn fc-btn--small fc-btn--secondary"
+                    data-fc-action="confirm"
+                    data-fc-confirm-title="Restaurar acesso?"
+                    data-fc-confirm-message="Reconcede os {{ revogados }} grant(s) que a saída da parceria revogou pra {{ a.account_name }}. Acesso revogado por outro motivo não é afetado."
+                    data-fc-confirm-ok="Restaurar"
+                    data-fc-post="/admin/accounts/meta/{{ a.ad_account_id }}/restore">Restaurar</button>
             {% else %}
-            <span class="text-xs text-v4-gray-500">Restaurável quando a parceria voltar</span>
+            <span class="text-xs text-fc-gray-500">Restaurável quando a parceria voltar</span>
             {% endif %}
           </td>
         </tr>
@@ -131,23 +131,23 @@
   </div>
   {% endif %}
 
-  <div class="v4-card">
+  <div class="fc-card">
     <div class="mb-3">
-      {{ search_input("meta-acc-search", placeholder="Buscar conta...", attrs='data-v4-filter="#meta-accs-table" data-v4-filter-fields="name,business,id"', aria_label="Buscar conta Meta por nome ou cliente") }}
+      {{ search_input("meta-acc-search", placeholder="Buscar conta...", attrs='data-fc-filter="#meta-accs-table" data-fc-filter-fields="name,business,id"', aria_label="Buscar conta Meta por nome ou cliente") }}
     </div>
 
     {% if accounts %}
-    <div class="v4-table-wrap" tabindex="0" role="region" aria-label="Contas Meta">
-    <table class="v4-table v4-table--compact" id="meta-accs-table">
+    <div class="fc-table-wrap" tabindex="0" role="region" aria-label="Contas Meta">
+    <table class="fc-table fc-table--compact" id="meta-accs-table">
       <thead><tr><th scope="col">Conta</th><th scope="col">Cliente</th><th scope="col">Status</th><th scope="col">Moeda</th><th scope="col">Última sync</th></tr></thead>
       <tbody>
         {% for a in accounts %}
         <tr data-name="{{ a.account_name|lower }}" data-business="{{ (a.business_name or '')|lower }}" data-id="{{ a.ad_account_id }}">
-          <td><strong>{{ a.account_name }}</strong><div class="text-xs font-mono text-v4-gray-500">{{ a.ad_account_id }}</div></td>
+          <td><strong>{{ a.account_name }}</strong><div class="text-xs font-mono text-fc-gray-500">{{ a.ad_account_id }}</div></td>
           <td>{{ a.business_name or "—" }}</td>
-          <td>{% if a.account_status == 1 %}<span class="text-v4-green-text">● {{ a.account_status | meta_status_label }}</span>{% else %}<span class="text-v4-red-medium">● {{ a.account_status | meta_status_label }}</span>{% endif %}</td>
+          <td>{% if a.account_status == 1 %}<span class="text-fc-green-text">● {{ a.account_status | meta_status_label }}</span>{% else %}<span class="text-fc-red-medium">● {{ a.account_status | meta_status_label }}</span>{% endif %}</td>
           <td>{{ a.currency or "—" }}</td>
-          <td class="text-xs text-v4-gray-500">{{ a.synced_at|hora_brasilia('%d/%m %H:%M') }}</td>
+          <td class="text-xs text-fc-gray-500">{{ a.synced_at|hora_brasilia('%d/%m %H:%M') }}</td>
         </tr>
         {% endfor %}
       </tbody>

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verifica se v4-tailwind.css esta em sync com as classes das templates.
+"""Verifica se fc-tailwind.css esta em sync com as classes das templates.
 
 Espelha o step homonimo do ci.yml. Existia so la, entao mexer numa classe
 utilitaria e dar push virava CI vermelho DEPOIS da espera do runner — e a
@@ -24,7 +24,7 @@ import sys
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1]
-CSS = RAIZ / "src" / "web" / "static" / "v4-tailwind.css"
+CSS = RAIZ / "src" / "web" / "static" / "fc-tailwind.css"
 
 
 def main() -> int:
@@ -54,7 +54,7 @@ def main() -> int:
     )
     if diff.returncode != 0:
         print(
-            f"v4-tailwind.css estava defasado e foi REGENERADO ({CSS.stat().st_size} bytes).\n"
+            f"fc-tailwind.css estava defasado e foi REGENERADO ({CSS.stat().st_size} bytes).\n"
             "Commite o arquivo junto da mudanca de template — o CI faz o mesmo "
             "diff e falha sem ele.",
             file=sys.stderr,

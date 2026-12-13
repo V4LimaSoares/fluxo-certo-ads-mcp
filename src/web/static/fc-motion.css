@@ -1,16 +1,16 @@
 /* Fluxo Certo Ads motion — keyframes compartilhados + indicador do htmx.
 
-   As classes utilitarias (.v4-fade-in, .v4-slide-up, .v4-pulse, .v4-skeleton)
-   sairam em 2026-08-19: nenhuma template as aplicava. O @keyframes v4-fade-in
-   fica porque .v4-dropdown.is-open e o alert o consomem direto. */
+   As classes utilitarias (.fc-fade-in, .fc-slide-up, .fc-pulse, .fc-skeleton)
+   sairam em 2026-08-19: nenhuma template as aplicava. O @keyframes fc-fade-in
+   fica porque .fc-dropdown.is-open e o alert o consomem direto. */
 
-@keyframes v4-fade-in {
+@keyframes fc-fade-in {
   from { opacity: 0; transform: translateY(4px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
 /* HTMX-aware: indicate loading on htmx-request */
-.htmx-indicator { opacity: 0; transition: opacity var(--v4-motion-base); }
+.htmx-indicator { opacity: 0; transition: opacity var(--fc-motion-base); }
 .htmx-request .htmx-indicator { opacity: 1; }
 .htmx-request.htmx-indicator { opacity: 1; }
 
@@ -18,7 +18,7 @@
    TUDO — o spinner do botao, o drawer, os toasts e os utilitarios de transicao
    do Tailwind — entao nao precisa de manutencao quando uma animacao entra ou
    sai. O !important garante que vence independente da ordem de carga do
-   v4-tailwind.css. */
+   fc-tailwind.css. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -8,9 +8,9 @@
   <header class="mb-6 flex flex-wrap items-end justify-between gap-3">
     <div>
       <h1 class="text-3xl font-extrabold tracking-tight">Auditoria</h1>
-      <p class="text-sm text-v4-gray-700">Suas chamadas MCP nos últimos {{ filter_days }} dias.</p>
+      <p class="text-sm text-fc-gray-700">Suas chamadas MCP nos últimos {{ filter_days }} dias.</p>
     </div>
-    <a href="/audit/export.csv?{{ query_string }}" class="v4-btn v4-btn--secondary v4-btn--small">
+    <a href="/audit/export.csv?{{ query_string }}" class="fc-btn fc-btn--secondary fc-btn--small">
       ⤓ Exportar CSV
     </a>
   </header>
@@ -20,25 +20,25 @@
      altura dela depende de quantas linhas ela embrulha (88px >= 831px de
      largura, 164px >= 618px, 240px abaixo disso). Nenhum literal nem media
      query acerta sempre, entao _base.html mede em runtime e publica em
-     --v4-filter-bar-h. Ver F79. #}
+     --fc-filter-bar-h. Ver F79. #}
   {# max-sm:static — abaixo de 640px a barra embrulha pra 3 linhas (240px) e,
      somada ao header, prenderia 301px (~36%) de um viewport de 844px. Ali ela
      rola junto com a pagina; o observer publica 0 e o cabecalho de dia sobe
      pro topo sozinho. #}
   <form id="audit-filters" method="GET" action="/audit" data-sticky-measure
-        class="sticky max-sm:static top-[var(--v4-subnav-offset)] z-[10] bg-white border-b border-v4-gray-100 py-3 mb-4 flex flex-wrap gap-3 items-end">
-    <div class="v4-form__group m-0">
-      <label class="v4-form__label" for="action_type">Tipo</label>
-      <select id="action_type" name="action_type" class="v4-select"
-              data-v4-autosubmit>
+        class="sticky max-sm:static top-[var(--fc-subnav-offset)] z-[10] bg-white border-b border-fc-gray-100 py-3 mb-4 flex flex-wrap gap-3 items-end">
+    <div class="fc-form__group m-0">
+      <label class="fc-form__label" for="action_type">Tipo</label>
+      <select id="action_type" name="action_type" class="fc-select"
+              data-fc-autosubmit>
         <option value="all" {% if filter_action_type == "all" %}selected{% endif %}>Todos</option>
         <option value="mutate" {% if filter_action_type == "mutate" %}selected{% endif %}>Mutações</option>
         <option value="read" {% if filter_action_type == "read" %}selected{% endif %}>Consultas sensíveis</option>
       </select>
     </div>
-    <div class="v4-form__group m-0">
-      <label class="v4-form__label" for="customer_id">Conta</label>
-      <select id="customer_id" name="customer_id" class="v4-select" data-v4-autosubmit>
+    <div class="fc-form__group m-0">
+      <label class="fc-form__label" for="customer_id">Conta</label>
+      <select id="customer_id" name="customer_id" class="fc-select" data-fc-autosubmit>
         <option value="">Todas</option>
         {% for a in accessible_accounts %}
           <option value="{{ a.customer_id }}" {% if filter_customer_id == a.customer_id %}selected{% endif %}>
@@ -47,18 +47,18 @@
         {% endfor %}
       </select>
     </div>
-    <div class="v4-form__group m-0">
-      <label class="v4-form__label" for="status">Status</label>
-      <select id="status" name="status" class="v4-select" data-v4-autosubmit>
+    <div class="fc-form__group m-0">
+      <label class="fc-form__label" for="status">Status</label>
+      <select id="status" name="status" class="fc-select" data-fc-autosubmit>
         <option value="all" {% if filter_status == "all" %}selected{% endif %}>Todos</option>
         <option value="success" {% if filter_status == "success" %}selected{% endif %}>OK</option>
         <option value="error" {% if filter_status == "error" %}selected{% endif %}>Erros</option>
         <option value="denied" {% if filter_status == "denied" %}selected{% endif %}>Negados</option>
       </select>
     </div>
-    <div class="v4-form__group m-0">
-      <label class="v4-form__label" for="days">Período</label>
-      <select id="days" name="days" class="v4-select" data-v4-autosubmit>
+    <div class="fc-form__group m-0">
+      <label class="fc-form__label" for="days">Período</label>
+      <select id="days" name="days" class="fc-select" data-fc-autosubmit>
         {% for n in [1, 7, 14, 30, 90] %}
           <option value="{{ n }}" {% if filter_days == n %}selected{% endif %}>{{ n }} dias</option>
         {% endfor %}
@@ -70,11 +70,11 @@
   {% if grouped %}
     {% for day, events in grouped.items() %}
     <div class="mb-6">
-      <h3 class="sticky top-[var(--v4-audit-day-offset)] z-[5] bg-v4-gray-50 border-y border-v4-gray-100 py-2 px-3 text-xs uppercase tracking-wider font-semibold text-v4-gray-700">
+      <h3 class="sticky top-[var(--fc-audit-day-offset)] z-[5] bg-fc-gray-50 border-y border-fc-gray-100 py-2 px-3 text-xs uppercase tracking-wider font-semibold text-fc-gray-700">
         {{ day }}
       </h3>
-      <div class="v4-table-wrap" tabindex="0" role="region" aria-label="Eventos de {{ day }}">
-      <table class="v4-table v4-table--compact">
+      <div class="fc-table-wrap" tabindex="0" role="region" aria-label="Eventos de {{ day }}">
+      <table class="fc-table fc-table--compact">
         <thead>
           <tr>
             <th scope="col">Hora</th>
@@ -89,20 +89,20 @@
         </thead>
         <tbody>
           {% for r in events %}
-          {# tabindex + o handler de Enter/Espaco em v4-panel.js dao o teclado.
+          {# tabindex + o handler de Enter/Espaco em fc-panel.js dao o teclado.
              SEM role=button: pela ARIA os filhos de um button sao
              PRESENTACIONAIS, entao a linha inteira viraria um nome so e as
              celulas perderiam o vinculo com os <th scope="col">. aria-expanded
              e suportado em role=row, entao a expansao segue anunciada. #}
           <tr id="row-{{ r.id }}" class="is-expandable"
-              data-v4-action="row-toggle" data-v4-target="row-{{ r.id }}"
+              data-fc-action="row-toggle" data-fc-target="row-{{ r.id }}"
               tabindex="0" aria-expanded="false">
             <td class="col-mono">{{ r.occurred_at|hora_brasilia("%H:%M:%S") }}</td>
             <td class="col-mono">{{ r.operation }}</td>
             <td>
               {% if r.customer_id %}
                 <strong>{{ r.account_name or r.customer_id }}</strong>
-                <div class="text-xs text-v4-gray-500">{{ r.customer_id }}</div>
+                <div class="text-xs text-fc-gray-500">{{ r.customer_id }}</div>
               {% else %}—{% endif %}
             </td>
             <td>
@@ -118,29 +118,29 @@
               {% else %}{{ badge(r.status, "neutral") }}{% endif %}
             </td>
             <td>{{ r.target_count if r.target_count is not none else "—" }}</td>
-            <td class="col-mono text-v4-gray-700">{{ r.duration_ms ~ "ms" if r.duration_ms else "—" }}</td>
+            <td class="col-mono text-fc-gray-700">{{ r.duration_ms ~ "ms" if r.duration_ms else "—" }}</td>
             <td class="text-right">
-              <a href="/audit/{{ r.id }}" class="v4-btn v4-btn--small v4-btn--ghost">Detalhe</a>
+              <a href="/audit/{{ r.id }}" class="fc-btn fc-btn--small fc-btn--ghost">Detalhe</a>
             </td>
           </tr>
-          <tr id="row-{{ r.id }}-detail" class="v4-table__detail">
+          <tr id="row-{{ r.id }}-detail" class="fc-table__detail">
             <td colspan="8">
               <div class="grid grid-cols-1 md:grid-cols-2 gap-4 p-2">
                 {% if r.error_message %}
                 <div>
-                  <div class="text-xs uppercase font-semibold text-v4-gray-700 mb-1">Erro</div>
-                  <div class="bg-v4-red-soft text-v4-red-dark p-2 rounded font-mono text-xs">{{ r.error_message }}</div>
+                  <div class="text-xs uppercase font-semibold text-fc-gray-700 mb-1">Erro</div>
+                  <div class="bg-fc-red-soft text-fc-red-dark p-2 rounded font-mono text-xs">{{ r.error_message }}</div>
                 </div>
                 {% endif %}
                 {% if r.params_summary %}
                 <div>
-                  <div class="text-xs uppercase font-semibold text-v4-gray-700 mb-1">Parâmetros</div>
-                  <pre class="bg-v4-gray-50 p-2 rounded text-xs overflow-x-auto">{{ r.params_summary | tojson(indent=2) }}</pre>
+                  <div class="text-xs uppercase font-semibold text-fc-gray-700 mb-1">Parâmetros</div>
+                  <pre class="bg-fc-gray-50 p-2 rounded text-xs overflow-x-auto">{{ r.params_summary | tojson(indent=2) }}</pre>
                 </div>
                 {% endif %}
                 {% if r.provider_request_id %}
                 <div class="col-span-1 md:col-span-2 text-xs">
-                  <span class="text-v4-gray-700 uppercase">ID de rastreamento:</span>
+                  <span class="text-fc-gray-700 uppercase">ID de rastreamento:</span>
                   <code class="ml-2">{{ r.provider_request_id }}</code>
                 </div>
                 {% endif %}

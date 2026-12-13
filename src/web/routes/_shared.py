@@ -103,7 +103,7 @@ def eh_htmx(request: Request) -> bool:
 
 
 def toast_trigger(mensagem: str, kind: str = "success") -> str:
-    """Valor do header `HX-Trigger` que o v4-panel.js transforma em toast.
+    """Valor do header `HX-Trigger` que o fc-panel.js transforma em toast.
 
     `json.dumps` escapa aspas e não-ASCII, então o header é latin-1 seguro.
     """
@@ -177,7 +177,7 @@ def _toggle_checkbox_fragment(
     """Checkbox de reposição servido após o toggle de acesso.
 
     O comportamento (toast, revert-on-fail) vive num listener delegado em
-    v4-panel.js, acionado por `data-v4-access-toggle` — era o F74.
+    fc-panel.js, acionado por `data-fc-access-toggle` — era o F74.
 
     O NOME ACESSÍVEL segue a mesma regra. Com `aria-label` de texto, a rota
     tinha que reproduzir o que o template escreve, e não reproduzia: todo
@@ -198,11 +198,11 @@ def _toggle_checkbox_fragment(
         "desejado": "revoke" if checked else "grant",
     }
     hx_vals = html.escape(json.dumps(vals), quote=True)
-    rotulo = html.escape(f"v4-mgr-{manager_id} v4-acc-{account_id}", quote=True)
+    rotulo = html.escape(f"fc-mgr-{manager_id} fc-acc-{account_id}", quote=True)
     return (
         f'<input type="checkbox" {state}hx-post="{post_url}" '
         f'hx-vals=\'{hx_vals}\' hx-trigger="change" hx-swap="outerHTML" '
-        f'data-v4-access-toggle aria-labelledby="{rotulo}">'
+        f'data-fc-access-toggle aria-labelledby="{rotulo}">'
     )
 
 

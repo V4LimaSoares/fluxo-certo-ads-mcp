@@ -40,7 +40,7 @@ async def test_drawer_marca_pagina_atual(client: AsyncClient):
     response = await client.get("/sessions", cookies={PANEL_SESSION_COOKIE_NAME: cookie})
     assert response.status_code == 200
     drawer = response.text.split('id="mobile-drawer"', 1)[1]
-    assert '<a href="/sessions" class="v4-drawer__link" aria-current="page">' in drawer
+    assert '<a href="/sessions" class="fc-drawer__link" aria-current="page">' in drawer
 
 
 @pytest.mark.integration

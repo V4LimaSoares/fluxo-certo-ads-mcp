@@ -13,16 +13,16 @@
   
   <link rel="stylesheet" href="https://fonts.bunny.net/css?family=montserrat:400,500,600,700,800|jetbrains-mono:400,700&display=swap">
   
-  <link rel="stylesheet" href="/static/v4-tokens.css?v=snap">
-  <link rel="stylesheet" href="/static/v4-base.css?v=snap">
-  <link rel="stylesheet" href="/static/v4-components.css?v=snap">
-  <link rel="stylesheet" href="/static/v4-motion.css?v=snap">
+  <link rel="stylesheet" href="/static/fc-tokens.css?v=snap">
+  <link rel="stylesheet" href="/static/fc-base.css?v=snap">
+  <link rel="stylesheet" href="/static/fc-components.css?v=snap">
+  <link rel="stylesheet" href="/static/fc-motion.css?v=snap">
   
-  <link rel="stylesheet" href="/static/v4-tailwind.css?v=snap">
+  <link rel="stylesheet" href="/static/fc-tailwind.css?v=snap">
   <link rel="icon" type="image/svg+xml" href="/static/logo/marca.svg?v=snap">
   <script src="/static/htmx-2.0.3.min.js?v=snap" defer></script>
   
-  <script src="/static/v4-panel.js?v=snap" defer></script>
+  <script src="/static/fc-panel.js?v=snap" defer></script>
   
   
 </head>
@@ -31,20 +31,20 @@
 
 
   
-<a class="v4-skip-link" href="#conteudo">Pular para o conteúdo</a>
-  <header class="v4-header">
+<a class="fc-skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="fc-header">
     
-    <button class="v4-header__hamburger" type="button" aria-label="Abrir menu" aria-controls="mobile-drawer" aria-expanded="false" data-v4-action="drawer-toggle">
+    <button class="fc-header__hamburger" type="button" aria-label="Abrir menu" aria-controls="mobile-drawer" aria-expanded="false" data-fc-action="drawer-toggle">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
     </button>
     
-    <a class="v4-header__brand" href="/">
-      <img src="/static/logo/marca.svg?v=snap" class="v4-header__logo" alt="Fluxo Certo Ads">
-      <span class="v4-header__title">Ads MCP</span>
+    <a class="fc-header__brand" href="/">
+      <img src="/static/logo/marca.svg?v=snap" class="fc-header__logo" alt="Fluxo Certo Ads">
+      <span class="fc-header__title">Ads MCP</span>
     </a>
 
     
-    <nav class="v4-header__nav">
+    <nav class="fc-header__nav">
       
       <a href="/" >Dashboard</a>
       
@@ -59,74 +59,74 @@
       <a href="/admin" aria-current="page">Admin</a>
       
     </nav>
-    <div class="v4-header__user">
+    <div class="fc-header__user">
       <span>admin.teste@v4company.com</span>
-      <form method="POST" action="/logout" class="inline"><button type="submit" class="v4-btn v4-btn--ghost" ><span class="v4-btn__label">Sair</span></button>
+      <form method="POST" action="/logout" class="inline"><button type="submit" class="fc-btn fc-btn--ghost" ><span class="fc-btn__label">Sair</span></button>
 </form>
     </div>
     
   </header>
   
     
-<nav class="v4-subnav" aria-label="Admin">
+<nav class="fc-subnav" aria-label="Admin">
   <a href="/admin"
-     class="v4-subnav__link "
+     class="fc-subnav__link "
      >Visão geral</a>
   <a href="/admin/managers"
-     class="v4-subnav__link "
+     class="fc-subnav__link "
      >Gestores</a>
   <a href="/admin/invites"
-     class="v4-subnav__link "
+     class="fc-subnav__link "
      >
     Convites
-      <span class="v4-badge v4-badge--counter">2</span>
+      <span class="fc-badge fc-badge--counter">2</span>
     
   </a>
   <a href="/admin/accounts"
-     class="v4-subnav__link "
+     class="fc-subnav__link "
      >Contas</a>
   <a href="/admin/access"
-     class="v4-subnav__link is-active"
+     class="fc-subnav__link is-active"
      aria-current="page">Acessos</a>
   <a href="/admin/audit"
-     class="v4-subnav__link "
+     class="fc-subnav__link "
      >Auditoria global</a>
 </nav>
   
 
 
-<div id="mobile-drawer" class="v4-drawer" role="dialog" aria-hidden="true" aria-label="Menu">
-  <div class="v4-drawer__backdrop" data-v4-action="drawer-toggle"></div>
-  <nav class="v4-drawer__panel" aria-label="Mobile">
-      <div class="v4-drawer__section">
+<div id="mobile-drawer" class="fc-drawer" role="dialog" aria-hidden="true" aria-label="Menu">
+  <div class="fc-drawer__backdrop" data-fc-action="drawer-toggle"></div>
+  <nav class="fc-drawer__panel" aria-label="Mobile">
+      <div class="fc-drawer__section">
         
-        <a href="/" class="v4-drawer__link" >Dashboard</a>
+        <a href="/" class="fc-drawer__link" >Dashboard</a>
         
-        <a href="/accounts" class="v4-drawer__link" >Contas</a>
+        <a href="/accounts" class="fc-drawer__link" >Contas</a>
         
-        <a href="/sessions" class="v4-drawer__link" >Sessões</a>
+        <a href="/sessions" class="fc-drawer__link" >Sessões</a>
         
-        <a href="/audit" class="v4-drawer__link" >Auditoria</a>
+        <a href="/audit" class="fc-drawer__link" >Auditoria</a>
         
-        <a href="/help" class="v4-drawer__link" >Ajuda</a>
+        <a href="/help" class="fc-drawer__link" >Ajuda</a>
         
-        <a href="/admin" class="v4-drawer__link" aria-current="page">Admin</a>
+        <a href="/admin" class="fc-drawer__link" aria-current="page">Admin</a>
         
       </div>
       
-      <div class="v4-drawer__section">
-        <div class="v4-drawer__heading">Admin</div>
-        <a href="/admin" class="v4-drawer__link">Visão geral</a>
-        <a href="/admin/managers" class="v4-drawer__link">Gestores</a>
-        <a href="/admin/invites" class="v4-drawer__link">Convites</a>
-        <a href="/admin/accounts" class="v4-drawer__link">Contas</a>
-        <a href="/admin/access" class="v4-drawer__link">Acessos</a>
-        <a href="/admin/audit" class="v4-drawer__link">Auditoria global</a>
+      <div class="fc-drawer__section">
+        <div class="fc-drawer__heading">Admin</div>
+        <a href="/admin" class="fc-drawer__link">Visão geral</a>
+        <a href="/admin/managers" class="fc-drawer__link">Gestores</a>
+        <a href="/admin/invites" class="fc-drawer__link">Convites</a>
+        <a href="/admin/accounts" class="fc-drawer__link">Contas</a>
+        <a href="/admin/access" class="fc-drawer__link">Acessos</a>
+        <a href="/admin/audit" class="fc-drawer__link">Auditoria global</a>
       </div>
       
-      <div class="v4-drawer__section">
-        <div class="v4-drawer__heading">admin.teste@v4company.com</div>
-        <form method="POST" action="/logout"><button type="submit" class="v4-drawer__link v4-drawer__link--button">Sair</button></form>
+      <div class="fc-drawer__section">
+        <div class="fc-drawer__heading">admin.teste@v4company.com</div>
+        <form method="POST" action="/logout"><button type="submit" class="fc-drawer__link fc-drawer__link--button">Sair</button></form>
       </div>
   </nav>
 </div>
@@ -137,26 +137,26 @@
 <section class="max-w-7xl mx-auto py-6 px-4">
   <header class="mb-6">
     <h1 class="text-3xl font-extrabold tracking-tight">Matriz de acessos</h1>
-    <p class="text-sm text-v4-gray-700">Marque a célula pra dar acesso de write a um gestor numa conta. Mudanças instantâneas.</p>
+    <p class="text-sm text-fc-gray-700">Marque a célula pra dar acesso de write a um gestor numa conta. Mudanças instantâneas.</p>
   </header>
   
   
-<nav class="v4-subnav top-[var(--v4-tab-bar-offset)] gap-[var(--v4-space-6)] mb-[var(--v4-space-4)]" aria-label="Plataforma de acesso">
+<nav class="fc-subnav top-[var(--fc-tab-bar-offset)] gap-[var(--fc-space-6)] mb-[var(--fc-space-4)]" aria-label="Plataforma de acesso">
   <a href="/admin/access"
-     class="v4-subnav__link is-active"
+     class="fc-subnav__link is-active"
      aria-current="page">Google</a>
   <a href="/admin/access/meta"
-     class="v4-subnav__link "
+     class="fc-subnav__link "
      >Meta</a>
 </nav>
 
   
     
-<div class="v4-empty">
+<div class="fc-empty">
   
-  <div class="v4-empty__title">Nenhum gestor cadastrado.</div>
-  <div class="v4-empty__body">Convide um gestor pra começar a atribuir acessos.</div>
-  <div><a href="/admin/invites" class="v4-btn v4-btn--primary">Convidar gestor</a></div>
+  <div class="fc-empty__title">Nenhum gestor cadastrado.</div>
+  <div class="fc-empty__body">Convide um gestor pra começar a atribuir acessos.</div>
+  <div><a href="/admin/invites" class="fc-btn fc-btn--primary">Convidar gestor</a></div>
 </div>
 
   
@@ -164,20 +164,20 @@
 
   </main>
 
-  <footer class="v4-footer">
+  <footer class="fc-footer">
     Fluxo Certo Ads
   </footer>
-<dialog class="v4-confirm-dialog" id="v4-confirm-dialog" aria-labelledby="v4-confirm-title">
-  <form method="dialog" class="v4-confirm-dialog__body">
-    <h3 class="v4-confirm-dialog__title" id="v4-confirm-title"></h3>
-    <p class="v4-confirm-dialog__message" id="v4-confirm-message"></p>
-    <div class="v4-confirm-dialog__actions">
-      <button type="button" class="v4-btn v4-btn--secondary v4-btn--small" data-confirm-cancel>Cancelar</button>
-      <button type="button" class="v4-btn v4-btn--danger v4-btn--small" data-confirm-ok>Confirmar</button>
+<dialog class="fc-confirm-dialog" id="fc-confirm-dialog" aria-labelledby="fc-confirm-title">
+  <form method="dialog" class="fc-confirm-dialog__body">
+    <h3 class="fc-confirm-dialog__title" id="fc-confirm-title"></h3>
+    <p class="fc-confirm-dialog__message" id="fc-confirm-message"></p>
+    <div class="fc-confirm-dialog__actions">
+      <button type="button" class="fc-btn fc-btn--secondary fc-btn--small" data-confirm-cancel>Cancelar</button>
+      <button type="button" class="fc-btn fc-btn--danger fc-btn--small" data-confirm-ok>Confirmar</button>
     </div>
   </form>
 </dialog>
 
-<div class="v4-toast-region" id="v4-toast-region" aria-live="polite"></div>
+<div class="fc-toast-region" id="fc-toast-region" aria-live="polite"></div>
 </body>
 </html>

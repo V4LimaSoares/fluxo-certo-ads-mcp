@@ -1,4 +1,4 @@
-"""F97: `v4-table--sticky-head` grudava em `top: 0` sob ~208px de chrome opaco.
+"""F97: `fc-table--sticky-head` grudava em `top: 0` sob ~208px de chrome opaco.
 
 A regra vive no design system e seu UNICO consumidor e `/admin/audit` —
 justamente a pagina com a pilha sticky mais profunda: header (65) + subnav
@@ -31,12 +31,12 @@ def _corpo_da_regra(css: str, seletor: str) -> str:
 
 def test_sticky_head_nao_gruda_no_topo_da_janela() -> None:
     """F97: `top: 0` so seria correto numa pagina sem chrome sticky nenhum."""
-    css = (_STATIC / "v4-components.css").read_text(encoding="utf-8")
-    corpo = _corpo_da_regra(css, ".v4-table--sticky-head thead th")
+    css = (_STATIC / "fc-components.css").read_text(encoding="utf-8")
+    corpo = _corpo_da_regra(css, ".fc-table--sticky-head thead th")
 
     top = re.search(r"top:\s*([^;]+);", corpo)
     assert top is not None, "a regra perdeu o `top` — sticky sem offset nao gruda"
-    assert "--v4-sticky-head-offset" in top.group(1), (
+    assert "--fc-sticky-head-offset" in top.group(1), (
         "o offset tem que ser variavel: a mesma regra serve paginas com pilhas "
         f"de chrome diferentes. Hoje: top:{top.group(1).strip()}"
     )
@@ -44,13 +44,13 @@ def test_sticky_head_nao_gruda_no_topo_da_janela() -> None:
 
 def test_admin_audit_declara_o_offset_da_sua_pilha() -> None:
     """F97: header + subnav + barra de filtros — os tres empilhados e opacos."""
-    css = (_STATIC / "v4-components.css").read_text(encoding="utf-8")
-    assert "--v4-sticky-head-offset" in css, "nenhum modificador define o offset"
+    css = (_STATIC / "fc-components.css").read_text(encoding="utf-8")
+    assert "--fc-sticky-head-offset" in css, "nenhum modificador define o offset"
 
     html = (_TEMPLATES / "admin" / "audit.html").read_text(encoding="utf-8")
-    tabela = re.search(r'<table class="([^"]*v4-table--sticky-head[^"]*)"', html)
+    tabela = re.search(r'<table class="([^"]*fc-table--sticky-head[^"]*)"', html)
     assert tabela is not None, "a tabela sticky sumiu de /admin/audit"
-    assert "v4-table--sticky-head-under-filters" in tabela.group(1), (
+    assert "fc-table--sticky-head-under-filters" in tabela.group(1), (
         "a unica consumidora da regra nao declara sob qual chrome ela vive"
     )
 
@@ -58,7 +58,7 @@ def test_admin_audit_declara_o_offset_da_sua_pilha() -> None:
 def test_barra_de_filtros_do_admin_audit_e_medida() -> None:
     """F97: sem a medicao, o offset usa um fallback aferido em OUTRA barra.
 
-    `--v4-filter-bar-h: 88px` foi medido na barra de `/audit` (flex-wrap). A de
+    `--fc-filter-bar-h: 88px` foi medido na barra de `/audit` (flex-wrap). A de
     `/admin/audit` e um grid de 5 colunas com altura propria, e embrulha em
     larguras diferentes. Sem `data-sticky-measure` aqui, o cabecalho gruda no
     lugar errado em toda janela que nao bate com o literal — que foi exatamente

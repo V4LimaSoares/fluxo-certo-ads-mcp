@@ -16,31 +16,31 @@
     {% else %}{{ badge("Ativa", "success") }}{% endif %}
   </header>
 
-  <div class="text-sm text-v4-gray-700 mb-6 grid grid-cols-2 md:grid-cols-3 gap-3">
+  <div class="text-sm text-fc-gray-700 mb-6 grid grid-cols-2 md:grid-cols-3 gap-3">
     <div>Criada em<br><strong>{{ session.created_at|hora_brasilia("%d/%m/%Y %H:%M") }}</strong></div>
     <div>Último uso<br><strong>{% if session.last_used_at %}{{ session.last_used_at|hora_brasilia("%d/%m %H:%M") }}{% else %}nunca{% endif %}</strong></div>
     <div>Expira<br><strong>{% if session.expires_at %}{{ session.expires_at|hora_brasilia("%d/%m/%Y") }}{% else %}—{% endif %}</strong></div>
   </div>
 
   {% if flash_token %}
-  <div class="bg-v4-gold-soft border border-v4-gold rounded-md p-4 mb-6">
-    <h3 class="font-semibold text-v4-gray-900 mb-2">⚠ Token Bearer · só aparece UMA vez</h3>
-    <p class="text-sm text-v4-gray-700 mb-3">Copie agora. Esta página vai esconder o token assim que você sair ou recarregar.</p>
-    <div class="bg-v4-gray-900 text-white p-3 rounded font-mono text-sm break-all" id="flash-token">{{ flash_token }}</div>
-    <button type="button" class="v4-btn v4-btn--small v4-btn--secondary mt-3"
-            data-v4-action="copy" data-v4-copy-from="#flash-token"
-            data-v4-copied-label="Copiado!">Copiar token</button>
+  <div class="bg-fc-gold-soft border border-fc-gold rounded-md p-4 mb-6">
+    <h3 class="font-semibold text-fc-gray-900 mb-2">⚠ Token Bearer · só aparece UMA vez</h3>
+    <p class="text-sm text-fc-gray-700 mb-3">Copie agora. Esta página vai esconder o token assim que você sair ou recarregar.</p>
+    <div class="bg-fc-gray-900 text-white p-3 rounded font-mono text-sm break-all" id="flash-token">{{ flash_token }}</div>
+    <button type="button" class="fc-btn fc-btn--small fc-btn--secondary mt-3"
+            data-fc-action="copy" data-fc-copy-from="#flash-token"
+            data-fc-copied-label="Copiado!">Copiar token</button>
   </div>
   {% endif %}
 
-  <div class="v4-card">
-    <div class="v4-card__header">
-      <h3 class="v4-card__title">Configurar no cliente</h3>
+  <div class="fc-card">
+    <div class="fc-card__header">
+      <h3 class="fc-card__title">Configurar no cliente</h3>
     </div>
-    <p class="text-sm text-v4-gray-700 mb-4">
+    <p class="text-sm text-fc-gray-700 mb-4">
       Substitua <code>mcp_xxx...</code> pelo seu token. {% if not flash_token %}<strong>Token só foi mostrado na criação.</strong> Se você perdeu, revogue esta sessão e crie uma nova.{% endif %}
     </p>
-    {% if flash_token %}<p class="text-sm text-v4-gold-text mt-2">↓ Substitua <code>mcp_xxx...</code> nos exemplos abaixo pelo token destacado em amarelo acima.</p>{% endif %}
+    {% if flash_token %}<p class="text-sm text-fc-gold-text mt-2">↓ Substitua <code>mcp_xxx...</code> nos exemplos abaixo pelo token destacado em amarelo acima.</p>{% endif %}
 
     <details open class="mb-4">
       <summary class="cursor-pointer font-semibold py-2">Claude Desktop</summary>
@@ -82,12 +82,12 @@ Authorization = "Bearer mcp_xxxxxxxxxxxxxxxxxxxx"', filename="~/.codex/config.to
 
   {% if not session.revoked_at %}
   <div class="mt-8 flex gap-2 justify-end">
-    <button type="button" class="v4-btn v4-btn--danger v4-btn--small"
-            data-v4-action="confirm"
-            data-v4-confirm-title="Revogar esta sessão?"
-            data-v4-confirm-message="O Bearer correspondente para de funcionar imediatamente."
-            data-v4-confirm-ok="Revogar"
-            data-v4-post="/sessions/{{ session.id }}/revoke">Revogar sessão</button>
+    <button type="button" class="fc-btn fc-btn--danger fc-btn--small"
+            data-fc-action="confirm"
+            data-fc-confirm-title="Revogar esta sessão?"
+            data-fc-confirm-message="O Bearer correspondente para de funcionar imediatamente."
+            data-fc-confirm-ok="Revogar"
+            data-fc-post="/sessions/{{ session.id }}/revoke">Revogar sessão</button>
   </div>
   {% endif %}
 </section>

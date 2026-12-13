@@ -53,7 +53,7 @@ def _rota_isenta_de_csrf(path: str) -> bool:
 #   - https://fonts.bunny.net      → stylesheet + font files (loaded via <link
 #                                     rel="preconnect"|"stylesheet"> in _base.html
 #                                     head since 2026-07-04 — was @import in
-#                                     v4-base.css; policy below is unchanged)
+#                                     fc-base.css; policy below is unchanged)
 # No Google Fonts, no image CDNs. All other assets are self-hosted under /static/.
 # 2026-10-31: o htmx saiu do unpkg e passou a /static/htmx-2.0.3.min.js; o hash
 # do arquivo e fixado em test_frontend_a11y_guards.py.
@@ -65,7 +65,7 @@ def _rota_isenta_de_csrf(path: str) -> bool:
 #
 # Em seguida, script-src perdeu o 'unsafe-inline': os 53 handlers de atributo
 # (on*=/hx-on) e os 13 blocos <script> inline viraram listeners delegados em
-# /static/v4-panel.js, acionados por data-v4-*. Guards em
+# /static/fc-panel.js, acionados por data-fc-*. Guards em
 # tests/unit/test_frontend_a11y_guards.py impedem a volta — sem eles, um
 # handler inline novo falharia silenciosamente no browser.
 #
@@ -73,7 +73,7 @@ def _rota_isenta_de_csrf(path: str) -> bool:
 # classe (utilitario do Tailwind ou classe do design system) e o <style> que o
 # htmx injetava pro .htmx-indicator foi desligado via
 # <meta name="htmx-config" content='{"includeIndicatorStyles": false}'> — as
-# mesmas regras ja existem em v4-motion.css.
+# mesmas regras ja existem em fc-motion.css.
 #
 # Escrita via CSSOM (el.style.x = y, setProperty) NAO e afetada por CSP —
 # verificado empiricamente sob style-src 'none'. Por isso os filtros de tabela,

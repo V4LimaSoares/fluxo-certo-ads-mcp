@@ -6,20 +6,20 @@
 {% block content %}
 <section class="max-w-5xl mx-auto py-8 px-4">
   <header class="mb-10">
-    <h1 class="text-4xl font-sans font-extrabold leading-none tracking-tight text-v4-gray-900">
-      Operação · <span class="text-v4-red">{{ nome_produto }}</span>
+    <h1 class="text-4xl font-sans font-extrabold leading-none tracking-tight text-fc-gray-900">
+      Operação · <span class="text-fc-red">{{ nome_produto }}</span>
     </h1>
-    <p class="text-sm text-v4-gray-700 mt-2">Visão consolidada de uso, saúde e onboarding da plataforma.</p>
+    <p class="text-sm text-fc-gray-700 mt-2">Visão consolidada de uso, saúde e onboarding da plataforma.</p>
   </header>
 
   {# OAuth connections card #}
-  <section class="v4-card mb-6 p-4">
-    <h2 class="text-lg font-semibold text-v4-gray-900 mb-4">Sua conexão OAuth</h2>
+  <section class="fc-card mb-6 p-4">
+    <h2 class="text-lg font-semibold text-fc-gray-900 mb-4">Sua conexão OAuth</h2>
     <div>
       {# Google connection #}
-      <div class="p-4 border border-v4-gray-100 rounded-md">
+      <div class="p-4 border border-fc-gray-100 rounded-md">
         <div class="flex items-center justify-between mb-2">
-          <span class="font-medium text-v4-gray-900">Google Ads</span>
+          <span class="font-medium text-fc-gray-900">Google Ads</span>
           {% if google_conn %}
             {{ badge("Conectado", "success") }}
           {% else %}
@@ -27,11 +27,11 @@
           {% endif %}
         </div>
         {% if google_conn %}
-          <p class="text-sm text-v4-gray-700">{{ google_conn.google_email }}</p>
-          <p class="text-xs text-v4-gray-700">Conectado em {{ google_conn.connected_at|hora_brasilia('%d/%m/%Y') }}</p>
-          <a href="/oauth/google/start?mode=panel_login" class="text-xs text-v4-red hover:underline mt-2 inline-block">Reconectar</a>
+          <p class="text-sm text-fc-gray-700">{{ google_conn.google_email }}</p>
+          <p class="text-xs text-fc-gray-700">Conectado em {{ google_conn.connected_at|hora_brasilia('%d/%m/%Y') }}</p>
+          <a href="/oauth/google/start?mode=panel_login" class="text-xs text-fc-red hover:underline mt-2 inline-block">Reconectar</a>
         {% else %}
-          <a href="/oauth/google/start?mode=panel_login" class="v4-btn v4-btn--small v4-btn--primary mt-2 inline-block">Conectar Google</a>
+          <a href="/oauth/google/start?mode=panel_login" class="fc-btn fc-btn--small fc-btn--primary mt-2 inline-block">Conectar Google</a>
         {% endif %}
       </div>
     </div>
@@ -39,53 +39,53 @@
 
   {# Top metrics #}
   <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8">
-    {# Pending invites: conditional link sublabel — kept as v4-stat structure #}
-    <div class="v4-stat">
-      <div class="v4-stat__label">Convites pendentes</div>
-      <div class="v4-stat__value {% if pending_invites > 0 %}text-v4-gold-text{% endif %}">{{ pending_invites }}</div>
+    {# Pending invites: conditional link sublabel — kept as fc-stat structure #}
+    <div class="fc-stat">
+      <div class="fc-stat__label">Convites pendentes</div>
+      <div class="fc-stat__value {% if pending_invites > 0 %}text-fc-gold-text{% endif %}">{{ pending_invites }}</div>
       {% if pending_invites > 0 %}
-        <a href="/admin/invites" class="v4-stat__sublabel underline">ver lista →</a>
+        <a href="/admin/invites" class="fc-stat__sublabel underline">ver lista →</a>
       {% endif %}
     </div>
-    {# Active managers: compound "X / Y" value — kept as v4-stat structure #}
-    <div class="v4-stat">
-      <div class="v4-stat__label">Gestores ativos</div>
-      <div class="v4-stat__value">{{ active_managers }} <span class="text-base text-v4-gray-500">/ {{ total_managers }}</span></div>
+    {# Active managers: compound "X / Y" value — kept as fc-stat structure #}
+    <div class="fc-stat">
+      <div class="fc-stat__label">Gestores ativos</div>
+      <div class="fc-stat__value">{{ active_managers }} <span class="text-base text-fc-gray-500">/ {{ total_managers }}</span></div>
     </div>
     {{ stat("Quota MCP hoje", quota_used, "/ " ~ quota_max ~ " ops") }}
-    {# Errors 24h: conditional link + color on value — kept as v4-stat structure #}
-    <div class="v4-stat">
-      <div class="v4-stat__label">Erros 24h</div>
-      <div class="v4-stat__value {% if errors_24h > 0 %}text-v4-red{% else %}text-v4-green-text{% endif %}">{{ errors_24h }}</div>
+    {# Errors 24h: conditional link + color on value — kept as fc-stat structure #}
+    <div class="fc-stat">
+      <div class="fc-stat__label">Erros 24h</div>
+      <div class="fc-stat__value {% if errors_24h > 0 %}text-fc-red{% else %}text-fc-green-text{% endif %}">{{ errors_24h }}</div>
       {% if errors_24h > 0 %}
-        <a href="/admin/audit?status=error" class="v4-stat__sublabel underline">investigar →</a>
+        <a href="/admin/audit?status=error" class="fc-stat__sublabel underline">investigar →</a>
       {% endif %}
     </div>
   </div>
 
   {# Usage history #}
-  <div class="v4-card mb-6">
-    <div class="v4-card__header">
-      <h3 class="v4-card__title">Uso últimos 30 dias</h3>
-      <a href="/admin/audit" class="text-sm text-v4-red underline">audit →</a>
+  <div class="fc-card mb-6">
+    <div class="fc-card__header">
+      <h3 class="fc-card__title">Uso últimos 30 dias</h3>
+      <a href="/admin/audit" class="text-sm text-fc-red underline">audit →</a>
     </div>
     <div class="px-4 pb-4">
       {% if usage_30d and usage_30d|sum > 0 %}
-        {{ sparkline(usage_30d, width=600, height=80, color="var(--v4-red)", aria_label="Uso dos últimos 30 dias") }}
+        {{ sparkline(usage_30d, width=600, height=80, color="var(--fc-red)", aria_label="Uso dos últimos 30 dias") }}
       {% else %}
-        <p class="text-v4-gray-500 text-center py-8">Sem dados ainda.</p>
+        <p class="text-fc-gray-500 text-center py-8">Sem dados ainda.</p>
       {% endif %}
     </div>
   </div>
 
   {# Top operations + Top gestores side-by-side #}
   <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-    <div class="v4-card">
-      <div class="v4-card__header">
-        <h3 class="v4-card__title">Top operações (7 dias)</h3>
+    <div class="fc-card">
+      <div class="fc-card__header">
+        <h3 class="fc-card__title">Top operações (7 dias)</h3>
       </div>
-      <div class="v4-table-wrap" tabindex="0" role="region" aria-label="Top operações (7 dias)">
-      <table class="v4-table v4-table--compact">
+      <div class="fc-table-wrap" tabindex="0" role="region" aria-label="Top operações (7 dias)">
+      <table class="fc-table fc-table--compact">
         <tbody>
           {% for op in top_operations %}
           <tr>
@@ -94,19 +94,19 @@
           </tr>
           {% endfor %}
           {% if not top_operations %}
-          <tr><td class="text-center text-v4-gray-500 py-6">Sem dados.</td></tr>
+          <tr><td class="text-center text-fc-gray-500 py-6">Sem dados.</td></tr>
           {% endif %}
         </tbody>
       </table>
       </div>
     </div>
 
-    <div class="v4-card">
-      <div class="v4-card__header">
-        <h3 class="v4-card__title">Top gestores (7 dias)</h3>
+    <div class="fc-card">
+      <div class="fc-card__header">
+        <h3 class="fc-card__title">Top gestores (7 dias)</h3>
       </div>
-      <div class="v4-table-wrap" tabindex="0" role="region" aria-label="Top gestores (7 dias)">
-      <table class="v4-table v4-table--compact">
+      <div class="fc-table-wrap" tabindex="0" role="region" aria-label="Top gestores (7 dias)">
+      <table class="fc-table fc-table--compact">
         <tbody>
           {% for g in top_managers %}
           <tr>
@@ -115,7 +115,7 @@
           </tr>
           {% endfor %}
           {% if not top_managers %}
-          <tr><td class="text-center text-v4-gray-500 py-6">Sem dados.</td></tr>
+          <tr><td class="text-center text-fc-gray-500 py-6">Sem dados.</td></tr>
           {% endif %}
         </tbody>
       </table>
@@ -124,13 +124,13 @@
   </div>
 
   {# Recent onboarding #}
-  <div class="v4-card">
-    <div class="v4-card__header">
-      <h3 class="v4-card__title">Onboarding recente</h3>
+  <div class="fc-card">
+    <div class="fc-card__header">
+      <h3 class="fc-card__title">Onboarding recente</h3>
     </div>
     {% if recent_onboarding %}
-    <div class="v4-table-wrap" tabindex="0" role="region" aria-label="Onboarding recente">
-    <table class="v4-table v4-table--compact">
+    <div class="fc-table-wrap" tabindex="0" role="region" aria-label="Onboarding recente">
+    <table class="fc-table fc-table--compact">
       <thead>
         <tr>
           <th scope="col">Email</th>
@@ -154,7 +154,7 @@
     </table>
     </div>
     {% else %}
-      <p class="text-v4-gray-500 text-center py-6">Nenhum onboarding recente.</p>
+      <p class="text-fc-gray-500 text-center py-6">Nenhum onboarding recente.</p>
     {% endif %}
   </div>
 </section>

@@ -28,7 +28,7 @@ from src.db.repositories import (
 
 _SIGNING_KEY = "x" * 32
 _CHECKBOX = re.compile(
-    r'<input type="checkbox"\s+aria-labelledby="v4-mgr-(?P<mgr>\S+) v4-acc-(?P<conta>\S+)"'
+    r'<input type="checkbox"\s+aria-labelledby="fc-mgr-(?P<mgr>\S+) fc-acc-(?P<conta>\S+)"'
     r"\s+(?P<checked>checked)?"
 )
 

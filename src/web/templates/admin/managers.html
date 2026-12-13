@@ -8,20 +8,20 @@
   <header class="mb-6 flex items-center justify-between">
     <div>
       <h1 class="text-3xl font-extrabold tracking-tight">Gestores</h1>
-      <p class="text-sm text-v4-gray-700">{{ managers|length }} gestores cadastrados.</p>
+      <p class="text-sm text-fc-gray-700">{{ managers|length }} gestores cadastrados.</p>
     </div>
-    <a href="/admin/invites" class="v4-btn v4-btn--primary v4-btn--small">+ Convidar gestor</a>
+    <a href="/admin/invites" class="fc-btn fc-btn--primary fc-btn--small">+ Convidar gestor</a>
   </header>
 
-  <div class="v4-card">
+  <div class="fc-card">
     <div class="mb-3 flex flex-wrap gap-3 items-center">
-      {{ search_input("mgr-search", placeholder="Buscar email...", attrs='data-v4-filter="#managers-table" data-v4-filter-fields="email"', extra_classes="flex-1 max-w-[320px]", aria_label="Buscar gestor por email") }}
-      <select id="mgr-role" aria-label="Filtrar gestores por role" data-v4-filter="#managers-table" data-v4-filter-field="role" class="v4-select w-[140px]">
+      {{ search_input("mgr-search", placeholder="Buscar email...", attrs='data-fc-filter="#managers-table" data-fc-filter-fields="email"', extra_classes="flex-1 max-w-[320px]", aria_label="Buscar gestor por email") }}
+      <select id="mgr-role" aria-label="Filtrar gestores por role" data-fc-filter="#managers-table" data-fc-filter-field="role" class="fc-select w-[140px]">
         <option value="all">Todos os roles</option>
         <option value="admin">Admin</option>
         <option value="gestor">Gestor</option>
       </select>
-      <select id="mgr-status" aria-label="Filtrar gestores por status" data-v4-filter="#managers-table" data-v4-filter-field="status" class="v4-select w-[140px]">
+      <select id="mgr-status" aria-label="Filtrar gestores por status" data-fc-filter="#managers-table" data-fc-filter-field="status" class="fc-select w-[140px]">
         <option value="all">Todos os status</option>
         <option value="active">Ativos</option>
         <option value="invited">Convidados</option>
@@ -33,11 +33,11 @@
     {# 7 colunas medem 850px: sem contentor a PAGINA rolava 545px em 375px de
        viewport. O dropdown de acoes, que era o motivo de manter esta tabela
        fora do padrao, agora se desancora do fluxo quando o gatilho esta
-       dentro de um scroller (v4DesancorarMenu em v4-panel.js).
+       dentro de um scroller (fcDesancorarMenu em fc-panel.js).
        (Sem citar o nome do utilitario de posicionamento: o scanner do Tailwind
        le o comentario inteiro e geraria a classe morta no CSS.) #}
-    <div class="v4-table-wrap" tabindex="0" role="region" aria-label="Gestores cadastrados">
-    <table class="v4-table v4-table--compact" id="managers-table">
+    <div class="fc-table-wrap" tabindex="0" role="region" aria-label="Gestores cadastrados">
+    <table class="fc-table fc-table--compact" id="managers-table">
       <thead>
         <tr>
           <th scope="col">Email</th>
@@ -79,7 +79,7 @@
                "confirm": {"title": "Desativar gestor?", "message": m.email ~ " perde o acesso ao painel e ao MCP.", "ok": "Desativar"} if m.is_active else None},
             ]) }}
             {% else %}
-            <span class="text-xs text-v4-gray-500">(você)</span>
+            <span class="text-xs text-fc-gray-500">(você)</span>
             {% endif %}
           </td>
         </tr>

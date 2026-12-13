@@ -1,13 +1,13 @@
 {% from "_components.html" import badge, empty_state %}
 
-<div id="sessions-table" class="v4-card">
-  <div class="v4-card__header">
-    <h3 class="v4-card__title">{% if include_revoked %}Sessões ({{ sessions|length }}){% else %}Sessões (não revogadas) ({{ sessions|length }}){% endif %}</h3>
+<div id="sessions-table" class="fc-card">
+  <div class="fc-card__header">
+    <h3 class="fc-card__title">{% if include_revoked %}Sessões ({{ sessions|length }}){% else %}Sessões (não revogadas) ({{ sessions|length }}){% endif %}</h3>
   </div>
 
   {% if sessions %}
-  <div class="v4-table-wrap" tabindex="0" role="region" aria-label="Sessões MCP">
-  <table class="v4-table v4-table--compact">
+  <div class="fc-table-wrap" tabindex="0" role="region" aria-label="Sessões MCP">
+  <table class="fc-table fc-table--compact">
     <thead>
       <tr>
         <th scope="col">Nome</th>
@@ -22,13 +22,13 @@
       {% for s in sessions %}
       <tr>
         <td>
-          <a href="/sessions/{{ s.id }}" class="font-semibold hover:text-v4-red">
+          <a href="/sessions/{{ s.id }}" class="font-semibold hover:text-fc-red">
             {{ s.label or "(sem nome)" }}
           </a>
         </td>
         <td class="col-mono">{{ s.created_at|hora_brasilia("%d/%m/%Y %H:%M") }}</td>
         <td class="col-mono">
-          {% if s.last_used_at %}{{ s.last_used_at|hora_brasilia("%d/%m %H:%M") }}{% else %}<span class="text-v4-gray-500">nunca</span>{% endif %}
+          {% if s.last_used_at %}{{ s.last_used_at|hora_brasilia("%d/%m %H:%M") }}{% else %}<span class="text-fc-gray-500">nunca</span>{% endif %}
         </td>
         <td class="col-mono">
           {% if s.expires_at %}{{ s.expires_at|hora_brasilia("%d/%m/%Y") }}{% else %}<em>—</em>{% endif %}
@@ -40,13 +40,13 @@
         {% endif %}
         <td class="text-right">
           {% if not s.revoked_at %}
-          <button type="button" class="v4-btn v4-btn--small v4-btn--danger"
-                  data-v4-action="confirm"
-                  data-v4-confirm-title="Revogar sessão?"
-                  data-v4-confirm-message='A sessão "{{ s.label }}" para de funcionar imediatamente. Bearer atual fica inválido. Você precisa criar uma nova sessão pra reconfigurar.'
-                  data-v4-confirm-ok="Revogar"
-                  data-v4-post="/sessions/{{ s.id }}/revoke"
-                  data-v4-target="#sessions-table" data-v4-swap="outerHTML">Revogar</button>
+          <button type="button" class="fc-btn fc-btn--small fc-btn--danger"
+                  data-fc-action="confirm"
+                  data-fc-confirm-title="Revogar sessão?"
+                  data-fc-confirm-message='A sessão "{{ s.label }}" para de funcionar imediatamente. Bearer atual fica inválido. Você precisa criar uma nova sessão pra reconfigurar.'
+                  data-fc-confirm-ok="Revogar"
+                  data-fc-post="/sessions/{{ s.id }}/revoke"
+                  data-fc-target="#sessions-table" data-fc-swap="outerHTML">Revogar</button>
           {% endif %}
         </td>
       </tr>

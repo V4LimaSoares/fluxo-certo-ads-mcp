@@ -7,40 +7,40 @@
 <section class="max-w-4xl mx-auto py-6 px-4">
   <header class="mb-6">
     <h1 class="text-3xl font-extrabold tracking-tight">Sessões MCP</h1>
-    <p class="text-sm text-v4-gray-700">Cada sessão é um Bearer token usado por um cliente MCP (Claude Desktop, Codex, Cursor). Tokens são mostrados <strong>uma vez</strong> no momento da criação.</p>
+    <p class="text-sm text-fc-gray-700">Cada sessão é um Bearer token usado por um cliente MCP (Claude Desktop, Codex, Cursor). Tokens são mostrados <strong>uma vez</strong> no momento da criação.</p>
   </header>
 
-  <div class="v4-card">
-    <div class="v4-card__header">
-      <h3 class="v4-card__title">Criar nova sessão</h3>
+  <div class="fc-card">
+    <div class="fc-card__header">
+      <h3 class="fc-card__title">Criar nova sessão</h3>
     </div>
     <form method="POST" action="/sessions/new"
           class="grid grid-cols-1 md:grid-cols-[1fr_180px_auto] gap-3 items-end"
-          data-v4-submit-once>
-      <div class="v4-form__group m-0">
-        <label class="v4-form__label" for="label">Nome (cliente / máquina)</label>
-        <input type="text" id="label" name="label" class="v4-input"
+          data-fc-submit-once>
+      <div class="fc-form__group m-0">
+        <label class="fc-form__label" for="label">Nome (cliente / máquina)</label>
+        <input type="text" id="label" name="label" class="fc-input"
                placeholder="Ex: Claude Desktop pessoal" required>
       </div>
-      <div class="v4-form__group m-0">
-        <label class="v4-form__label" for="ttl_days">Validade</label>
-        <select id="ttl_days" name="ttl_days" class="v4-select">
+      <div class="fc-form__group m-0">
+        <label class="fc-form__label" for="ttl_days">Validade</label>
+        <select id="ttl_days" name="ttl_days" class="fc-select">
           <option value="30">30 dias</option>
           <option value="60">60 dias</option>
           <option value="90" selected>90 dias</option>
           <option value="180">180 dias</option>
         </select>
       </div>
-      <button type="submit" class="v4-btn v4-btn--primary">Criar</button>
+      <button type="submit" class="fc-btn fc-btn--primary">Criar</button>
     </form>
-    <p class="text-sm text-v4-gray-700 mt-2">⚠ O token aparece <strong>uma única vez</strong> na próxima tela, por ~60 segundos. Tenha o arquivo de config do seu cliente MCP aberto antes de criar.</p>
+    <p class="text-sm text-fc-gray-700 mt-2">⚠ O token aparece <strong>uma única vez</strong> na próxima tela, por ~60 segundos. Tenha o arquivo de config do seu cliente MCP aberto antes de criar.</p>
   </div>
 
   <div class="mb-2 text-right text-sm">
     {% if include_revoked %}
-      <a href="/sessions" class="text-v4-red underline">ver só ativas</a>
+      <a href="/sessions" class="text-fc-red underline">ver só ativas</a>
     {% else %}
-      <a href="/sessions?include_revoked=1" class="text-v4-gray-700 underline">ver revogadas</a>
+      <a href="/sessions?include_revoked=1" class="text-fc-gray-700 underline">ver revogadas</a>
     {% endif %}
   </div>
 
