@@ -195,7 +195,7 @@ async def cmd_create_session(args: argparse.Namespace) -> int:
     print()
     print("MCP client config snippet (Claude Desktop):")
     print(
-        f'  "v4-ads": {{ "url": "<SERVICE_URL>/mcp", "headers": {{ "Authorization": "Bearer {token}" }} }}'
+        f'  "fc-ads": {{ "url": "<SERVICE_URL>/mcp", "headers": {{ "Authorization": "Bearer {token}" }} }}'
     )
     return 0
 

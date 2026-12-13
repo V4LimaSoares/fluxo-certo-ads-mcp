@@ -1,0 +1,144 @@
+/* Fluxo Certo Ads — design tokens */
+:root {
+  /* PRIMARY — Vermelho primário (#e50914, herdado da V4) */
+  --fc-red:           #e50914;
+  --fc-red-medium:    #b20710;
+  --fc-red-dark:      #80050b;
+  --fc-red-darkest:   #400306;
+
+  /* NEUTRALS — Light */
+  --fc-white:         #ffffff;
+  --fc-gray-50:       #f5f5f5;
+  --fc-gray-100:      #e5e5e5;
+  --fc-gray-200:      #cccccc;
+  --fc-gray-300:      #b3b3b3;
+  --fc-gray-500:      #6b6b6b;   /* texto secundário — AA sobre branco (≥4.5:1) */
+
+  /* NEUTRALS — Dark */
+  --fc-gray-700:      #333333;
+  --fc-gray-800:      #262626;
+  --fc-gray-900:      #1a1a1a;
+  --fc-black:         #000000;
+
+  /* SECONDARY — Status */
+  --fc-green:         #52cc5a;
+  --fc-gold:          #ffc02a;
+
+  /* TYPOGRAPHY (Montserrat — Bunny Fonts CDN) */
+  --fc-font-primary:  'Montserrat', system-ui, -apple-system, sans-serif;
+  --fc-font-body:     'Montserrat', system-ui, -apple-system, sans-serif;
+
+  /* Hierarchy herdada do brand book da V4 */
+  --fc-h1-size: 36px;
+  --fc-h1-weight: 800;
+  --fc-h1-line: 1.1;
+
+  --fc-h2-size: 28px;
+  --fc-h2-weight: 700;
+  --fc-h2-line: 1.2;
+
+  --fc-h3-size: 20px;
+  --fc-h3-weight: 600;
+  --fc-h3-line: 1.3;
+
+  --fc-h4-size: 16px;
+  --fc-h4-weight: 600;
+  --fc-h4-line: 1.4;
+
+  --fc-body-size: 14px;
+  --fc-body-weight: 400;
+  --fc-body-line: 1.5;
+
+  --fc-small-size: 12px;
+  --fc-small-line: 1.4;
+
+  /* SPACING */
+  --fc-space-1: 4px;
+  --fc-space-2: 8px;
+  --fc-space-3: 12px;
+  --fc-space-4: 16px;
+  --fc-space-6: 24px;
+  --fc-space-8: 32px;
+  --fc-space-12: 48px;
+  --fc-space-16: 64px;
+
+  /* RADII */
+  --fc-radius-sm: 4px;
+  --fc-radius-md: 8px;
+  --fc-radius-lg: 12px;
+  --fc-radius-xl: 16px;
+
+  /* SHADOWS */
+  --fc-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --fc-shadow-card: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+  --fc-shadow-modal: 0 10px 25px rgba(0, 0, 0, 0.15);
+
+  /* Display (Editorial hero) */
+  --fc-display-size: 56px;
+  --fc-display-weight: 800;
+  --fc-display-line: 1.0;
+  --fc-display-track: -0.025em;
+
+  /* Soft backgrounds (alerts, badges without alarm tone) */
+  --fc-red-soft:   #fde2e4;
+  --fc-green-soft: #e8f7ea;
+  --fc-gold-soft:  #fff7e0;
+
+  /* Texto sobre os fundos soft — hex proprio porque --fc-gold/--fc-green
+     puros reprovam em contraste sobre eles (gold puro dava 3,8:1). Medido
+     sobre o fundo soft composto: gold-text 4,9:1 · green-text 7,3:1 (AA). */
+  --fc-gold-text:  #8a6500;
+  --fc-green-text: #1a5b22;
+
+  /* Foco por teclado */
+  --fc-focus-color: var(--fc-red);
+
+  /* Operational density */
+  --fc-row-height-compact: 36px;
+  --fc-cell-pad-compact: 8px 12px;
+  --fc-border-subtle: 1px solid var(--fc-gray-100);
+
+  /* Z-index scale */
+  --fc-z-base:     1;
+  --fc-z-sticky:   10;
+  --fc-z-dropdown: 100;
+  --fc-z-modal:    1000;
+  --fc-z-toast:    1100;
+
+  /* Motion */
+  --fc-motion-fast: 100ms;
+  --fc-motion-base: 180ms;
+  --fc-motion-slow: 320ms;
+  --fc-ease-out:    cubic-bezier(0.2, 0.8, 0.2, 1);
+  --fc-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Sticky offsets — derivados da altura do header. Antes eram tres literais
+     (53/96/120px) que dessincronizavam em silencio quando o header mudasse.
+     Valores MEDIDOS no DOM de producao em 2026-08-11 (smoke autenticado):
+       header  = 65px  (o botao "Sair" do .fc-header__user tem 40px + 24 de
+                        padding + 1 de borda — nao os 53px que o codigo assumia,
+                        por isso as barras grudavam 12px alto demais)
+       subnav  = 55px
+       filtros = 88px  (barra de filtros da auditoria em 1 linha)
+     ATENCAO --fc-filter-bar-h: e so o FALLBACK sem JS. A barra embrulha
+     conforme a largura (88px a partir de 831px, 164px a partir de 618px,
+     240px abaixo), e os pontos de quebra emergem da largura do conteudo, nao
+     de breakpoints padrao — nenhum literal acerta em toda janela. O script
+     [data-sticky-measure] em _base.html mede e sobrescreve em runtime. */
+  --fc-header-h:          65px;
+  --fc-subnav-h:          55px;
+  --fc-filter-bar-h:      88px;
+  /* Abaixo do header apenas — paginas SEM subnav admin (ex.: /audit) */
+  --fc-subnav-offset:     var(--fc-header-h);
+  /* Abaixo de header + subnav admin — tab bars de plataforma E a barra de
+     filtros de /admin/audit (que fica embaixo da subnav, nao do header) */
+  --fc-tab-bar-offset:    calc(var(--fc-header-h) + var(--fc-subnav-h));
+  /* Cabecalho de dia abaixo de header + barra de filtros (/audit) */
+  --fc-audit-day-offset:  calc(var(--fc-header-h) + var(--fc-filter-bar-h));
+}
+
+/* No mobile o header encolhe: nav e usuario somem, sobra o hamburguer (36px)
+   contra os 40px do botao "Sair". Medido: 61px. */
+@media (max-width: 767px) {
+  :root { --fc-header-h: 61px; }
+}

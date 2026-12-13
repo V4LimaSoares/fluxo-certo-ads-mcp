@@ -28,7 +28,7 @@ def test_nenhuma_template_faz_swap_no_body() -> None:
     ofensores: list[str] = []
     for tpl in _TEMPLATES.rglob("*.html"):
         texto = tpl.read_text(encoding="utf-8")
-        for atributo in ('data-v4-target="body"', 'hx-target="body"'):
+        for atributo in ('data-fc-target="body"', 'hx-target="body"'):
             if atributo in texto:
                 ofensores.append(f"{tpl.relative_to(_TEMPLATES)} — {atributo}")
     assert not ofensores, (
@@ -38,12 +38,12 @@ def test_nenhuma_template_faz_swap_no_body() -> None:
 
 
 def test_revoke_de_conexao_nao_carrega_compensacao() -> None:
-    """F96: o botao tem que ficar igual ao de `/sessions` — so o `data-v4-post`."""
+    """F96: o botao tem que ficar igual ao de `/sessions` — so o `data-fc-post`."""
     html = (_TEMPLATES / "accounts.html").read_text(encoding="utf-8")
-    botao = re.search(r"<button[^>]*data-v4-post=\"/accounts/[^\"]*revoke\"[^>]*>", html)
+    botao = re.search(r"<button[^>]*data-fc-post=\"/accounts/[^\"]*revoke\"[^>]*>", html)
     assert botao is not None, "botao de revoke sumiu da template — teste desatualizado"
     marcado = botao.group(0)
-    for compensacao in ("data-v4-reload", "data-v4-swap", "data-v4-target"):
+    for compensacao in ("data-fc-reload", "data-fc-swap", "data-fc-target"):
         assert compensacao not in marcado, (
             f"`{compensacao}` sobrou no botao de revoke: a compensacao pertence "
             "ao handler (204 + HX-Refresh), nao a template"

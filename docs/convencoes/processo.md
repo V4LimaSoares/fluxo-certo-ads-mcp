@@ -39,7 +39,7 @@ Sprint que shippa ou muda uma tool mutante não fecha com os passos de **APPLY**
 ### Procedimentos operacionais (raros)
 
 
-- **Rotação Bearer v4-ads:** tokens SÓ válidos se issued via UI (NÃO inventar — backend valida hash, 401 se não bate). `/sessions` → Nova session → flash 60s do plaintext → cola em `~/.claude.json` `mcpServers.v4-ads.headers.Authorization` → restart → revoga antigo. NUNCA cole secret em chat.
+- **Rotação Bearer fc-ads:** tokens SÓ válidos se issued via UI (NÃO inventar — backend valida hash, 401 se não bate). `/sessions` → Nova session → flash 60s do plaintext → cola em `~/.claude.json` `mcpServers.fc-ads.headers.Authorization` → restart → revoga antigo. NUNCA cole secret em chat.
 - **Criar secret GCP (F47):** SEMPRE arquivo binary intermediário, NUNCA pipe `echo|gcloud` no PowerShell (CRLF mangling): `python -c "open('tmp.bin','wb').write(b'<v>')"` → `gcloud secrets versions add <name> --data-file=tmp.bin` → `Remove-Item tmp.bin; Clear-History`.
 - **Remover field de `INSIGHTS_FIELDS_*`/enum whitelist:** `grep -rn "field_name" tests/` ANTES (check_pre_push não pega integration DB).
 - **`uv pip compile` sempre com `--universal`, em qualquer lugar que instrua o comando** (doc, workflow, commit): sem a flag o `pywin32` sai sem marker de plataforma e o buildpack CNB quebra o build no Linux (F113) — já aconteceu pelo próprio `ci.yml`, que chegou a documentar o comando sem a flag.

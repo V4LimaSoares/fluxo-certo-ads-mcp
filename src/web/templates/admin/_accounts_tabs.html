@@ -1,9 +1,9 @@
 {# Accounts tab bar: Google | Meta #}
-<nav class="v4-subnav top-[var(--v4-tab-bar-offset)] gap-[var(--v4-space-6)] mb-[var(--v4-space-4)]" aria-label="Plataforma de contas">
+<nav class="fc-subnav top-[var(--fc-tab-bar-offset)] gap-[var(--fc-space-6)] mb-[var(--fc-space-4)]" aria-label="Plataforma de contas">
   <a href="/admin/accounts"
-     class="v4-subnav__link {% if '/meta' not in request.url.path %}is-active{% endif %}"
+     class="fc-subnav__link {% if '/meta' not in request.url.path %}is-active{% endif %}"
      {% if '/meta' not in request.url.path %}aria-current="page"{% endif %}>Google</a>
   <a href="/admin/accounts/meta"
-     class="v4-subnav__link {% if '/meta' in request.url.path %}is-active{% endif %}"
+     class="fc-subnav__link {% if '/meta' in request.url.path %}is-active{% endif %}"
      {% if '/meta' in request.url.path %}aria-current="page"{% endif %}>Meta</a>
 </nav>

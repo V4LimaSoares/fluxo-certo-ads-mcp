@@ -270,9 +270,9 @@ async def test_admin_access_toggle_grants_then_revokes(client: AsyncClient):
     assert response.status_code == 200
     assert '"checkbox" checked' in response.text
     # F74: o fragmento tem que sobreviver ao swap. Desde 2026-08-11 o toast e o
-    # revert-on-fail vivem num listener delegado em v4-panel.js, entao o que o
+    # revert-on-fail vivem num listener delegado em fc-panel.js, entao o que o
     # fragmento precisa carregar e o marcador — nao mais um hx-on re-emitido.
-    assert "data-v4-access-toggle" in response.text
+    assert "data-fc-access-toggle" in response.text
     assert "aria-label" in response.text
 
     async with pool.acquire() as conn:
@@ -1420,12 +1420,12 @@ async def test_desativar_e_promover_pedem_confirmacao(client: AsyncClient):
         ("toggle-role?desejado=admin", "Promover a admin", "Promover a admin?"),
     ):
         botao = re.search(
-            rf'<button[^>]*data-v4-post="/admin/managers/{gestor_id}/{re.escape(rota)}"[^>]*>',
+            rf'<button[^>]*data-fc-post="/admin/managers/{gestor_id}/{re.escape(rota)}"[^>]*>',
             response.text,
         )
         assert botao, rota
-        assert 'data-v4-action="confirm"' in botao.group(0)
-        assert f'data-v4-confirm-title="{titulo}"' in botao.group(0)
+        assert 'data-fc-action="confirm"' in botao.group(0)
+        assert f'data-fc-confirm-title="{titulo}"' in botao.group(0)
         assert "hx-post" not in botao.group(0)
         assert f">{rotulo}</button>" in response.text[botao.start() :]
 

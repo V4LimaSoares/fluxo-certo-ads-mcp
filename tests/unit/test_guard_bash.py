@@ -39,7 +39,7 @@ def _negado(comando: str) -> bool:
         "gcloud secrets list --project=x 2>$null",
         "git checkout -- src/a.py",
         "git checkout HEAD -- src/a.py",
-        "git checkout src/web/v4-panel.js",
+        "git checkout src/web/fc-panel.js",
         "git checkout .",
         "until grep -q ok log 2>/dev/null; do sleep 4; done",
         "cd x && until test -f y; do sleep 1; done",

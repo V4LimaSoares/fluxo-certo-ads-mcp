@@ -238,7 +238,7 @@ async def test_upload_constructs_request_with_correct_customer_id_and_partial_fa
 
 
 @pytest.mark.asyncio
-async def test_upload_sets_currency_brl_per_v4_invariant():
+async def test_upload_sets_currency_brl_per_product_invariant():
     """ProtoFieldCapture: asserts ClickConversion.currency_code = 'BRL' (product invariant).
 
     Uses make_capture_client so an accidental field removal would raise at test
@@ -270,7 +270,7 @@ async def test_upload_sets_currency_brl_per_v4_invariant():
 
 
 @pytest.mark.asyncio
-async def test_upload_appends_minus_03_timezone_per_v4_invariant():
+async def test_upload_appends_minus_03_timezone_per_product_invariant():
     """ProtoFieldCapture: com fuso America/Sao_Paulo no payload, o offset anexado e -03:00 (F146)."""
     from src.google_ads.conversions import run_conversion_upload
 
@@ -297,7 +297,7 @@ async def test_upload_appends_minus_03_timezone_per_v4_invariant():
 
 
 @pytest.mark.asyncio
-async def test_upload_sets_consent_granted_per_v4_invariant_lgpd():
+async def test_upload_sets_consent_granted_per_product_invariant_lgpd():
     """ProtoFieldCapture: asserts consent.ad_user_data = GRANTED (LGPD product invariant).
 
     Nested field accessed via op.field('consent.ad_user_data') — CapturedOp

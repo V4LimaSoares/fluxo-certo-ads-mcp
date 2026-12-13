@@ -12,7 +12,7 @@ snapshot cobre também o contexto que a rota monta, que é onde a plataforma
 passa a ser escolhida depois da unificação.
 
 Regravar (só quando a mudança no HTML é deliberada, e com o motivo no commit):
-`V4_REGRAVAR_SNAPSHOT_ACESSO=1 pytest tests/unit/test_acesso_templates_snapshot.py`.
+`FC_REGRAVAR_SNAPSHOT_ACESSO=1 pytest tests/unit/test_acesso_templates_snapshot.py`.
 """
 
 import asyncio
@@ -33,7 +33,7 @@ from src.web.routes import admin_access
 from src.web.routes._shared import templates
 
 _SNAPSHOTS = Path(__file__).parent / "fixtures" / "acesso_snapshot"
-_REGRAVAR = os.getenv("V4_REGRAVAR_SNAPSHOT_ACESSO") == "1"
+_REGRAVAR = os.getenv("FC_REGRAVAR_SNAPSHOT_ACESSO") == "1"
 
 _M1 = "11111111-1111-1111-1111-111111111111"
 _M2 = "22222222-2222-2222-2222-222222222222"

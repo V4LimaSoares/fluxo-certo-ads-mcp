@@ -1,0 +1,60 @@
+/* Estilos da pagina de Ajuda (/help).
+   Extraido do <style> inline de help.html em 2026-08-11: fica cacheavel,
+   entra no design system e sai do caminho de um futuro aperto da CSP. */
+/* FAQ <details> — clean look + hover affordance + smooth arrow rotation */
+.fc-help__faq {
+  border: 1px solid var(--fc-gray-100);
+  border-radius: var(--fc-radius-md);
+  transition: border-color var(--fc-motion-fast) var(--fc-ease-out);
+}
+.fc-help__faq:hover {
+  border-color: var(--fc-gray-200);
+}
+.fc-help__faq > summary {
+  cursor: pointer;
+  padding: 12px 16px;
+  font-weight: 600;
+  color: var(--fc-gray-900);
+  user-select: none;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: var(--fc-radius-md);
+  transition: background var(--fc-motion-fast) var(--fc-ease-out);
+}
+.fc-help__faq > summary::-webkit-details-marker { display: none; }
+.fc-help__faq > summary:hover {
+  background: var(--fc-gray-50);
+}
+.fc-help__faq[open] > summary {
+  border-bottom: 1px solid var(--fc-gray-100);
+  border-radius: var(--fc-radius-md) var(--fc-radius-md) 0 0;
+}
+.fc-help__faq-arrow {
+  color: var(--fc-gray-500);
+  transition: transform var(--fc-motion-base) var(--fc-ease-out);
+}
+.fc-help__faq[open] .fc-help__faq-arrow {
+  transform: rotate(90deg);
+  color: var(--fc-red);
+}
+.fc-help__faq-body {
+  padding: 12px 16px 16px;
+  color: var(--fc-gray-700);
+  line-height: 1.6;
+}
+
+/* "↑ Voltar ao topo" inline link at end of long sections */
+.fc-help__topo {
+  display: inline-block;
+  margin-top: 24px;
+  font-size: 12px;
+  color: var(--fc-gray-500);
+  text-decoration: none;
+  transition: color var(--fc-motion-fast);
+}
+.fc-help__topo:hover {
+  color: var(--fc-red);
+  text-decoration: none;
+}

@@ -35,9 +35,9 @@ def test_templates_nao_formatam_datetime_cru_com_strftime():
 
 def test_texto_pequeno_nao_usa_green_ou_gold_puros():
     """green/gold puros dao ~2:1 e 3,8:1 sobre branco; texto usa -text."""
-    pad = re.compile(r"\btext-v4-(green|gold)(?![\w-])")
+    pad = re.compile(r"\btext-fc-(green|gold)(?![\w-])")
     ofensores = [t.name for t in h.templates_html() if pad.search(t.read_text("utf-8"))]
-    assert not ofensores, f"use text-v4-green-text / text-v4-gold-text: {ofensores}"
+    assert not ofensores, f"use text-fc-green-text / text-fc-gold-text: {ofensores}"
 
 
 def test_textos_falsos_do_modelo_b_nao_voltam():

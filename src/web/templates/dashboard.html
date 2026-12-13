@@ -8,14 +8,14 @@
 
   {# Editorial hero #}
   <header class="mb-10">
-    <h1 class="text-4xl md:text-5xl font-sans font-extrabold leading-none tracking-tight text-v4-gray-900">
-      Bem-vindo, <span class="text-v4-red">{{ current_user.full_name.split(' ')[0] if current_user.full_name else current_user.email.split('@')[0] }}</span>.
+    <h1 class="text-4xl md:text-5xl font-sans font-extrabold leading-none tracking-tight text-fc-gray-900">
+      Bem-vindo, <span class="text-fc-red">{{ current_user.full_name.split(' ')[0] if current_user.full_name else current_user.email.split('@')[0] }}</span>.
     </h1>
-    <div class="mt-3 flex items-center gap-3 text-xs text-v4-gray-700 uppercase tracking-wider">
+    <div class="mt-3 flex items-center gap-3 text-xs text-fc-gray-700 uppercase tracking-wider">
       {% if current_user.is_admin %}
-        <span class="bg-v4-red-soft text-v4-red-dark px-2 py-1 rounded font-semibold">ADMIN</span>
+        <span class="bg-fc-red-soft text-fc-red-dark px-2 py-1 rounded font-semibold">ADMIN</span>
       {% else %}
-        <span class="bg-v4-gray-100 text-v4-gray-700 px-2 py-1 rounded font-semibold">GESTOR</span>
+        <span class="bg-fc-gray-100 text-fc-gray-700 px-2 py-1 rounded font-semibold">GESTOR</span>
       {% endif %}
       {% if current_user.last_seen_at %}
       <span>·</span>
@@ -29,33 +29,33 @@
     {{ stat("Contas", accounts_count, "Google Ads acessíveis") }}
     {{ stat("Sessões", sessions_count, "MCP ativas") }}
     {# Calls stat: sparkline sublabel doesn't fit stat() — kept ad-hoc #}
-    <div class="v4-stat">
-      <div class="v4-stat__label">Chamadas hoje</div>
-      <div class="v4-stat__value">{{ calls_today }}</div>
+    <div class="fc-stat">
+      <div class="fc-stat__label">Chamadas hoje</div>
+      <div class="fc-stat__value">{{ calls_today }}</div>
       {% if calls_sparkline %}
         <div class="mt-1">{{ sparkline(calls_sparkline, width=80, height=14) }}</div>
       {% else %}
-        <div class="v4-stat__sublabel">últimos 7 dias</div>
+        <div class="fc-stat__sublabel">últimos 7 dias</div>
       {% endif %}
     </div>
     {# Google connection: conditional email/link content — doesn't map to stat() cleanly, kept ad-hoc #}
-    <div class="v4-stat">
-      <div class="v4-stat__label">Conexão Google</div>
+    <div class="fc-stat">
+      <div class="fc-stat__label">Conexão Google</div>
       {% if oauth_email %}
         <div class="text-sm font-semibold mt-1 truncate" title="{{ oauth_email }}">{{ oauth_email }}</div>
-        <div class="v4-stat__sublabel">conectado em {{ oauth_connected_at|hora_brasilia("%d/%m") }}</div>
+        <div class="fc-stat__sublabel">conectado em {{ oauth_connected_at|hora_brasilia("%d/%m") }}</div>
       {% else %}
-        <div class="text-sm font-semibold mt-1 text-v4-red">Não conectada</div>
-        <div class="v4-stat__sublabel"><a href="/accounts" class="underline">conectar</a></div>
+        <div class="text-sm font-semibold mt-1 text-fc-red">Não conectada</div>
+        <div class="fc-stat__sublabel"><a href="/accounts" class="underline">conectar</a></div>
       {% endif %}
     </div>
   </div>
 
   {# Conditional next steps — only show if there's a real gap #}
   {% if not oauth_email or accounts_count == 0 or sessions_count == 0 %}
-  <div class="v4-card v4-card--highlighted mb-8">
-    <div class="v4-card__header">
-      <h3 class="v4-card__title">Próximos passos</h3>
+  <div class="fc-card fc-card--highlighted mb-8">
+    <div class="fc-card__header">
+      <h3 class="fc-card__title">Próximos passos</h3>
     </div>
     <ul class="space-y-2 pl-5 list-disc">
       {% if not oauth_email %}
@@ -73,13 +73,13 @@
 
   {# Recent activity #}
   {% if recent_calls %}
-  <div class="v4-card">
-    <div class="v4-card__header">
-      <h3 class="v4-card__title">Atividade recente</h3>
-      <a href="/audit" class="text-sm text-v4-red underline">ver tudo →</a>
+  <div class="fc-card">
+    <div class="fc-card__header">
+      <h3 class="fc-card__title">Atividade recente</h3>
+      <a href="/audit" class="text-sm text-fc-red underline">ver tudo →</a>
     </div>
-    <div class="v4-table-wrap" tabindex="0" role="region" aria-label="Atividade recente">
-    <table class="v4-table v4-table--compact">
+    <div class="fc-table-wrap" tabindex="0" role="region" aria-label="Atividade recente">
+    <table class="fc-table fc-table--compact">
       <thead>
         <tr>
           <th scope="col">Quando</th>
@@ -109,36 +109,36 @@
 
   {# Admin-only operational card #}
   {% if current_user.is_admin and admin_ops %}
-  <div class="v4-card v4-card--highlighted mt-8">
-    <div class="v4-card__header">
-      <h3 class="v4-card__title">Operação {{ nome_produto }}</h3>
-      <a href="/admin" class="text-sm text-v4-red underline">painel admin →</a>
+  <div class="fc-card fc-card--highlighted mt-8">
+    <div class="fc-card__header">
+      <h3 class="fc-card__title">Operação {{ nome_produto }}</h3>
+      <a href="/admin" class="text-sm text-fc-red underline">painel admin →</a>
     </div>
     <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
       <div>
-        <div class="text-xs text-v4-gray-700 uppercase font-semibold">Convites pendentes</div>
-        <div class="text-2xl font-bold {% if admin_ops.pending_invites > 0 %}text-v4-gold-text{% endif %}">
+        <div class="text-xs text-fc-gray-700 uppercase font-semibold">Convites pendentes</div>
+        <div class="text-2xl font-bold {% if admin_ops.pending_invites > 0 %}text-fc-gold-text{% endif %}">
           {{ admin_ops.pending_invites }}
         </div>
         {% if admin_ops.pending_invites > 0 %}
-          <a href="/admin/invites" class="text-xs underline text-v4-gray-700">ver →</a>
+          <a href="/admin/invites" class="text-xs underline text-fc-gray-700">ver →</a>
         {% endif %}
       </div>
       <div>
-        <div class="text-xs text-v4-gray-700 uppercase font-semibold">Quota MCP hoje</div>
+        <div class="text-xs text-fc-gray-700 uppercase font-semibold">Quota MCP hoje</div>
         <div class="text-2xl font-bold">{{ admin_ops.quota_used }} / {{ admin_ops.quota_max }}</div>
       </div>
       <div>
-        <div class="text-xs text-v4-gray-700 uppercase font-semibold">Erros últ. 24h</div>
-        <div class="text-2xl font-bold {% if admin_ops.errors_24h > 0 %}text-v4-red{% else %}text-v4-green-text{% endif %}">
+        <div class="text-xs text-fc-gray-700 uppercase font-semibold">Erros últ. 24h</div>
+        <div class="text-2xl font-bold {% if admin_ops.errors_24h > 0 %}text-fc-red{% else %}text-fc-green-text{% endif %}">
           {{ admin_ops.errors_24h }}
         </div>
         {% if admin_ops.errors_24h > 0 %}
-          <a href="/admin/audit?status=error" class="text-xs underline text-v4-gray-700">investigar →</a>
+          <a href="/admin/audit?status=error" class="text-xs underline text-fc-gray-700">investigar →</a>
         {% endif %}
       </div>
       <div>
-        <div class="text-xs text-v4-gray-700 uppercase font-semibold">Gestores ativos</div>
+        <div class="text-xs text-fc-gray-700 uppercase font-semibold">Gestores ativos</div>
         <div class="text-2xl font-bold">{{ admin_ops.active_managers }} / {{ admin_ops.total_managers }}</div>
       </div>
     </div>

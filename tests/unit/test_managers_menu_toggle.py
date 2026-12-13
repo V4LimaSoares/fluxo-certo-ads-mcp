@@ -58,7 +58,7 @@ def test_toggle_oferecido_quando_muda_o_estado(is_active: bool, status: str, lab
     botoes = _toggle_buttons(_html(_gestor(is_active, status)))
     assert len(botoes) == 1
     assert botoes[0].rstrip().endswith(f">{label}</button>")
-    assert ("data-v4-confirm-title" in botoes[0]) == (label == "Desativar")
+    assert ("data-fc-confirm-title" in botoes[0]) == (label == "Desativar")
 
 
 @pytest.mark.parametrize("is_active", [True, False])
@@ -80,7 +80,7 @@ def test_despromover_a_gestor_pede_confirmacao() -> None:
     botoes = re.findall(r"<button[^>]*toggle-role[^>]*>[^<]*</button>", html)
     assert len(botoes) == 1
     assert "Despromover a gestor" in botoes[0]
-    assert "data-v4-confirm-title" in botoes[0]
+    assert "data-fc-confirm-title" in botoes[0]
 
 
 @pytest.mark.parametrize(("is_active", "esperado"), [(True, "inativo"), (False, "ativo")])

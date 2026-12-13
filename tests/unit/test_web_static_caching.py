@@ -38,7 +38,7 @@ def _app() -> FastAPI:
 @pytest.mark.asyncio
 async def test_static_tem_cache_control_imutavel() -> None:
     async with AsyncClient(transport=ASGITransport(app=_app()), base_url="http://t") as c:
-        r = await c.get("/static/v4-tokens.css")
+        r = await c.get("/static/fc-tokens.css")
     assert r.status_code == 200
     cache = r.headers["cache-control"]
     assert "immutable" in cache

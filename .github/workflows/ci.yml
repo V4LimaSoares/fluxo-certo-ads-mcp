@@ -193,8 +193,8 @@ jobs:
       - name: Tailwind CSS esta atualizado
         run: |
           python scripts/build_tailwind.py
-          git diff --exit-code src/web/static/v4-tailwind.css \
-            || (echo "::error::v4-tailwind.css desatualizado. Rode 'python scripts/build_tailwind.py' e commite." && exit 1)
+          git diff --exit-code src/web/static/fc-tailwind.css \
+            || (echo "::error::fc-tailwind.css desatualizado. Rode 'python scripts/build_tailwind.py' e commite." && exit 1)
 
       - name: Type check (mypy)
         run: mypy src

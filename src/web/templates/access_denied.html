@@ -6,32 +6,32 @@
 {% block content %}
 <div class="max-w-xl mx-auto py-16 px-4 text-center">
   {% if reason == "email" %}
-    <h1 class="text-4xl md:text-display font-sans font-extrabold leading-none tracking-tight text-v4-gray-900">
+    <h1 class="text-4xl md:text-display font-sans font-extrabold leading-none tracking-tight text-fc-gray-900">
       E-mail inválido.
     </h1>
-    <p class="mt-6 text-v4-gray-700">
+    <p class="mt-6 text-fc-gray-700">
       O Google devolveu um e-mail que não conseguimos ler. Tente de novo ou fale com o admin.
     </p>
   {% elif reason == "deactivated" %}
-    <h1 class="text-4xl md:text-display font-sans font-extrabold leading-none tracking-tight text-v4-gray-900">
+    <h1 class="text-4xl md:text-display font-sans font-extrabold leading-none tracking-tight text-fc-gray-900">
       Conta desativada.
     </h1>
-    <p class="mt-6 text-v4-gray-700">
+    <p class="mt-6 text-fc-gray-700">
       Sua conta foi desativada por um admin. Entre em contato com o admin pra reativar.
     </p>
   {% else %}
-    <h1 class="text-4xl md:text-display font-sans font-extrabold leading-none tracking-tight text-v4-gray-900">
+    <h1 class="text-4xl md:text-display font-sans font-extrabold leading-none tracking-tight text-fc-gray-900">
       Você ainda não tem acesso.
     </h1>
-    <p class="mt-6 text-v4-gray-700">
+    <p class="mt-6 text-fc-gray-700">
       O {{ nome_produto }} é uma ferramenta por convite. Peça pro admin adicionar o seu email à allowlist:
     </p>
     {% if attempted_email %}
-    <div class="my-4 inline-block bg-v4-gray-50 px-4 py-2 rounded-md font-mono text-sm">
+    <div class="my-4 inline-block bg-fc-gray-50 px-4 py-2 rounded-md font-mono text-sm">
       {{ attempted_email }}
     </div>
     {% endif %}
-    <p class="mt-4"><a href="/help" class="text-v4-red hover:underline">Veja o guia de onboarding</a></p>
+    <p class="mt-4"><a href="/help" class="text-fc-red hover:underline">Veja o guia de onboarding</a></p>
   {% endif %}
 
   {% if current_user %}

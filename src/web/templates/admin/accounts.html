@@ -7,7 +7,7 @@
 <section class="max-w-5xl mx-auto py-6 px-4">
   <header class="mb-6">
     <h1 class="text-3xl font-extrabold tracking-tight">Contas Google Ads</h1>
-    <p class="text-sm text-v4-gray-700">Sincronizadas diariamente via Cloud Scheduler. Use <a href="/admin/access" class="underline">/admin/access</a> pra atribuir gestores.</p>
+    <p class="text-sm text-fc-gray-700">Sincronizadas diariamente via Cloud Scheduler. Use <a href="/admin/access" class="underline">/admin/access</a> pra atribuir gestores.</p>
   </header>
   {% if flash %}{{ alert(flash.message, flash.kind) }}{% endif %}
   {% include "admin/_accounts_tabs.html" %}
@@ -17,24 +17,24 @@
      fila de restauracao NAO chaveia em is_active — so entram contas JA
      acionaveis (voltaram ao MCC e tem grant revogado por churn pendente). #}
   {% if sem_delegacao %}
-  <div class="v4-card">
-    <div class="v4-card__header">
-      <h3 class="v4-card__title">Aguardando delegação ({{ sem_delegacao|length }})</h3>
+  <div class="fc-card">
+    <div class="fc-card__header">
+      <h3 class="fc-card__title">Aguardando delegação ({{ sem_delegacao|length }})</h3>
     </div>
     {{ alert(
       "Já está no MCC e sincronizada, mas nenhum gestor tem acesso ainda. Delegue em
        <a href=\"/admin/access\" class=\"underline\">Acessos → Google</a>.",
       "info"
     ) }}
-    <div class="v4-table-wrap" tabindex="0" role="region" aria-label="Contas aguardando delegação">
-    <table class="v4-table v4-table--compact">
+    <div class="fc-table-wrap" tabindex="0" role="region" aria-label="Contas aguardando delegação">
+    <table class="fc-table fc-table--compact">
       <thead><tr><th scope="col">Customer ID</th><th scope="col">Nome</th><th scope="col">Última sync</th></tr></thead>
       <tbody>
         {% for a in sem_delegacao %}
         <tr>
           <td class="col-mono">{{ a.customer_id }}</td>
           <td><strong>{{ a.descriptive_name }}</strong></td>
-          <td class="text-xs text-v4-gray-500">{{ a.synced_at|hora_brasilia('%d/%m %H:%M') }}</td>
+          <td class="text-xs text-fc-gray-500">{{ a.synced_at|hora_brasilia('%d/%m %H:%M') }}</td>
         </tr>
         {% endfor %}
       </tbody>
@@ -44,9 +44,9 @@
   {% endif %}
 
   {% if voltaram_ao_mcc %}
-  <div class="v4-card">
-    <div class="v4-card__header">
-      <h3 class="v4-card__title">Voltaram ao MCC ({{ voltaram_ao_mcc|length }})</h3>
+  <div class="fc-card">
+    <div class="fc-card__header">
+      <h3 class="fc-card__title">Voltaram ao MCC ({{ voltaram_ao_mcc|length }})</h3>
     </div>
     {{ alert(
       "Contas que voltaram ao MCC com grants ainda revogados pela saída anterior.
@@ -55,8 +55,8 @@
        <a href=\"/admin/access\" class=\"underline\">Acessos → Google</a>.",
       "warning"
     ) }}
-    <div class="v4-table-wrap" tabindex="0" role="region" aria-label="Contas que voltaram ao MCC">
-    <table class="v4-table v4-table--compact">
+    <div class="fc-table-wrap" tabindex="0" role="region" aria-label="Contas que voltaram ao MCC">
+    <table class="fc-table fc-table--compact">
       <thead><tr><th scope="col">Customer ID</th><th scope="col">Nome</th><th scope="col">Grants restauráveis</th><th scope="col"></th></tr></thead>
       <tbody>
         {% for a in voltaram_ao_mcc %}
@@ -77,18 +77,18 @@
   </div>
   {% endif %}
 
-  <div class="v4-card">
+  <div class="fc-card">
     <div class="mb-3 flex flex-wrap gap-3 items-center">
-      {{ search_input("acc-search", placeholder="Buscar nome ou customer_id...", attrs='data-v4-filter="#adm-accs-table" data-v4-filter-fields="name,id"', aria_label="Buscar conta por nome ou customer_id") }}
-      <select id="mcc-filter" aria-label="Filtrar contas por MCC" data-v4-filter="#adm-accs-table" data-v4-filter-field="mcc" class="v4-select w-[200px]">
+      {{ search_input("acc-search", placeholder="Buscar nome ou customer_id...", attrs='data-fc-filter="#adm-accs-table" data-fc-filter-fields="name,id"', aria_label="Buscar conta por nome ou customer_id") }}
+      <select id="mcc-filter" aria-label="Filtrar contas por MCC" data-fc-filter="#adm-accs-table" data-fc-filter-field="mcc" class="fc-select w-[200px]">
         <option value="all">Todos os MCCs</option>
         {% for mcc in mccs %}<option value="{{ mcc }}">{{ mcc }}</option>{% endfor %}
       </select>
     </div>
 
     {% if accounts %}
-    <div class="v4-table-wrap" tabindex="0" role="region" aria-label="Contas Google Ads">
-    <table class="v4-table v4-table--compact" id="adm-accs-table">
+    <div class="fc-table-wrap" tabindex="0" role="region" aria-label="Contas Google Ads">
+    <table class="fc-table fc-table--compact" id="adm-accs-table">
       <thead>
         <tr>
           <th scope="col">Customer ID</th>

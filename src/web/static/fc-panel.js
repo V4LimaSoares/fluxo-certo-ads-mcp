@@ -2,24 +2,24 @@
  *
  * Existe pra que a CSP possa rodar sem `script-src 'unsafe-inline'`: todo
  * handler que antes vivia em atributo (onclick/oninput/onchange/hx-on) virou
- * listener delegado no document, acionado por atributos `data-v4-*`.
+ * listener delegado no document, acionado por atributos `data-fc-*`.
  *
  * Delegar tambem conserta uma classe de bug estrutural: fragmento devolvido
  * por rota HTMX nao precisa mais re-emitir o handler pra continuar funcionando
  * depois do swap (era o F74).
  *
  * Guard: tests/unit/test_frontend_a11y_guards.py falha se voltar atributo
- * inline em template, e se algum data-v4-action usado nao existir aqui.
+ * inline em template, e se algum data-fc-action usado nao existir aqui.
  */
 
 // ---------------------------------------------------------------- utilidades
 
 function showToast(message, kind) {
   kind = kind || 'success';
-  const region = document.getElementById('v4-toast-region');
+  const region = document.getElementById('fc-toast-region');
   if (!region) return;
   const toast = document.createElement('div');
-  toast.className = 'v4-toast v4-toast--' + kind;
+  toast.className = 'fc-toast fc-toast--' + kind;
   // Erro interrompe a leitura; sucesso entra na fila educada.
   toast.setAttribute('role', kind === 'error' ? 'alert' : 'status');
   toast.textContent = message;
@@ -32,13 +32,13 @@ function showToast(message, kind) {
 
 // API publica: openConfirm({ title, message, okLabel, kind, onConfirm })
 function openConfirm(opts) {
-  const dlg = document.getElementById('v4-confirm-dialog');
+  const dlg = document.getElementById('fc-confirm-dialog');
   if (!dlg) return;
-  document.getElementById('v4-confirm-title').textContent = opts.title || 'Confirmar?';
-  document.getElementById('v4-confirm-message').textContent = opts.message || '';
+  document.getElementById('fc-confirm-title').textContent = opts.title || 'Confirmar?';
+  document.getElementById('fc-confirm-message').textContent = opts.message || '';
   const okBtn = dlg.querySelector('[data-confirm-ok]');
   okBtn.textContent = opts.okLabel || 'Confirmar';
-  okBtn.className = 'v4-btn v4-btn--small v4-btn--' + (opts.kind || 'danger');
+  okBtn.className = 'fc-btn fc-btn--small fc-btn--' + (opts.kind || 'danger');
   okBtn.onclick = () => { dlg.close(); if (opts.onConfirm) opts.onConfirm(); };
   dlg.querySelector('[data-confirm-cancel]').onclick = () => dlg.close();
   dlg.showModal();
@@ -46,8 +46,8 @@ function openConfirm(opts) {
 
 // Contentor de scroll mais proximo (ou null). `overflow-x: auto` obriga o eixo
 // Y a virar auto tambem, entao QUALQUER scroller na linhagem clipa um menu
-// absoluto — foi o que manteve /admin/managers fora do .v4-table-wrap ate aqui.
-function v4ScrollerAncestral(el) {
+// absoluto — foi o que manteve /admin/managers fora do .fc-table-wrap ate aqui.
+function fcScrollerAncestral(el) {
   let no = el.parentElement;
   while (no && no !== document.body) {
     const estilo = getComputedStyle(no);
@@ -61,10 +61,10 @@ function v4ScrollerAncestral(el) {
 // viewport, entao nada mais o clipa. As coordenadas saem do rect do gatilho e
 // sao grampeadas na tela (medido em 375px: o menu ia parar em left=711, fora
 // de um scroller que termina em 320; grampeado cai em 187..367).
-function v4DesancorarMenu(dd) {
-  const menu = dd.querySelector('.v4-dropdown__menu');
-  const gatilho = dd.querySelector('.v4-dropdown__trigger');
-  if (!menu || !gatilho || !v4ScrollerAncestral(gatilho)) return;
+function fcDesancorarMenu(dd) {
+  const menu = dd.querySelector('.fc-dropdown__menu');
+  const gatilho = dd.querySelector('.fc-dropdown__trigger');
+  if (!menu || !gatilho || !fcScrollerAncestral(gatilho)) return;
   menu.classList.add('is-detached');
   const r = gatilho.getBoundingClientRect();
   const folga = 8;
@@ -77,32 +77,32 @@ function v4DesancorarMenu(dd) {
   menu.style.left = esquerda + 'px';
 }
 
-function v4ReancorarMenu(dd) {
-  const menu = dd.querySelector('.v4-dropdown__menu');
+function fcReancorarMenu(dd) {
+  const menu = dd.querySelector('.fc-dropdown__menu');
   if (!menu) return;
   menu.classList.remove('is-detached');
   menu.style.top = '';
   menu.style.left = '';
 }
 
-function v4DropdownToggle(id) {
+function fcDropdownToggle(id) {
   const dd = document.getElementById(id);
   if (!dd) return;
   const isOpen = dd.classList.toggle('is-open');
-  dd.querySelector('.v4-dropdown__trigger').setAttribute('aria-expanded', String(isOpen));
+  dd.querySelector('.fc-dropdown__trigger').setAttribute('aria-expanded', String(isOpen));
   if (!isOpen) {
-    v4ReancorarMenu(dd);
+    fcReancorarMenu(dd);
     return;
   }
-  v4DesancorarMenu(dd);
+  fcDesancorarMenu(dd);
   const fechar = () => {
     dd.classList.remove('is-open');
-    dd.querySelector('.v4-dropdown__trigger').setAttribute('aria-expanded', 'false');
-    v4ReancorarMenu(dd);
+    dd.querySelector('.fc-dropdown__trigger').setAttribute('aria-expanded', 'false');
+    fcReancorarMenu(dd);
     document.removeEventListener('click', closeOnOutside);
     document.removeEventListener('scroll', fechar, true);
   };
-  // O menu segue filho do .v4-dropdown mesmo destacado (so a posicao mudou),
+  // O menu segue filho do .fc-dropdown mesmo destacado (so a posicao mudou),
   // entao contains() continua cobrindo cliques dentro dele.
   const closeOnOutside = (e) => {
     if (!dd.contains(e.target)) fechar();
@@ -113,7 +113,7 @@ function v4DropdownToggle(id) {
   document.addEventListener('scroll', fechar, true);
 }
 
-function v4ToggleRow(rowId) {
+function fcToggleRow(rowId) {
   const row = document.getElementById(rowId);
   const detail = document.getElementById(rowId + '-detail');
   if (!row || !detail) return;
@@ -127,26 +127,26 @@ function toggleDrawer() {
   if (!drawer) return;
   const isOpen = drawer.classList.toggle('is-open');
   drawer.setAttribute('aria-hidden', String(!isOpen));
-  document.querySelector('.v4-header__hamburger')?.setAttribute('aria-expanded', String(isOpen));
+  document.querySelector('.fc-header__hamburger')?.setAttribute('aria-expanded', String(isOpen));
   document.body.style.overflow = isOpen ? 'hidden' : '';
   // Contem o Tab: o resto da pagina fica inerte enquanto a gaveta esta aberta.
   for (const el of [document.querySelector('header'), document.querySelector('main'), document.querySelector('footer')]) {
     if (el) el.inert = isOpen;
   }
   if (isOpen) {
-    window._v4DrawerReturnFocus = document.activeElement;
-    document.querySelector('.v4-drawer__panel a, .v4-drawer__panel button')?.focus();
+    window._fcDrawerReturnFocus = document.activeElement;
+    document.querySelector('.fc-drawer__panel a, .fc-drawer__panel button')?.focus();
   } else {
-    window._v4DrawerReturnFocus?.focus();
-    window._v4DrawerReturnFocus = null;
+    window._fcDrawerReturnFocus?.focus();
+    window._fcDrawerReturnFocus = null;
   }
 }
 
 async function copiarTexto(el) {
-  const origem = el.dataset.v4CopyFrom;
+  const origem = el.dataset.fcCopyFrom;
   const texto = origem
     ? (document.querySelector(origem)?.innerText ?? '')
-    : (el.dataset.v4CopyText ?? '');
+    : (el.dataset.fcCopyText ?? '');
   try {
     await navigator.clipboard.writeText(texto);
   } catch {
@@ -154,8 +154,8 @@ async function copiarTexto(el) {
     showToast('Não foi possível copiar. Selecione e copie manualmente.', 'error');
     return;
   }
-  showToast(el.dataset.v4CopyToast || 'Copiado!', 'success');
-  const rotulo = el.dataset.v4CopiedLabel;
+  showToast(el.dataset.fcCopyToast || 'Copiado!', 'success');
+  const rotulo = el.dataset.fcCopiedLabel;
   if (rotulo) {
     const original = el.textContent;
     el.textContent = rotulo;
@@ -166,24 +166,24 @@ async function copiarTexto(el) {
 // ------------------------------------------------------------------- filtros
 
 /** Filtro de linhas de tabela por atributos data-* na <tr>.
- *  Controles: [data-v4-filter="<seletor da tabela>"] com
- *    - data-v4-filter-fields="a,b"  -> texto, casa substring em qualquer campo
- *    - data-v4-filter-field="x"     -> select, casa exato ("all" = sem filtro)
+ *  Controles: [data-fc-filter="<seletor da tabela>"] com
+ *    - data-fc-filter-fields="a,b"  -> texto, casa substring em qualquer campo
+ *    - data-fc-filter-field="x"     -> select, casa exato ("all" = sem filtro)
  */
 function aplicarFiltroDeTabela(seletorTabela) {
   const tabela = document.querySelector(seletorTabela);
   if (!tabela) return;
-  const controles = [...document.querySelectorAll(`[data-v4-filter="${seletorTabela}"]`)];
+  const controles = [...document.querySelectorAll(`[data-fc-filter="${seletorTabela}"]`)];
   for (const tr of tabela.querySelectorAll('tbody tr')) {
     const visivel = controles.every((c) => {
       const v = (c.value || '').toLowerCase().trim();
-      if (c.dataset.v4FilterFields) {
+      if (c.dataset.fcFilterFields) {
         if (!v) return true;
-        return c.dataset.v4FilterFields
+        return c.dataset.fcFilterFields
           .split(',')
           .some((campo) => (tr.dataset[campo.trim()] || '').toLowerCase().includes(v));
       }
-      const campo = c.dataset.v4FilterField;
+      const campo = c.dataset.fcFilterField;
       return !campo || v === 'all' || (tr.dataset[campo] || '') === c.value;
     });
     tr.style.display = visivel ? '' : 'none';
@@ -193,8 +193,8 @@ function aplicarFiltroDeTabela(seletorTabela) {
 /** Matriz de acessos: filtra COLUNAS por gestor e LINHAS por conta.
  *  Estrutura distinta o bastante da tabela simples pra ter caminho proprio. */
 function aplicarFiltroDaMatriz() {
-  const gestor = (document.querySelector('[data-v4-matrix-filter="manager"]')?.value || '').toLowerCase();
-  const conta = (document.querySelector('[data-v4-matrix-filter="account"]')?.value || '').toLowerCase();
+  const gestor = (document.querySelector('[data-fc-matrix-filter="manager"]')?.value || '').toLowerCase();
+  const conta = (document.querySelector('[data-fc-matrix-filter="account"]')?.value || '').toLowerCase();
 
   document.querySelectorAll('th[data-manager-email]').forEach((th) => {
     const visivel = !gestor || th.dataset.managerEmail.includes(gestor);
@@ -218,66 +218,66 @@ function aplicarFiltroDaMatriz() {
 
 const ACOES = {
   'drawer-toggle': () => toggleDrawer(),
-  'dropdown-toggle': (el) => v4DropdownToggle(el.dataset.v4Target),
+  'dropdown-toggle': (el) => fcDropdownToggle(el.dataset.fcTarget),
   // Link ou botao dentro da linha (ex.: "Detalhe") navega em vez de expandir —
   // substitui o antigo onclick="event.stopPropagation()" no proprio link.
   'row-toggle': (el, e) => {
     if (e && e.target.closest('a, button')) return;
-    v4ToggleRow(el.dataset.v4Target);
+    fcToggleRow(el.dataset.fcTarget);
   },
-  'dialog-open': (el) => document.getElementById(el.dataset.v4Target)?.showModal(),
-  'dialog-close': (el) => document.getElementById(el.dataset.v4Target)?.close(),
+  'dialog-open': (el) => document.getElementById(el.dataset.fcTarget)?.showModal(),
+  'dialog-close': (el) => document.getElementById(el.dataset.fcTarget)?.close(),
   copy: (el) => copiarTexto(el),
   confirm: (el) => openConfirm({
-    title: el.dataset.v4ConfirmTitle,
-    message: el.dataset.v4ConfirmMessage,
-    okLabel: el.dataset.v4ConfirmOk,
+    title: el.dataset.fcConfirmTitle,
+    message: el.dataset.fcConfirmMessage,
+    okLabel: el.dataset.fcConfirmOk,
     // Todo confirm do painel e destrutivo (revogar conexao, revogar sessao).
     kind: 'danger',
     onConfirm: () => {
       // F75: o `target` do htmx.ajax resolve via querySelector — nada de
       // "closest tr" aqui. Sem alvo, swap:"none".
       // Sem `source` o htmx para em htmx:targetError e nao envia nada.
-      const opts = { source: el, swap: el.dataset.v4Swap || 'none' };
-      if (el.dataset.v4Target) opts.target = el.dataset.v4Target;
+      const opts = { source: el, swap: el.dataset.fcSwap || 'none' };
+      if (el.dataset.fcTarget) opts.target = el.dataset.fcTarget;
       // Recarregar depois da acao e responsabilidade da ROTA, via HX-Refresh.
-      htmx.ajax('POST', el.dataset.v4Post, opts);
+      htmx.ajax('POST', el.dataset.fcPost, opts);
     },
   }),
 };
 
 document.addEventListener('click', (e) => {
-  const el = e.target.closest('[data-v4-action]');
+  const el = e.target.closest('[data-fc-action]');
   if (!el) return;
-  const acao = ACOES[el.dataset.v4Action];
+  const acao = ACOES[el.dataset.fcAction];
   if (acao) acao(el, e);
 });
 
 // Linha expansivel tambem responde a teclado (Enter/Espaco).
 document.addEventListener('keydown', (e) => {
   if (e.key !== 'Enter' && e.key !== ' ') return;
-  const el = e.target.closest?.('[data-v4-action="row-toggle"]');
+  const el = e.target.closest?.('[data-fc-action="row-toggle"]');
   if (!el) return;
   e.preventDefault();
-  v4ToggleRow(el.dataset.v4Target);
+  fcToggleRow(el.dataset.fcTarget);
 });
 
 // ------------------------------------------------ despacho de input / change
 
 function aoFiltrar(e) {
   const el = e.target;
-  if (el.dataset?.v4Filter) aplicarFiltroDeTabela(el.dataset.v4Filter);
-  if (el.dataset?.v4MatrixFilter) aplicarFiltroDaMatriz();
+  if (el.dataset?.fcFilter) aplicarFiltroDeTabela(el.dataset.fcFilter);
+  if (el.dataset?.fcMatrixFilter) aplicarFiltroDaMatriz();
 }
 document.addEventListener('input', aoFiltrar);
 document.addEventListener('change', (e) => {
   aoFiltrar(e);
-  if (e.target.dataset?.v4Autosubmit !== undefined) e.target.form?.submit();
+  if (e.target.dataset?.fcAutosubmit !== undefined) e.target.form?.submit();
 });
 
 // Envio unico: desabilita o botao DEPOIS que o submit valido saiu.
 document.addEventListener('submit', (e) => {
-  if (e.target.dataset?.v4SubmitOnce === undefined) return;
+  if (e.target.dataset?.fcSubmitOnce === undefined) return;
   const btn = e.target.querySelector('button[type=submit]');
   if (btn) setTimeout(() => { btn.disabled = true; }, 0);
 });
@@ -310,7 +310,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // precisa carregar handler nenhum pra continuar funcionando (F74).
   document.body.addEventListener('htmx:afterRequest', (e) => {
     const el = e.target;
-    if (!el.matches?.('[data-v4-access-toggle]')) return;
+    if (!el.matches?.('[data-fc-access-toggle]')) return;
     // O toast de sucesso vem do servidor (HX-Trigger): so ele sabe se o pedido
     // mudou algo. `el.checked` diz o que o clique pediu, nao o que aconteceu.
     if (!e.detail.successful) el.checked = !el.checked;
@@ -324,7 +324,7 @@ document.addEventListener('DOMContentLoaded', () => {
 // 831px, 164px a partir de 618px, 240px abaixo), e os cabecalhos de dia grudam
 // logo abaixo dela. Como os pontos de quebra emergem da largura do conteudo —
 // nao de breakpoints padrao — nem literal nem media query acerta em toda
-// janela. Sem JS o valor estatico de v4-tokens.css vale como fallback.
+// janela. Sem JS o valor estatico de fc-tokens.css vale como fallback.
 (function () {
   const barra = document.querySelector('[data-sticky-measure]');
   if (!barra || typeof ResizeObserver === 'undefined') return;
@@ -335,7 +335,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const altura = empilha ? Math.round(barra.getBoundingClientRect().height) : 0;
     if (altura === ultimo) return;
     ultimo = altura;
-    document.documentElement.style.setProperty('--v4-filter-bar-h', altura + 'px');
+    document.documentElement.style.setProperty('--fc-filter-bar-h', altura + 'px');
   };
   // O observer pega mudanca de ALTURA (embrulho). O listener de resize pega a
   // mudanca de POSITION no breakpoint, que pode ocorrer sem mudar altura — e

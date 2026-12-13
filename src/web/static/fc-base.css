@@ -7,41 +7,41 @@
 html, body {
   margin: 0;
   padding: 0;
-  font-family: var(--v4-font-body);
-  font-size: var(--v4-body-size);
-  line-height: var(--v4-body-line);
-  color: var(--v4-gray-900);
-  background: var(--v4-white);
+  font-family: var(--fc-font-body);
+  font-size: var(--fc-body-size);
+  line-height: var(--fc-body-line);
+  color: var(--fc-gray-900);
+  background: var(--fc-white);
 }
 
-/* ATENCAO: o Preflight do Tailwind (v4-tailwind.css, carregado por ultimo)
+/* ATENCAO: o Preflight do Tailwind (fc-tailwind.css, carregado por ultimo)
    reseta h1-h6 pra font-size/font-weight: inherit e zera as margens. Na
    pratica estas quatro regras NAO valem para headings sem classe utilitaria
    — o tamanho vem de classes como `text-4xl font-extrabold` nas templates.
    Mantidas como fallback caso o Tailwind seja removido. */
-h1 { font-size: var(--v4-h1-size); font-weight: var(--v4-h1-weight); line-height: var(--v4-h1-line); margin: 0 0 var(--v4-space-4); }
-h2 { font-size: var(--v4-h2-size); font-weight: var(--v4-h2-weight); line-height: var(--v4-h2-line); margin: 0 0 var(--v4-space-3); }
-h3 { font-size: var(--v4-h3-size); font-weight: var(--v4-h3-weight); line-height: var(--v4-h3-line); margin: 0 0 var(--v4-space-2); }
-h4 { font-size: var(--v4-h4-size); font-weight: var(--v4-h4-weight); line-height: var(--v4-h4-line); margin: 0 0 var(--v4-space-2); }
+h1 { font-size: var(--fc-h1-size); font-weight: var(--fc-h1-weight); line-height: var(--fc-h1-line); margin: 0 0 var(--fc-space-4); }
+h2 { font-size: var(--fc-h2-size); font-weight: var(--fc-h2-weight); line-height: var(--fc-h2-line); margin: 0 0 var(--fc-space-3); }
+h3 { font-size: var(--fc-h3-size); font-weight: var(--fc-h3-weight); line-height: var(--fc-h3-line); margin: 0 0 var(--fc-space-2); }
+h4 { font-size: var(--fc-h4-size); font-weight: var(--fc-h4-weight); line-height: var(--fc-h4-line); margin: 0 0 var(--fc-space-2); }
 
-p { margin: 0 0 var(--v4-space-3); }
+p { margin: 0 0 var(--fc-space-3); }
 
 a {
-  color: var(--v4-red);
+  color: var(--fc-red);
   text-decoration: none;
 }
 
 a:hover {
-  color: var(--v4-red-medium);
+  color: var(--fc-red-medium);
   text-decoration: underline;
 }
 
 code, pre {
   font-family: 'JetBrains Mono', 'Consolas', monospace;
   font-size: 13px;
-  background: var(--v4-gray-50);
+  background: var(--fc-gray-50);
   padding: 2px 6px;
-  border-radius: var(--v4-radius-sm);
+  border-radius: var(--fc-radius-sm);
 }
 
 /* <code> inline carrega caminho, customer_id, resource_name — palavra unica e
@@ -55,9 +55,9 @@ code { overflow-wrap: anywhere; }
 pre code { overflow-wrap: normal; }
 
 pre {
-  padding: var(--v4-space-4);
+  padding: var(--fc-space-4);
   overflow-x: auto;
-  border: 1px solid var(--v4-gray-100);
+  border: 1px solid var(--fc-gray-100);
 }
 
 /* Escopado ao main de TOPO de proposito. No seletor de elemento a regra caia
@@ -68,45 +68,45 @@ pre {
 body > main {
   max-width: 1200px;
   margin: 0 auto;
-  padding: var(--v4-space-6) var(--v4-space-4);
+  padding: var(--fc-space-6) var(--fc-space-4);
 }
 
 /* Skip link — fora da tela ate receber foco por teclado */
-.v4-skip-link {
+.fc-skip-link {
   position: absolute;
   left: -9999px;
   top: 0;
-  z-index: calc(var(--v4-z-modal) + 1);
-  background: var(--v4-gray-900);
-  color: var(--v4-white);
-  padding: var(--v4-space-3) var(--v4-space-4);
+  z-index: calc(var(--fc-z-modal) + 1);
+  background: var(--fc-gray-900);
+  color: var(--fc-white);
+  padding: var(--fc-space-3) var(--fc-space-4);
   font-weight: 600;
-  border-radius: 0 0 var(--v4-radius-md) 0;
+  border-radius: 0 0 var(--fc-radius-md) 0;
 }
-.v4-skip-link:focus {
+.fc-skip-link:focus {
   left: 0;
-  color: var(--v4-white);
+  color: var(--fc-white);
   text-decoration: none;
 }
 
-/* Foco por teclado — token unico do design system. Antes so .v4-input e
-   .v4-textarea tinham anel proprio; botoes, links, dropdown e paginacao
+/* Foco por teclado — token unico do design system. Antes so .fc-input e
+   .fc-textarea tinham anel proprio; botoes, links, dropdown e paginacao
    ficavam no default do browser. Inputs mantem o anel vermelho do :focus. */
 :focus-visible {
-  outline: 2px solid var(--v4-focus-color);
+  outline: 2px solid var(--fc-focus-color);
   outline-offset: 2px;
 }
-.v4-input:focus-visible,
-.v4-select:focus-visible,
-.v4-textarea:focus-visible {
+.fc-input:focus-visible,
+.fc-select:focus-visible,
+.fc-textarea:focus-visible {
   outline: none;
 }
 
 /* Header */
-.v4-header {
-  background: var(--v4-white);
-  border-bottom: 1px solid var(--v4-gray-100);
-  padding: var(--v4-space-3) var(--v4-space-4);
+.fc-header {
+  background: var(--fc-white);
+  border-bottom: 1px solid var(--fc-gray-100);
+  padding: var(--fc-space-3) var(--fc-space-4);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -115,46 +115,46 @@ body > main {
   z-index: 10;
 }
 
-.v4-header__brand {
+.fc-header__brand {
   display: flex;
   align-items: center;
-  gap: var(--v4-space-3);
+  gap: var(--fc-space-3);
   text-decoration: none;
-  color: var(--v4-gray-900);
+  color: var(--fc-gray-900);
 }
 
-.v4-header__brand:hover {
-  color: var(--v4-gray-900);
+.fc-header__brand:hover {
+  color: var(--fc-gray-900);
   text-decoration: none;
 }
 
-.v4-header__logo {
+.fc-header__logo {
   height: 32px;
   width: auto;
 }
 
-.v4-header__title {
+.fc-header__title {
   font-weight: 700;
   font-size: 16px;
   letter-spacing: -0.01em;
 }
 
-.v4-header__nav {
+.fc-header__nav {
   display: flex;
-  gap: var(--v4-space-4);
+  gap: var(--fc-space-4);
 }
 
-.v4-header__nav a {
-  color: var(--v4-gray-700);
+.fc-header__nav a {
+  color: var(--fc-gray-700);
   font-weight: 500;
 }
 
-.v4-header__nav a:hover {
-  color: var(--v4-red);
+.fc-header__nav a:hover {
+  color: var(--fc-red);
 }
 
-.v4-header__nav a[aria-current="page"] {
-  color: var(--v4-red);
+.fc-header__nav a[aria-current="page"] {
+  color: var(--fc-red);
   font-weight: 600;
 }
 
@@ -166,16 +166,16 @@ body > main {
    absorve o resto. Dos tres fixes medidos (embrulhar o header, subir o
    breakpoint, truncar) este e o unico que nao mexe na ALTURA do header — e os
    offsets sticky do F79 estao calibrados em 65px/61px. */
-.v4-header__user {
+.fc-header__user {
   display: flex;
   align-items: center;
-  gap: var(--v4-space-3);
+  gap: var(--fc-space-3);
   font-size: 13px;
-  color: var(--v4-gray-700);
+  color: var(--fc-gray-700);
   min-width: 0;
 }
 
-.v4-header__user > span {
+.fc-header__user > span {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -183,128 +183,128 @@ body > main {
 }
 
 /* A marca e a nav nao disputam o aperto: quem cede e o email. */
-.v4-header__brand,
-.v4-header__nav,
-.v4-header__user form {
+.fc-header__brand,
+.fc-header__nav,
+.fc-header__user form {
   flex-shrink: 0;
 }
 
-.v4-header__user a.logout {
+.fc-header__user a.logout {
   font-size: 12px;
-  color: var(--v4-gray-700);
+  color: var(--fc-gray-700);
 }
 
 /* Footer */
-.v4-footer {
-  border-top: 1px solid var(--v4-gray-100);
-  padding: var(--v4-space-6) var(--v4-space-4);
-  margin-top: var(--v4-space-12);
+.fc-footer {
+  border-top: 1px solid var(--fc-gray-100);
+  padding: var(--fc-space-6) var(--fc-space-4);
+  margin-top: var(--fc-space-12);
   text-align: center;
-  font-size: var(--v4-small-size);
-  color: var(--v4-gray-500);
+  font-size: var(--fc-small-size);
+  color: var(--fc-gray-500);
 }
 
 /* Admin sub-nav */
-.v4-subnav {
-  background: var(--v4-gray-50);
-  border-bottom: 1px solid var(--v4-gray-100);
-  padding: var(--v4-space-3) var(--v4-space-4);
+.fc-subnav {
+  background: var(--fc-gray-50);
+  border-bottom: 1px solid var(--fc-gray-100);
+  padding: var(--fc-space-3) var(--fc-space-4);
   display: flex;
-  gap: var(--v4-space-4);
+  gap: var(--fc-space-4);
   align-items: center;
   position: sticky;
-  top: var(--v4-header-h);
-  z-index: var(--v4-z-sticky);
+  top: var(--fc-header-h);
+  z-index: var(--fc-z-sticky);
   font-size: 13px;
   overflow-x: auto;
 }
-.v4-subnav__link {
-  color: var(--v4-gray-700);
+.fc-subnav__link {
+  color: var(--fc-gray-700);
   text-decoration: none;
   font-weight: 500;
   white-space: nowrap;
-  padding: var(--v4-space-1) 0;
+  padding: var(--fc-space-1) 0;
   border-bottom: 2px solid transparent;
-  transition: border-color var(--v4-motion-fast) var(--v4-ease-out),
-              color var(--v4-motion-fast) var(--v4-ease-out);
+  transition: border-color var(--fc-motion-fast) var(--fc-ease-out),
+              color var(--fc-motion-fast) var(--fc-ease-out);
 }
-.v4-subnav__link:hover {
-  color: var(--v4-gray-900);
+.fc-subnav__link:hover {
+  color: var(--fc-gray-900);
   text-decoration: none;
 }
-.v4-subnav__link.is-active {
-  color: var(--v4-red);
-  border-bottom-color: var(--v4-red);
+.fc-subnav__link.is-active {
+  color: var(--fc-red);
+  border-bottom-color: var(--fc-red);
 }
 
 /* Hamburger — visible only on mobile */
-.v4-header__hamburger {
+.fc-header__hamburger {
   background: transparent;
   border: 0;
-  padding: var(--v4-space-2);
+  padding: var(--fc-space-2);
   cursor: pointer;
-  color: var(--v4-gray-700);
+  color: var(--fc-gray-700);
   display: none;
 }
 @media (max-width: 767px) {
-  .v4-header__hamburger { display: block; }
-  .v4-header__nav { display: none; }
-  .v4-header__user { display: none; }
+  .fc-header__hamburger { display: block; }
+  .fc-header__nav { display: none; }
+  .fc-header__user { display: none; }
   /* Com nav e usuario ocultos sobram 2 filhos, e o space-between do header
      jogava a marca pro canto direito. Ancora ela ao lado do hamburguer. */
-  .v4-header__brand { margin-right: auto; }
+  .fc-header__brand { margin-right: auto; }
 }
 
 /* Mobile drawer */
-.v4-drawer {
+.fc-drawer {
   position: fixed;
   inset: 0;
-  z-index: var(--v4-z-modal);
+  z-index: var(--fc-z-modal);
   pointer-events: none;
   visibility: hidden;
 }
-.v4-drawer.is-open { pointer-events: auto; visibility: visible; }
+.fc-drawer.is-open { pointer-events: auto; visibility: visible; }
 
-.v4-drawer__backdrop {
+.fc-drawer__backdrop {
   position: absolute;
   inset: 0;
   background: rgba(0,0,0,0.4);
   opacity: 0;
-  transition: opacity var(--v4-motion-base) var(--v4-ease-out);
+  transition: opacity var(--fc-motion-base) var(--fc-ease-out);
 }
-.v4-drawer.is-open .v4-drawer__backdrop { opacity: 1; }
+.fc-drawer.is-open .fc-drawer__backdrop { opacity: 1; }
 
-.v4-drawer__panel {
+.fc-drawer__panel {
   position: absolute;
   top: 0; left: 0; bottom: 0;
   width: min(85vw, 320px);
-  background: var(--v4-white);
-  padding: var(--v4-space-6) var(--v4-space-4);
+  background: var(--fc-white);
+  padding: var(--fc-space-6) var(--fc-space-4);
   transform: translateX(-100%);
-  transition: transform var(--v4-motion-slow) var(--v4-ease-out);
+  transition: transform var(--fc-motion-slow) var(--fc-ease-out);
   overflow-y: auto;
 }
-.v4-drawer.is-open .v4-drawer__panel { transform: translateX(0); }
+.fc-drawer.is-open .fc-drawer__panel { transform: translateX(0); }
 
-.v4-drawer__section { margin-bottom: var(--v4-space-6); }
-.v4-drawer__heading {
+.fc-drawer__section { margin-bottom: var(--fc-space-6); }
+.fc-drawer__heading {
   font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em;
-  color: var(--v4-gray-500); font-weight: 600;
-  margin-bottom: var(--v4-space-2);
+  color: var(--fc-gray-500); font-weight: 600;
+  margin-bottom: var(--fc-space-2);
 }
-.v4-drawer__link {
+.fc-drawer__link {
   display: block;
-  padding: var(--v4-space-3) 0;
-  color: var(--v4-gray-900);
+  padding: var(--fc-space-3) 0;
+  color: var(--fc-gray-900);
   font-size: 15px;
   font-weight: 500;
-  border-bottom: 1px solid var(--v4-gray-50);
+  border-bottom: 1px solid var(--fc-gray-50);
   text-decoration: none;
 }
-.v4-drawer__link:hover { color: var(--v4-red); text-decoration: none; }
+.fc-drawer__link:hover { color: var(--fc-red); text-decoration: none; }
 /* Botão que se passa por link na gaveta (o "Sair", dentro de um <form>).
    Era style= inline; a CSP roda sem 'unsafe-inline' em style-src. */
-.v4-drawer__link--button {
+.fc-drawer__link--button {
   background: none;
   border: none;
   padding: 0;
@@ -312,7 +312,7 @@ body > main {
   width: 100%;
   text-align: left;
 }
-.v4-drawer__link[aria-current="page"] {
-  color: var(--v4-red);
+.fc-drawer__link[aria-current="page"] {
+  color: var(--fc-red);
   font-weight: 600;
 }

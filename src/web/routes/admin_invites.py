@@ -27,7 +27,7 @@ def mensagem_onboarding(full_name: str | None, panel_url: str) -> str:
 
     Monta-se aqui, como `str`, e não num `{% set %}` em bloco no template: sob
     autoescape o bloco vira `Markup`, que o Jinja não re-escapa ao cair no
-    atributo `data-v4-copy-text` — a primeira `"` do texto fechava o atributo
+    atributo `data-fc-copy-text` — a primeira `"` do texto fechava o atributo
     e a mensagem copiada saía cortada em `(botão `. Como `str`, o autoescape
     a escapa uma vez, no ponto em que ela é emitida.
     """

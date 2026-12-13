@@ -1,4 +1,4 @@
-"""Gera src/web/static/v4-tailwind.css a partir das templates.
+"""Gera src/web/static/fc-tailwind.css a partir das templates.
 
 Roda o CLI oficial do Tailwind via npx. Node existe so na maquina do dev e
 no runner do CI — o runtime e o buildpack nao veem node, e nada disso entra
@@ -24,7 +24,7 @@ from pathlib import Path
 TAILWIND_VERSION = "3.4.17"
 
 ROOT = Path(__file__).resolve().parents[1]
-OUTPUT = ROOT / "src" / "web" / "static" / "v4-tailwind.css"
+OUTPUT = ROOT / "src" / "web" / "static" / "fc-tailwind.css"
 
 
 def main() -> int:

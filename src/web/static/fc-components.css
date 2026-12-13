@@ -1,0 +1,776 @@
+/* Fluxo Certo Ads component classes */
+
+.fc-btn {
+  display: inline-block;
+  padding: 10px 20px;
+  font-family: var(--fc-font-primary);
+  font-size: var(--fc-body-size);
+  font-weight: 600;
+  line-height: 1.4;
+  border: none;
+  border-radius: var(--fc-radius-md);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.fc-btn--primary {
+  background: var(--fc-red);
+  color: var(--fc-white);
+}
+
+.fc-btn--primary:hover {
+  background: var(--fc-red-medium);
+  color: var(--fc-white);
+  text-decoration: none;
+}
+
+.fc-btn--secondary {
+  background: transparent;
+  color: var(--fc-gray-900);
+  border: 1px solid var(--fc-gray-200);
+}
+
+.fc-btn--secondary:hover {
+  background: var(--fc-gray-50);
+  border-color: var(--fc-gray-300);
+}
+
+.fc-btn--danger {
+  background: var(--fc-white);
+  color: var(--fc-red);
+  border: 1px solid var(--fc-red);
+}
+
+.fc-btn--danger:hover {
+  background: var(--fc-red);
+  color: var(--fc-white);
+}
+
+.fc-btn--small {
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+.fc-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.fc-card {
+  background: var(--fc-white);
+  border: 1px solid var(--fc-gray-100);
+  border-radius: var(--fc-radius-lg);
+  padding: var(--fc-space-6);
+  box-shadow: var(--fc-shadow-card);
+  margin-bottom: var(--fc-space-4);
+}
+
+.fc-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--fc-space-4);
+}
+
+.fc-card__title {
+  margin: 0;
+  font-size: var(--fc-h3-size);
+}
+
+.fc-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  border-radius: var(--fc-radius-sm);
+  letter-spacing: 0.05em;
+}
+
+.fc-badge--success { background: rgba(82, 204, 90, 0.15); color: var(--fc-green-text); }
+.fc-badge--warning { background: rgba(255, 192, 42, 0.15); color: var(--fc-gold-text); }
+.fc-badge--error { background: rgba(229, 9, 20, 0.1); color: var(--fc-red-medium); }
+.fc-badge--neutral { background: var(--fc-gray-100); color: var(--fc-gray-700); }
+
+.fc-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: var(--fc-space-4);
+}
+
+.fc-table th, .fc-table td {
+  text-align: left;
+  padding: var(--fc-space-3) var(--fc-space-4);
+  border-bottom: 1px solid var(--fc-gray-100);
+}
+
+.fc-table th {
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--fc-gray-700);
+  background: var(--fc-gray-50);
+}
+
+.fc-table tbody tr:hover {
+  background: var(--fc-gray-50);
+}
+
+/* Wrapper responsivo para tabelas fora das matrizes (que têm overflow próprio).
+   O consumidor DEVE emitir tabindex="0" + role="region" + aria-label: scroller
+   sem foco nao rola por teclado no Firefox nem no Safari, e as colunas
+   cortadas ficam inalcancaveis (WCAG 2.1.1). Guard:
+   test_contentor_de_scroll_e_alcancavel_por_teclado. */
+.fc-table-wrap { overflow-x: auto; }
+.fc-table-wrap th,
+.fc-table-wrap .col-mono { white-space: nowrap; }
+
+/* Modificador para a tabela que tambem tem thead sticky (/admin/audit).
+   `position: sticky` resolve contra o scrollport mais proximo, entao com o
+   wrapper ligado o cabecalho para de grudar na PAGINA — e o wrapper nao rola
+   na vertical (altura auto), logo ele nao gruda em lugar nenhum. A saida e
+   ligar o scroller so onde ele e necessario: a tabela mede ~1080px e a
+   secao a cabe inteira a partir de ~1140px de viewport. Acima disso o
+   overflow volta a visible e o mecanismo do F97 (offset medido em runtime)
+   segue intacto; abaixo, o sticky degrada em silencio — que e melhor do que a
+   pagina inteira rolando na horizontal (medido: +751px em 375, +102px em
+   1024). O literal aqui e um LIMIAR, nao um offset: errar por alguns px so
+   liga ou desliga o scroller um pouco antes, sem quebrar nada. */
+@media (min-width: 1200px) {
+  .fc-table-wrap--wide { overflow-x: visible; }
+}
+
+.fc-input, .fc-select {
+  width: 100%;
+  padding: 10px 14px;
+  font-family: var(--fc-font-body);
+  font-size: var(--fc-body-size);
+  color: var(--fc-gray-900);
+  background: var(--fc-white);
+  border: 1px solid var(--fc-gray-200);
+  border-radius: var(--fc-radius-md);
+}
+
+.fc-input:focus, .fc-select:focus {
+  outline: none;
+  border-color: var(--fc-red);
+  box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.1);
+}
+
+.fc-form__group {
+  margin-bottom: var(--fc-space-4);
+}
+
+.fc-form__label {
+  display: block;
+  margin-bottom: var(--fc-space-1);
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--fc-gray-700);
+}
+
+.fc-alert {
+  padding: var(--fc-space-3) var(--fc-space-4);
+  border-radius: var(--fc-radius-md);
+  margin-bottom: var(--fc-space-4);
+  border-left: 4px solid;
+  font-size: 13px;
+}
+
+.fc-alert--info { background: rgba(82, 204, 90, 0.05); border-left-color: var(--fc-green); }
+.fc-alert--warning { background: rgba(255, 192, 42, 0.08); border-left-color: var(--fc-gold); }
+.fc-alert--error { background: rgba(229, 9, 20, 0.05); border-left-color: var(--fc-red); }
+
+.fc-stat {
+  background: var(--fc-white);
+  border: 1px solid var(--fc-gray-100);
+  border-radius: var(--fc-radius-lg);
+  padding: var(--fc-space-4);
+}
+
+.fc-stat__label {
+  font-size: 12px;
+  color: var(--fc-gray-700);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: var(--fc-space-2);
+}
+
+.fc-stat__value {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--fc-gray-900);
+}
+
+.fc-stat__sublabel {
+  font-size: 12px;
+  color: var(--fc-gray-500);
+  margin-top: 4px;
+}
+
+/* Button — ghost + icon-only + loading */
+.fc-btn--ghost {
+  background: transparent;
+  color: var(--fc-gray-700);
+  border: 0;
+}
+.fc-btn--ghost:hover {
+  background: var(--fc-gray-50);
+  color: var(--fc-gray-900);
+}
+
+.fc-btn--icon {
+  padding: 8px;
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fc-btn[data-loading="true"] {
+  position: relative;
+  color: transparent !important;
+  pointer-events: none;
+}
+.fc-btn[data-loading="true"]::after {
+  content: '';
+  position: absolute;
+  inset: 50% 0 0 50%;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  color: var(--fc-white);
+  animation: fc-btn-spin 0.6s linear infinite;
+}
+.fc-btn--secondary[data-loading="true"]::after,
+.fc-btn--ghost[data-loading="true"]::after {
+  color: var(--fc-gray-700);
+}
+@keyframes fc-btn-spin { to { transform: rotate(360deg); } }
+
+.fc-card--highlighted {
+  border-left: 3px solid var(--fc-red);
+}
+
+.fc-badge--counter {
+  background: var(--fc-gold);
+  color: var(--fc-gray-900);
+  border-radius: 999px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.fc-badge--icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.fc-badge--icon svg {
+  width: 12px;
+  height: 12px;
+}
+
+.fc-alert--success {
+  background: var(--fc-green-soft);
+  border-left-color: var(--fc-green);
+  color: var(--fc-green-text);
+}
+
+.fc-alert__title {
+  font-weight: 600;
+  margin-bottom: var(--fc-space-1);
+}
+.fc-alert__body { line-height: 1.5; }
+
+.fc-input--search {
+  padding-left: 36px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: 10px center;
+  background-size: 18px;
+}
+
+.fc-textarea {
+  width: 100%;
+  padding: 10px 14px;
+  font-family: var(--fc-font-body);
+  font-size: var(--fc-body-size);
+  color: var(--fc-gray-900);
+  background: var(--fc-white);
+  border: 1px solid var(--fc-gray-200);
+  border-radius: var(--fc-radius-md);
+  resize: vertical;
+  min-height: 80px;
+}
+.fc-textarea:focus {
+  outline: none;
+  border-color: var(--fc-red);
+  box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.1);
+}
+
+.fc-check, .fc-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+}
+.fc-check input, .fc-radio input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--fc-red);
+  margin: 0;
+}
+
+.fc-form__help {
+  margin-top: var(--fc-space-1);
+  font-size: 12px;
+  color: var(--fc-gray-500);
+}
+.fc-form__error {
+  margin-top: var(--fc-space-1);
+  font-size: 12px;
+  color: var(--fc-red);
+}
+
+.fc-pagination {
+  display: flex;
+  gap: var(--fc-space-1);
+  align-items: center;
+  padding: var(--fc-space-3) 0;
+  font-size: 13px;
+}
+.fc-pagination__info {
+  margin-right: auto;
+  color: var(--fc-gray-500);
+}
+.fc-pagination__btn {
+  background: transparent;
+  border: 1px solid var(--fc-gray-200);
+  color: var(--fc-gray-900);
+  padding: 6px 10px;
+  border-radius: var(--fc-radius-sm);
+  font-size: 13px;
+  cursor: pointer;
+}
+.fc-pagination__btn:hover { background: var(--fc-gray-50); }
+.fc-pagination__btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.fc-pagination__btn.is-current {
+  background: var(--fc-gray-900);
+  color: var(--fc-white);
+  border-color: var(--fc-gray-900);
+}
+
+.fc-code-block {
+  position: relative;
+  background: var(--fc-gray-900);
+  color: var(--fc-white);
+  border-radius: var(--fc-radius-md);
+  font-family: 'JetBrains Mono', 'Consolas', monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow: hidden;
+}
+.fc-code-block__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--fc-gray-800);
+  padding: var(--fc-space-2) var(--fc-space-3);
+  font-size: 11px;
+  color: var(--fc-gray-300); /* on-dark */
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.fc-code-block__copy {
+  background: transparent;
+  color: var(--fc-gray-300); /* on-dark */
+  border: 1px solid var(--fc-gray-700);
+  padding: 2px 8px;
+  font-size: 11px;
+  border-radius: var(--fc-radius-sm);
+  cursor: pointer;
+}
+.fc-code-block__copy:hover { color: var(--fc-white); border-color: var(--fc-gray-300); }
+.fc-code-block pre {
+  margin: 0;
+  padding: var(--fc-space-3);
+  background: transparent;
+  color: inherit;
+  border: 0;
+  overflow-x: auto;
+}
+/* Inner <code> inherits background+padding from fc-base.css `code, pre` rule
+   which gave each wrapped line a light highlight band on the dark <pre>.
+   Reset so the dark code block reads cleanly. */
+.fc-code-block code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  border-radius: 0;
+  font-family: inherit;
+  font-size: inherit;
+}
+
+.fc-empty {
+  text-align: center;
+  padding: var(--fc-space-12) var(--fc-space-4);
+  color: var(--fc-gray-500);
+}
+.fc-empty__icon {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto var(--fc-space-4);
+  color: var(--fc-gray-200);
+}
+.fc-empty__title {
+  font-size: var(--fc-h4-size);
+  font-weight: 600;
+  color: var(--fc-gray-700);
+  margin: 0 0 var(--fc-space-2);
+}
+.fc-empty__body {
+  font-size: 14px;
+  margin-bottom: var(--fc-space-4);
+}
+
+.fc-toast-region {
+  position: fixed;
+  bottom: var(--fc-space-6);
+  right: var(--fc-space-6);
+  z-index: var(--fc-z-toast);
+  display: flex;
+  flex-direction: column;
+  gap: var(--fc-space-2);
+  pointer-events: none;
+}
+.fc-toast {
+  background: var(--fc-gray-900);
+  color: var(--fc-white);
+  padding: var(--fc-space-3) var(--fc-space-4);
+  border-radius: var(--fc-radius-md);
+  font-size: 13px;
+  box-shadow: var(--fc-shadow-modal);
+  pointer-events: auto;
+  animation: fc-toast-in var(--fc-motion-base) var(--fc-ease-spring) forwards;
+  max-width: 360px;
+}
+.fc-toast--success { background: var(--fc-green-text); }
+.fc-toast--error   { background: var(--fc-red-medium); }
+@keyframes fc-toast-in {
+  from { opacity: 0; transform: translateX(20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.fc-toast.is-leaving { animation: fc-toast-out var(--fc-motion-base) var(--fc-ease-out) forwards; }
+@keyframes fc-toast-out {
+  to { opacity: 0; transform: translateX(20px); }
+}
+
+.fc-confirm-dialog[open] {
+  border: 0;
+  padding: 0;
+  border-radius: var(--fc-radius-lg);
+  box-shadow: var(--fc-shadow-modal);
+  max-width: 440px;
+  width: calc(100vw - var(--fc-space-8));
+}
+.fc-confirm-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.4);
+  animation: fc-fade-in var(--fc-motion-base);
+}
+.fc-confirm-dialog__body {
+  padding: var(--fc-space-6);
+}
+.fc-confirm-dialog__title {
+  font-size: var(--fc-h3-size);
+  font-weight: 600;
+  margin: 0 0 var(--fc-space-2);
+}
+.fc-confirm-dialog__message {
+  color: var(--fc-gray-700);
+  margin: 0 0 var(--fc-space-4);
+  font-size: 14px;
+}
+.fc-confirm-dialog__actions {
+  display: flex;
+  gap: var(--fc-space-2);
+  justify-content: flex-end;
+}
+
+.fc-modal[open] {
+  border: 0;
+  padding: 0;
+  border-radius: var(--fc-radius-lg);
+  box-shadow: var(--fc-shadow-modal);
+  max-width: 600px;
+  width: calc(100vw - var(--fc-space-8));
+  max-height: calc(100vh - var(--fc-space-8));
+}
+.fc-modal::backdrop { background: rgba(0,0,0,0.4); }
+
+.fc-modal__header {
+  padding: var(--fc-space-4) var(--fc-space-6);
+  border-bottom: 1px solid var(--fc-gray-100);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.fc-modal__title { margin: 0; font-size: var(--fc-h3-size); font-weight: 600; }
+.fc-modal__close {
+  background: transparent;
+  border: 0;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--fc-gray-500);
+  padding: 4px 8px;
+}
+.fc-modal__close:hover { color: var(--fc-gray-900); }
+.fc-modal__body { padding: var(--fc-space-6); }
+
+@media (max-width: 639px) {
+  .fc-modal[open] {
+    max-width: 100vw;
+    max-height: 100vh;
+    width: 100vw;
+    height: 100vh;
+    border-radius: 0;
+  }
+}
+
+/* flex-wrap + min-width: o ultimo item carrega email de gestor ou label de
+   sessao — palavra unica de ~33 chars que, como item flex, nao encolhe abaixo
+   do min-content. Media a 320px: estourava a pagina em 38px em
+   /admin/access/<id>. Corrigido aqui, e nao na template, porque o breadcrumb
+   serve tambem /sessions/<id> e /audit/<id>. */
+.fc-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--fc-space-2);
+  align-items: center;
+  font-size: 13px;
+  margin-bottom: var(--fc-space-3);
+  min-width: 0;
+}
+.fc-breadcrumb a {
+  color: var(--fc-gray-500);
+  text-decoration: none;
+}
+.fc-breadcrumb a:hover { color: var(--fc-gray-700); }
+.fc-breadcrumb__separator { color: var(--fc-gray-200); }
+.fc-breadcrumb__current {
+  color: var(--fc-gray-900);
+  font-weight: 500;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.fc-dropdown {
+  position: relative;
+  display: inline-block;
+}
+.fc-dropdown__trigger {
+  background: transparent;
+  border: 0;
+  padding: 4px 8px;
+  cursor: pointer;
+  font-size: 16px;
+  color: var(--fc-gray-700);
+  border-radius: var(--fc-radius-sm);
+}
+.fc-dropdown__trigger:hover { background: var(--fc-gray-50); color: var(--fc-gray-900); }
+.fc-dropdown__menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 4px);
+  background: var(--fc-white);
+  border: 1px solid var(--fc-gray-100);
+  border-radius: var(--fc-radius-md);
+  box-shadow: var(--fc-shadow-card);
+  min-width: 180px;
+  padding: 4px;
+  z-index: var(--fc-z-dropdown);
+  display: none;
+}
+.fc-dropdown.is-open .fc-dropdown__menu { display: block; animation: fc-fade-in var(--fc-motion-fast); }
+
+/* Menu destacado: usado quando o gatilho esta dentro de um contentor de scroll
+   (`.fc-table-wrap`). `overflow-x:auto` obriga `overflow-y` a virar auto, entao
+   o menu absoluto era clipado pelo wrapper — medido em /admin/managers a
+   375px: o menu caia em left=711 dentro de um scroller que termina em 320, ou
+   seja, invisivel. Em fixed o bloco de contencao passa a ser o viewport; as
+   coordenadas sao escritas por CSSOM em fc-panel.js (a CSP bloqueia `style=`
+   em atributo, nao escrita via CSSOM). */
+.fc-dropdown__menu.is-detached {
+  position: fixed;
+  right: auto;
+  top: auto;
+}
+.fc-dropdown__item {
+  display: block;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  padding: 8px 10px;
+  font-size: 13px;
+  color: var(--fc-gray-900);
+  cursor: pointer;
+  border-radius: var(--fc-radius-sm);
+}
+.fc-dropdown__item:hover { background: var(--fc-gray-50); }
+.fc-dropdown__item--danger { color: var(--fc-red); }
+.fc-dropdown__item--disabled { color: var(--fc-gray-500); cursor: default; }
+.fc-dropdown__item--disabled:hover { background: transparent; }
+.fc-dropdown__divider {
+  height: 1px;
+  background: var(--fc-gray-100);
+  margin: 4px 0;
+}
+
+.fc-tooltip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  cursor: help;
+}
+.fc-tooltip__bubble {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--fc-gray-900);
+  color: var(--fc-white);
+  padding: 6px 10px;
+  border-radius: var(--fc-radius-sm);
+  font-size: 12px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--fc-motion-fast) var(--fc-ease-out);
+  z-index: var(--fc-z-dropdown);
+}
+.fc-tooltip:hover .fc-tooltip__bubble,
+.fc-tooltip:focus-within .fc-tooltip__bubble { opacity: 1; }
+
+.fc-table tbody tr.is-expandable { cursor: pointer; }
+.fc-table tbody tr.is-expandable td:first-child::before {
+  content: '▸';
+  display: inline-block;
+  margin-right: 8px;
+  transition: transform var(--fc-motion-fast) var(--fc-ease-out);
+  color: var(--fc-gray-500);
+}
+.fc-table tbody tr.is-expandable.is-open td:first-child::before {
+  transform: rotate(90deg);
+}
+.fc-table tbody tr.fc-table__detail {
+  background: var(--fc-gray-50);
+  display: none;
+}
+.fc-table tbody tr.fc-table__detail.is-open { display: table-row; }
+.fc-table tbody tr.fc-table__detail td {
+  padding: var(--fc-space-4);
+  border-bottom: 2px solid var(--fc-gray-100);
+}
+
+/* Sticky table header — opt-in via wrapper class.
+   F97: o offset e VARIAVEL porque a mesma regra serve paginas com pilhas de
+   chrome diferentes. O default 0 vale so pra pagina sem nada sticky acima; quem
+   tem chrome declara sua pilha com um modificador. Era `top: 0` fixo, e o unico
+   consumidor (/admin/audit) tem 208px de barras opacas em z-index 10 — o
+   cabecalho grudava embaixo delas e sumia. */
+.fc-table--sticky-head thead th {
+  position: sticky;
+  top: var(--fc-sticky-head-offset, 0px);
+  background: var(--fc-gray-50);
+  z-index: 1;
+}
+
+/* Tabela sob header + subnav admin + barra de filtros (hoje: /admin/audit).
+   --fc-filter-bar-h e MEDIDO em runtime pelo [data-sticky-measure] (a barra
+   embrulha conforme a largura); no celular ela vira estatica e o script publica
+   0, entao o cabecalho gruda direto sob a subnav. */
+.fc-table--sticky-head-under-filters {
+  --fc-sticky-head-offset: calc(var(--fc-tab-bar-offset) + var(--fc-filter-bar-h));
+}
+
+/* Compact (Operational mode) variant */
+.fc-table--compact th,
+.fc-table--compact td {
+  padding: var(--fc-cell-pad-compact);
+  font-size: 12px;
+}
+.fc-table--compact th {
+  font-size: 10px;
+}
+.fc-table--compact tr {
+  height: var(--fc-row-height-compact);
+}
+
+/* Mono variant for IDs/operations columns */
+.fc-table .col-mono {
+  font-family: 'JetBrains Mono', 'Consolas', monospace;
+  font-size: 12px;
+  color: var(--fc-gray-700);
+}
+
+/* ── Previously-phantom classes (T17) ──────────────────────────────────────── */
+
+/* Compact search input (access.html / access_meta.html filter bars) */
+.fc-input--small {
+  padding: var(--fc-space-1) var(--fc-space-2);  /* 4px 8px */
+  font-size: var(--fc-small-size);               /* 12px */
+}
+
+/* O shorthand `padding` acima vem DEPOIS de .fc-input--search e com a mesma
+   especificidade, entao zerava o padding-left:36px que abre espaco pro icone
+   de lupa — o icone ficava por cima do placeholder nas matrizes de acesso.
+   Especificidade 0,2,0 resolve sem mexer no padding vertical compacto. */
+.fc-input--search.fc-input--small {
+  padding-left: 32px;
+}
+
+/* Button internal spans — icon slot and label slot */
+.fc-btn__icon {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.fc-btn__label {
+  display: inline;
+}
+
+/* Sparkline SVG block wrapper.
+   O Preflight do Tailwind da `max-width:100%; height:auto` a img e video, e
+   NAO a svg — o /admin renderiza sparkline(width=600) e media 669px de
+   scrollWidth num viewport de 375. Com o viewBox no lugar, reescalar e so
+   deixar o max-width agir (medido: 600px -> 222px em 375). */
+.fc-sparkline {
+  display: block;
+  overflow: visible;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Modal footer row (used by admin revoke-confirmation modal) */
+.fc-modal__footer {
+  padding: var(--fc-space-3) var(--fc-space-6);
+  border-top: 1px solid var(--fc-gray-100);
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--fc-space-2);
+}

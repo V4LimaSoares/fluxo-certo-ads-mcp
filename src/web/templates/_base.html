@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#e50914">
   {# O htmx injeta um <style> pro .htmx-indicator em runtime, o que exigiria
      'unsafe-inline' em style-src. Desligamos: as mesmas regras já existem em
-     v4-motion.css, servido de /static. #}
+     fc-motion.css, servido de /static. #}
   <meta name="htmx-config" content='{"includeIndicatorStyles": false}'>
   <title>{% block title %}{{ nome_produto }}{% endblock %}</title>
   <link rel="preconnect" href="https://fonts.bunny.net">
@@ -19,24 +19,24 @@
   <link rel="stylesheet" href="https://fonts.bunny.net/css?family=montserrat:400,500,600,700,800|jetbrains-mono:400,700&display=swap">
   {# ?v= muda a cada revisao do Cloud Run — e o que torna seguro o
      Cache-Control imutavel servido por CachedStaticFiles. #}
-  <link rel="stylesheet" href="/static/v4-tokens.css?v={{ asset_version }}">
-  <link rel="stylesheet" href="/static/v4-base.css?v={{ asset_version }}">
-  <link rel="stylesheet" href="/static/v4-components.css?v={{ asset_version }}">
-  <link rel="stylesheet" href="/static/v4-motion.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/fc-tokens.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/fc-base.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/fc-components.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/fc-motion.css?v={{ asset_version }}">
   {# POR ULTIMO, e nao por acaso: o Preflight do Tailwind precisa vencer o
-     v4-base.css, exatamente como fazia o bloco que o Play CDN injetava no
+     fc-base.css, exatamente como fazia o bloco que o Play CDN injetava no
      fim do <head>. Hoje h1 sem classe utilitaria e 14px/400 (Preflight),
-     nao os 36px/800 declarados no v4-base.css. Mover este link pra cima
+     nao os 36px/800 declarados no fc-base.css. Mover este link pra cima
      inverte a cascata e estoura todo heading do painel.
      Gerado por scripts/build_tailwind.py — nao editar a mao. #}
-  <link rel="stylesheet" href="/static/v4-tailwind.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="/static/fc-tailwind.css?v={{ asset_version }}">
   <link rel="icon" type="image/svg+xml" href="/static/logo/marca.svg?v={{ asset_version }}">
   <script src="/static/htmx-2.0.3.min.js?v={{ asset_version }}" defer></script>
   {# Todo o comportamento do painel. Externo, e nao inline, pra que a CSP possa
      rodar sem script-src 'unsafe-inline'. defer garante DOM pronto e mantem a
      ordem: htmx primeiro. #}
-  <script src="/static/v4-panel.js?v={{ asset_version }}" defer></script>
-  {# CSS especifico de pagina (ex.: /help). Fica DEPOIS do v4-tailwind.css. #}
+  <script src="/static/fc-panel.js?v={{ asset_version }}" defer></script>
+  {# CSS especifico de pagina (ex.: /help). Fica DEPOIS do fc-tailwind.css. #}
   {% block head_extra %}{% endblock %}
 </head>
 <body>
@@ -58,25 +58,25 @@
     aria-current="page"
   {%- endif -%}
 {%- endmacro -%}
-  <a class="v4-skip-link" href="#conteudo">Pular para o conteúdo</a>
-  <header class="v4-header">
+  <a class="fc-skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="fc-header">
     {% if current_user %}
-    <button class="v4-header__hamburger" type="button" aria-label="Abrir menu" aria-controls="mobile-drawer" aria-expanded="false" data-v4-action="drawer-toggle">
+    <button class="fc-header__hamburger" type="button" aria-label="Abrir menu" aria-controls="mobile-drawer" aria-expanded="false" data-fc-action="drawer-toggle">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
     </button>
     {% endif %}
-    <a class="v4-header__brand" href="/">
-      <img src="/static/logo/marca.svg?v={{ asset_version }}" class="v4-header__logo" alt="{{ nome_produto }}">
-      <span class="v4-header__title">Ads MCP</span>
+    <a class="fc-header__brand" href="/">
+      <img src="/static/logo/marca.svg?v={{ asset_version }}" class="fc-header__logo" alt="{{ nome_produto }}">
+      <span class="fc-header__title">Ads MCP</span>
     </a>
 
     {% if current_user %}
-    <nav class="v4-header__nav">
+    <nav class="fc-header__nav">
       {% for item in nav_items %}
       <a href="{{ item.href }}" {{ current_attr(item) }}>{{ item.label }}</a>
       {% endfor %}
     </nav>
-    <div class="v4-header__user">
+    <div class="fc-header__user">
       <span>{{ current_user.email }}</span>
       <form method="POST" action="/logout" class="inline">{{ button("Sair", variant="ghost", type="submit") }}</form>
     </div>
@@ -87,28 +87,28 @@
   {% endif %}
 
 {% if current_user %}
-<div id="mobile-drawer" class="v4-drawer" role="dialog" aria-hidden="true" aria-label="Menu">
-  <div class="v4-drawer__backdrop" data-v4-action="drawer-toggle"></div>
-  <nav class="v4-drawer__panel" aria-label="Mobile">
-      <div class="v4-drawer__section">
+<div id="mobile-drawer" class="fc-drawer" role="dialog" aria-hidden="true" aria-label="Menu">
+  <div class="fc-drawer__backdrop" data-fc-action="drawer-toggle"></div>
+  <nav class="fc-drawer__panel" aria-label="Mobile">
+      <div class="fc-drawer__section">
         {% for item in nav_items %}
-        <a href="{{ item.href }}" class="v4-drawer__link" {{ current_attr(item) }}>{{ item.label }}</a>
+        <a href="{{ item.href }}" class="fc-drawer__link" {{ current_attr(item) }}>{{ item.label }}</a>
         {% endfor %}
       </div>
       {% if current_user.is_admin %}
-      <div class="v4-drawer__section">
-        <div class="v4-drawer__heading">Admin</div>
-        <a href="/admin" class="v4-drawer__link">Visão geral</a>
-        <a href="/admin/managers" class="v4-drawer__link">Gestores</a>
-        <a href="/admin/invites" class="v4-drawer__link">Convites</a>
-        <a href="/admin/accounts" class="v4-drawer__link">Contas</a>
-        <a href="/admin/access" class="v4-drawer__link">Acessos</a>
-        <a href="/admin/audit" class="v4-drawer__link">Auditoria global</a>
+      <div class="fc-drawer__section">
+        <div class="fc-drawer__heading">Admin</div>
+        <a href="/admin" class="fc-drawer__link">Visão geral</a>
+        <a href="/admin/managers" class="fc-drawer__link">Gestores</a>
+        <a href="/admin/invites" class="fc-drawer__link">Convites</a>
+        <a href="/admin/accounts" class="fc-drawer__link">Contas</a>
+        <a href="/admin/access" class="fc-drawer__link">Acessos</a>
+        <a href="/admin/audit" class="fc-drawer__link">Auditoria global</a>
       </div>
       {% endif %}
-      <div class="v4-drawer__section">
-        <div class="v4-drawer__heading">{{ current_user.email }}</div>
-        <form method="POST" action="/logout"><button type="submit" class="v4-drawer__link v4-drawer__link--button">Sair</button></form>
+      <div class="fc-drawer__section">
+        <div class="fc-drawer__heading">{{ current_user.email }}</div>
+        <form method="POST" action="/logout"><button type="submit" class="fc-drawer__link fc-drawer__link--button">Sair</button></form>
       </div>
   </nav>
 </div>
@@ -118,21 +118,21 @@
     {% block content %}{% endblock %}
   </main>
 
-  <footer class="v4-footer">
+  <footer class="fc-footer">
     {{ nome_produto }}
   </footer>
-<dialog class="v4-confirm-dialog" id="v4-confirm-dialog" aria-labelledby="v4-confirm-title">
-  <form method="dialog" class="v4-confirm-dialog__body">
-    <h3 class="v4-confirm-dialog__title" id="v4-confirm-title"></h3>
-    <p class="v4-confirm-dialog__message" id="v4-confirm-message"></p>
-    <div class="v4-confirm-dialog__actions">
-      <button type="button" class="v4-btn v4-btn--secondary v4-btn--small" data-confirm-cancel>Cancelar</button>
-      <button type="button" class="v4-btn v4-btn--danger v4-btn--small" data-confirm-ok>Confirmar</button>
+<dialog class="fc-confirm-dialog" id="fc-confirm-dialog" aria-labelledby="fc-confirm-title">
+  <form method="dialog" class="fc-confirm-dialog__body">
+    <h3 class="fc-confirm-dialog__title" id="fc-confirm-title"></h3>
+    <p class="fc-confirm-dialog__message" id="fc-confirm-message"></p>
+    <div class="fc-confirm-dialog__actions">
+      <button type="button" class="fc-btn fc-btn--secondary fc-btn--small" data-confirm-cancel>Cancelar</button>
+      <button type="button" class="fc-btn fc-btn--danger fc-btn--small" data-confirm-ok>Confirmar</button>
     </div>
   </form>
 </dialog>
 {# aria-atomic omitido de proposito: com atomic=true o leitor de tela
    re-anuncia a fila inteira a cada toast novo. #}
-<div class="v4-toast-region" id="v4-toast-region" aria-live="polite"></div>
+<div class="fc-toast-region" id="fc-toast-region" aria-live="polite"></div>
 </body>
 </html>

@@ -11,7 +11,7 @@
 <section class="max-w-7xl mx-auto py-6 px-4">
   <header class="mb-6">
     <h1 class="text-3xl font-extrabold tracking-tight">Matriz de acessos</h1>
-    <p class="text-sm text-v4-gray-700">Marque a célula pra dar acesso de write a um gestor numa conta. Mudanças instantâneas.</p>
+    <p class="text-sm text-fc-gray-700">Marque a célula pra dar acesso de write a um gestor numa conta. Mudanças instantâneas.</p>
   </header>
   {% if flash %}{{ alert(flash.message, flash.kind) }}{% endif %}
   {% include "admin/_access_tabs.html" %}
@@ -20,7 +20,7 @@
     {{ empty_state(
       "Nenhum gestor cadastrado.",
       "Convide um gestor pra começar a atribuir acessos.",
-      action='<a href="/admin/invites" class="v4-btn v4-btn--primary">Convidar gestor</a>'
+      action='<a href="/admin/invites" class="fc-btn fc-btn--primary">Convidar gestor</a>'
     ) }}
   {% elif not accounts %}
     {% if p.e_meta %}
@@ -31,25 +31,25 @@
   {% else %}
 
   {# Search + bulk toolbar #}
-  <div class="bg-v4-gray-50 border border-v4-gray-100 rounded-md p-3 mb-4 flex flex-wrap gap-3 items-center">
-    {{ search_input("search-gestor", placeholder="Buscar gestor...", attrs='id="search-gestor" data-v4-matrix-filter="manager"', aria_label="Buscar gestor", extra_classes="v4-input--small w-[200px]") }}
-    {{ search_input("search-account", placeholder="Buscar conta...", attrs='id="search-account" data-v4-matrix-filter="account"', aria_label="Buscar conta", extra_classes="v4-input--small w-[200px]") }}
+  <div class="bg-fc-gray-50 border border-fc-gray-100 rounded-md p-3 mb-4 flex flex-wrap gap-3 items-center">
+    {{ search_input("search-gestor", placeholder="Buscar gestor...", attrs='id="search-gestor" data-fc-matrix-filter="manager"', aria_label="Buscar gestor", extra_classes="fc-input--small w-[200px]") }}
+    {{ search_input("search-account", placeholder="Buscar conta...", attrs='id="search-account" data-fc-matrix-filter="account"', aria_label="Buscar conta", extra_classes="fc-input--small w-[200px]") }}
 
     <div class="ml-auto flex gap-2">
-      <button type="button" class="v4-btn v4-btn--small v4-btn--secondary"
-              data-v4-action="dialog-open" data-v4-target="bulk-grant-modal">Selecionar todas pra gestor…</button>
-      <button type="button" class="v4-btn v4-btn--small v4-btn--secondary"
-              data-v4-action="dialog-open" data-v4-target="copy-modal">Copiar acessos…</button>
+      <button type="button" class="fc-btn fc-btn--small fc-btn--secondary"
+              data-fc-action="dialog-open" data-fc-target="bulk-grant-modal">Selecionar todas pra gestor…</button>
+      <button type="button" class="fc-btn fc-btn--small fc-btn--secondary"
+              data-fc-action="dialog-open" data-fc-target="copy-modal">Copiar acessos…</button>
     </div>
   </div>
 
-  <div class="overflow-x-auto v4-card p-0" tabindex="0" role="region" aria-label="Matriz de acessos {{ p.rotulo }}">
-    <table class="v4-table v4-table--compact" id="access-matrix">
+  <div class="overflow-x-auto fc-card p-0" tabindex="0" role="region" aria-label="Matriz de acessos {{ p.rotulo }}">
+    <table class="fc-table fc-table--compact" id="access-matrix">
       <thead>
         <tr>
-          <th scope="col" class="sticky left-0 bg-v4-gray-50 z-[2]">Conta / Gestor</th>
+          <th scope="col" class="sticky left-0 bg-fc-gray-50 z-[2]">Conta / Gestor</th>
           {% for m in managers_list %}
-            <th scope="col" class="text-center min-w-[120px]" id="v4-mgr-{{ m.id }}" data-manager-email="{{ m.email|lower }}">
+            <th scope="col" class="text-center min-w-[120px]" id="fc-mgr-{{ m.id }}" data-manager-email="{{ m.email|lower }}">
               <div class="text-xs break-words">{{ m.email.split('@')[0] }}</div>
             </th>
           {% endfor %}
@@ -60,28 +60,28 @@
         {% set conta_id = a[p.coluna_conta] %}
         {% set conta_nome = a[p.campo_nome_conta] %}
         <tr data-account-name="{{ conta_nome|lower }}" data-account-id="{{ conta_id }}">
-          <th scope="row" id="v4-acc-{{ conta_id }}" class="sticky left-0 bg-white whitespace-nowrap">
+          <th scope="row" id="fc-acc-{{ conta_id }}" class="sticky left-0 bg-white whitespace-nowrap">
             <strong>{{ conta_nome }}</strong>
             {% if p.e_meta %}
             {% if a.account_status == 1 %}
-              <span class="text-xs text-v4-green-text">● {{ a.account_status | meta_status_label }}</span>
+              <span class="text-xs text-fc-green-text">● {{ a.account_status | meta_status_label }}</span>
             {% else %}
-              <span class="text-xs text-v4-red-medium">● {{ a.account_status | meta_status_label }}</span>
+              <span class="text-xs text-fc-red-medium">● {{ a.account_status | meta_status_label }}</span>
             {% endif %}
-            <div class="text-xs text-v4-gray-500">{{ a.business_name or "—" }}</div>
+            <div class="text-xs text-fc-gray-500">{{ a.business_name or "—" }}</div>
             {% endif %}
-            <div class="text-xs text-v4-gray-500 font-mono">{{ conta_id }}</div>
+            <div class="text-xs text-fc-gray-500 font-mono">{{ conta_id }}</div>
           </th>
           {% for m in managers_list %}
           <td class="text-center" data-manager-id="{{ m.id }}">
             <input type="checkbox"
-                   aria-labelledby="v4-mgr-{{ m.id }} v4-acc-{{ conta_id }}"
+                   aria-labelledby="fc-mgr-{{ m.id }} fc-acc-{{ conta_id }}"
                    {% if (m.id|string, conta_id) in access_set %}checked{% endif %}
                    hx-post="{{ p.prefixo_url }}/toggle"
                    hx-vals='{"manager_id": "{{ m.id }}", "{{ p.coluna_conta }}": "{{ conta_id }}", "desejado": "{{ 'revoke' if (m.id|string, conta_id) in access_set else 'grant' }}"}'
                    hx-trigger="change"
                    hx-swap="outerHTML"
-                   data-v4-access-toggle>
+                   data-fc-access-toggle>
           </td>
           {% endfor %}
         </tr>
@@ -90,19 +90,19 @@
     </table>
   </div>
 
-  <p class="text-sm text-v4-gray-700 mt-4">
+  <p class="text-sm text-fc-gray-700 mt-4">
     Em mobile, use <a href="{{ p.prefixo_url }}/by-manager" class="underline">visão por gestor</a>.
   </p>
 
   {# Bulk grant modal #}
-  <dialog class="v4-modal" id="bulk-grant-modal" aria-labelledby="bulk-grant{{ p.sufixo_id }}-title">
-    <div class="v4-modal__header">
-      <h3 class="v4-modal__title" id="bulk-grant{{ p.sufixo_id }}-title">Selecionar todas as contas pra gestor</h3>
-      <button type="button" class="v4-modal__close" aria-label="Fechar" data-v4-action="dialog-close" data-v4-target="bulk-grant-modal">×</button>
+  <dialog class="fc-modal" id="bulk-grant-modal" aria-labelledby="bulk-grant{{ p.sufixo_id }}-title">
+    <div class="fc-modal__header">
+      <h3 class="fc-modal__title" id="bulk-grant{{ p.sufixo_id }}-title">Selecionar todas as contas pra gestor</h3>
+      <button type="button" class="fc-modal__close" aria-label="Fechar" data-fc-action="dialog-close" data-fc-target="bulk-grant-modal">×</button>
     </div>
-    <form method="POST" action="{{ p.prefixo_url }}/bulk-grant" class="v4-modal__body grid gap-3">
-      <label class="v4-form__label" for="bulk-grant-mgr{{ p.sufixo_id }}">Gestor</label>
-      <select id="bulk-grant-mgr{{ p.sufixo_id }}" name="manager_id" class="v4-select" required>
+    <form method="POST" action="{{ p.prefixo_url }}/bulk-grant" class="fc-modal__body grid gap-3">
+      <label class="fc-form__label" for="bulk-grant-mgr{{ p.sufixo_id }}">Gestor</label>
+      <select id="bulk-grant-mgr{{ p.sufixo_id }}" name="manager_id" class="fc-select" required>
         <option value="">Selecione...</option>
         {% for m in managers_list %}<option value="{{ m.id }}">{{ m.email }}</option>{% endfor %}
       </select>
@@ -110,35 +110,35 @@
       {% for a in accounts %}
         <input type="hidden" name="{{ p.campo_lista }}" value="{{ a[p.coluna_conta] }}">
       {% endfor %}
-      <div class="text-sm text-v4-gray-700">Vai liberar acesso a todas as {{ accounts|length }} contas.</div>
+      <div class="text-sm text-fc-gray-700">Vai liberar acesso a todas as {{ accounts|length }} contas.</div>
       <div class="flex justify-end gap-2 mt-2">
-        <button type="button" class="v4-btn v4-btn--secondary v4-btn--small" data-v4-action="dialog-close" data-v4-target="bulk-grant-modal">Cancelar</button>
-        <button type="submit" class="v4-btn v4-btn--primary v4-btn--small">Liberar todas</button>
+        <button type="button" class="fc-btn fc-btn--secondary fc-btn--small" data-fc-action="dialog-close" data-fc-target="bulk-grant-modal">Cancelar</button>
+        <button type="submit" class="fc-btn fc-btn--primary fc-btn--small">Liberar todas</button>
       </div>
     </form>
   </dialog>
 
   {# Copy modal #}
-  <dialog class="v4-modal" id="copy-modal" aria-labelledby="copy{{ p.sufixo_id }}-title">
-    <div class="v4-modal__header">
-      <h3 class="v4-modal__title" id="copy{{ p.sufixo_id }}-title">Copiar acessos</h3>
-      <button type="button" class="v4-modal__close" aria-label="Fechar" data-v4-action="dialog-close" data-v4-target="copy-modal">×</button>
+  <dialog class="fc-modal" id="copy-modal" aria-labelledby="copy{{ p.sufixo_id }}-title">
+    <div class="fc-modal__header">
+      <h3 class="fc-modal__title" id="copy{{ p.sufixo_id }}-title">Copiar acessos</h3>
+      <button type="button" class="fc-modal__close" aria-label="Fechar" data-fc-action="dialog-close" data-fc-target="copy-modal">×</button>
     </div>
-    <form method="POST" action="{{ p.prefixo_url }}/bulk-copy" class="v4-modal__body grid gap-3">
-      <label class="v4-form__label" for="copy-from{{ p.sufixo_id }}">De</label>
-      <select id="copy-from{{ p.sufixo_id }}" name="from_manager_id" class="v4-select" required>
+    <form method="POST" action="{{ p.prefixo_url }}/bulk-copy" class="fc-modal__body grid gap-3">
+      <label class="fc-form__label" for="copy-from{{ p.sufixo_id }}">De</label>
+      <select id="copy-from{{ p.sufixo_id }}" name="from_manager_id" class="fc-select" required>
         <option value="">Selecione gestor de origem...</option>
         {% for m in managers_list %}<option value="{{ m.id }}">{{ m.email }}</option>{% endfor %}
       </select>
-      <label class="v4-form__label" for="copy-to{{ p.sufixo_id }}">Para</label>
-      <select id="copy-to{{ p.sufixo_id }}" name="to_manager_id" class="v4-select" required>
+      <label class="fc-form__label" for="copy-to{{ p.sufixo_id }}">Para</label>
+      <select id="copy-to{{ p.sufixo_id }}" name="to_manager_id" class="fc-select" required>
         <option value="">Selecione gestor de destino...</option>
         {% for m in managers_list %}<option value="{{ m.id }}">{{ m.email }}</option>{% endfor %}
       </select>
-      <div class="text-sm text-v4-red-medium">⚠ Substitui todos os acessos do destino pelos do origem.</div>
+      <div class="text-sm text-fc-red-medium">⚠ Substitui todos os acessos do destino pelos do origem.</div>
       <div class="flex justify-end gap-2 mt-2">
-        <button type="button" class="v4-btn v4-btn--secondary v4-btn--small" data-v4-action="dialog-close" data-v4-target="copy-modal">Cancelar</button>
-        <button type="submit" class="v4-btn v4-btn--primary v4-btn--small">Copiar</button>
+        <button type="button" class="fc-btn fc-btn--secondary fc-btn--small" data-fc-action="dialog-close" data-fc-target="copy-modal">Cancelar</button>
+        <button type="submit" class="fc-btn fc-btn--primary fc-btn--small">Copiar</button>
       </div>
     </form>
   </dialog>

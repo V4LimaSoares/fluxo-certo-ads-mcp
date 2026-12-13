@@ -13,26 +13,26 @@
   ]) }}
 
   <header class="mb-6">
-    <h1 class="text-2xl font-bold break-words" id="v4-mgr-{{ manager.id }}">{{ manager.email }}</h1>
-    <p class="text-sm text-v4-gray-700">Marque/desmarque pra liberar/revogar acesso. Mudanças instantâneas.</p>
+    <h1 class="text-2xl font-bold break-words" id="fc-mgr-{{ manager.id }}">{{ manager.email }}</h1>
+    <p class="text-sm text-fc-gray-700">Marque/desmarque pra liberar/revogar acesso. Mudanças instantâneas.</p>
   </header>
 
   <div class="grid gap-2">
     {% for a in accounts %}
     {% set conta_id = a[p.coluna_conta] %}
-    <label class="flex items-center gap-3 p-3 border border-v4-gray-100 rounded-md hover:bg-v4-gray-50 cursor-pointer">
+    <label class="flex items-center gap-3 p-3 border border-fc-gray-100 rounded-md hover:bg-fc-gray-50 cursor-pointer">
       <input type="checkbox"
-             aria-labelledby="v4-mgr-{{ manager.id }} v4-acc-{{ conta_id }}"
+             aria-labelledby="fc-mgr-{{ manager.id }} fc-acc-{{ conta_id }}"
              {% if conta_id in access_set %}checked{% endif %}
              hx-post="{{ p.prefixo_url }}/toggle"
              hx-vals='{"manager_id": "{{ manager.id }}", "{{ p.coluna_conta }}": "{{ conta_id }}", "desejado": "{{ 'revoke' if conta_id in access_set else 'grant' }}"}'
              hx-trigger="change"
              hx-swap="outerHTML"
-             data-v4-access-toggle>
+             data-fc-access-toggle>
       <div class="flex-1">
-        <strong id="v4-acc-{{ conta_id }}">{{ a[p.campo_nome_conta] }}</strong>
-        {% if p.e_meta and a.business_name %}<div class="text-xs text-v4-gray-500">{{ a.business_name }}</div>{% endif %}
-        <div class="text-xs text-v4-gray-500 font-mono">{{ conta_id }}</div>
+        <strong id="fc-acc-{{ conta_id }}">{{ a[p.campo_nome_conta] }}</strong>
+        {% if p.e_meta and a.business_name %}<div class="text-xs text-fc-gray-500">{{ a.business_name }}</div>{% endif %}
+        <div class="text-xs text-fc-gray-500 font-mono">{{ conta_id }}</div>
       </div>
     </label>
     {% endfor %}

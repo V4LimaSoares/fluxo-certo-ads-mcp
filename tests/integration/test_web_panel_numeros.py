@@ -131,4 +131,4 @@ async def test_dia_do_painel_e_o_de_sao_paulo(client: AsyncClient):
 
     # "Chamadas hoje" do dashboard lê a mesma série: só a de depois da meia-noite.
     r = await client.get("/", cookies=_cookie(admin, "adm@v4company.com"))
-    assert re.search(r"Chamadas hoje.*?v4-stat__value\">\s*1\s*<", r.text, re.S | re.I)
+    assert re.search(r"Chamadas hoje.*?fc-stat__value\">\s*1\s*<", r.text, re.S | re.I)

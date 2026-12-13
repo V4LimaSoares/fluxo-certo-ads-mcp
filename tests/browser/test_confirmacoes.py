@@ -157,7 +157,7 @@ def aba(navegador: Browser) -> Iterator[Aba]:
 
 def _confirma_e_espera_recarga(page: Page) -> None:
     page.evaluate("window.__antesDoPost = true")
-    page.locator("#v4-confirm-dialog [data-confirm-ok]").click()
+    page.locator("#fc-confirm-dialog [data-confirm-ok]").click()
     # Funcao, nao expressao: a funcao e avaliada uma vez, no primeiro poll, que o CSP
     # deixa passar; a expressao em string volta ao eval a cada frame e o CSP a barra.
     page.wait_for_function("() => window.__antesDoPost === undefined")
@@ -165,7 +165,7 @@ def _confirma_e_espera_recarga(page: Page) -> None:
 
 def test_desativar_gestor_pelo_menu_envia_e_recarrega(painel: Painel, aba: Aba) -> None:
     aba.page.goto(f"{painel.url}/admin/managers")
-    aba.page.locator(".v4-dropdown__trigger").click()
+    aba.page.locator(".fc-dropdown__trigger").click()
     aba.page.get_by_role("menuitem", name="Desativar").click()
     _confirma_e_espera_recarga(aba.page)
     assert painel.posts == [
@@ -176,10 +176,10 @@ def test_desativar_gestor_pelo_menu_envia_e_recarrega(painel: Painel, aba: Aba) 
 
 def test_cancelar_a_confirmacao_nao_envia(painel: Painel, aba: Aba) -> None:
     aba.page.goto(f"{painel.url}/admin/managers")
-    aba.page.locator(".v4-dropdown__trigger").click()
+    aba.page.locator(".fc-dropdown__trigger").click()
     aba.page.get_by_role("menuitem", name="Desativar").click()
     aba.page.locator("[data-confirm-cancel]").click()
-    assert not aba.page.locator("#v4-confirm-dialog").evaluate("d => d.open")
+    assert not aba.page.locator("#fc-confirm-dialog").evaluate("d => d.open")
     assert painel.posts == []
 
 

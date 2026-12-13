@@ -1,6 +1,6 @@
 """A mensagem de onboarding copiada pelo botão chega inteira ao clipboard.
 
-O botão "Copiar mensagem" de /admin/invites copia `data-v4-copy-text`. A
+O botão "Copiar mensagem" de /admin/invites copia `data-fc-copy-text`. A
 mensagem era montada num `{% set %}` em bloco, que sob autoescape vira
 `Markup` e não é re-escapada no atributo: a `"` de `(botão "Entrar com
 Google V4", marca antiga)` fechava o atributo e o gestor recebia o texto cortado ali
@@ -31,7 +31,7 @@ class _CopyTexts(HTMLParser):
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         for nome, valor in attrs:
-            if nome == "data-v4-copy-text":
+            if nome == "data-fc-copy-text":
                 self.valores.append(valor or "")
 
 
