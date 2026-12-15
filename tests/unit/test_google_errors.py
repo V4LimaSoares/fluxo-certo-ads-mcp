@@ -49,7 +49,12 @@ def test_authorization_error_pt_message():
     fe = to_friendly(_FakeException([_FakeError("authorization_error")]))
     assert fe.code == "AUTHORIZATION_ERROR"
     assert "permissão" in fe.message_pt.lower()
-    assert "MCC" in fe.message_pt
+    # Sem MCC proprio (login-customer-id = a propria conta): citar MCC mandou o
+    # cliente procurar uma conta gerente que nao existe (Muse, 15/12). A causa
+    # medida foi o login Google conectado pelo gestor fora dos usuarios da conta.
+    assert "MCC" not in fe.message_pt
+    assert "login Google" in fe.message_pt
+    assert "Acesso e segurança" in fe.message_pt
 
 
 def test_internal_error_pt_message():

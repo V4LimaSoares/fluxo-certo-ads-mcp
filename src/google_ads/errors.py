@@ -33,8 +33,9 @@ _FRIENDLY_MESSAGES: dict[str, str] = {
         "ter sido revogada — peça pra ele reconectar."
     ),
     "AUTHORIZATION_ERROR": (
-        "Sem permissão pra esta operação. Verifique se o gestor tem acesso ao "
-        "MCC e às contas em questão."
+        "Sem permissão pra esta operação no Google Ads. Confira se o login Google "
+        "que este gestor conectou no painel está entre os usuários desta conta, com "
+        "o nível que a operação exige (Google Ads → Admin → Acesso e segurança)."
     ),
     "QUOTA_ERROR": (
         "Quota diária da API do Google Ads esgotada (15.000 ops). Aguarde o "
