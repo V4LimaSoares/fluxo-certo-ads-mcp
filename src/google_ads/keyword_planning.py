@@ -114,7 +114,6 @@ async def run_keyword_planning[T](
         original_error = None
     except Exception as e:
         status = "error"
-        error_message = str(e)
         log.exception(
             "run_keyword_planning_failed",
             customer_id=customer_id,
@@ -122,6 +121,10 @@ async def run_keyword_planning[T](
         )
         friendly_error = to_friendly(e)
         original_error = e
+        # O audit grava o que o gestor recebeu, como run_report: str() da
+        # GoogleAdsException e a tupla crua de _InactiveRpcError. O traceback
+        # original fica no log.exception acima.
+        error_message = str(friendly_error)
     finally:
         duration_ms = int((time.monotonic() - started) * 1000)
         actual_ops = estimated_ops if status == "success" else 0

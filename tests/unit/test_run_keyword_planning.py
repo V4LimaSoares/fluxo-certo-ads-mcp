@@ -164,6 +164,10 @@ async def test_erro_vira_friendly_e_audit_error(ctx, gov) -> None:
     audit = gov["audit"].await_args.kwargs
     assert audit["status"] == "error"
     assert audit["target_count"] is None
+    # O audit grava o que o gestor recebeu, como run_report: o str() cru da
+    # GoogleAdsException e a tupla de _InactiveRpcError (15/12). O traceback
+    # original segue no log.exception.
+    assert audit["error_message"] == "mensagem amigavel"
     for c in gov["record_actual"].await_args_list:
         assert c.kwargs["actual_ops"] == 0
 
