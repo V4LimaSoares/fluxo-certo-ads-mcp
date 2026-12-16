@@ -338,15 +338,17 @@ CASO_KEYWORD_PLANNING = Caso(
     ),
     actual_ops_sucesso=7,
     actual_ops_erro=0,
-    # error_message e o texto do ORIGINAL (nao do amigavel), e o request-id e
-    # lido no `finally` do closure, entao existe mesmo no erro.
+    # error_message e o texto do AMIGAVEL, o mesmo que o gestor recebe (como
+    # run_report): o str() cru da GoogleAdsException e a tupla de
+    # _InactiveRpcError (15/12). O request-id e lido no `finally` do closure,
+    # entao existe mesmo no erro.
     audit_erro=lambda exc, _r: _base_audit(
         action_type="read",
         operation="generate_keyword_ideas",
         params_summary={"seed_count": 2},
         provider_request_id="req-1" if not isinstance(exc, QuotaExhausted) else None,
         status="error",
-        error_message=str(exc.__cause__ if isinstance(exc, GoogleAdsFriendlyError) else exc),
+        error_message=str(exc),
     ),
     erro_vira_retorno=False,
     evento_cota="keyword_planning_quota_reconcile_failed",
