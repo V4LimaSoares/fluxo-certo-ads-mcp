@@ -424,7 +424,9 @@ def _audit_erro_customer_match(exc: BaseException | None, _r: Any) -> dict[str, 
         }
         provider = "req-2"
         assert exc is not None
-        mensagem = str(exc.__cause__)
+        # O texto do AMIGAVEL (15/12), nao o str() cru do SDK. O aviso de PII que o
+        # gestor recebe depois nao entra: o estado dele ja esta em params_summary.
+        mensagem = "Erro inesperado ao falar com o Google Ads (_FalhaDoSdkError)."
     return _base_audit(
         action_type="mutate",
         operation="upload_customer_match_list",
@@ -549,14 +551,15 @@ CASO_CONVERSIONS = Caso(
     ),
     actual_ops_sucesso=2,
     actual_ops_erro=0,
-    # O audit de erro guarda o texto do ORIGINAL; o envelope, o do amigavel.
+    # O audit de erro guarda o texto do AMIGAVEL, o mesmo do envelope: o str()
+    # cru da GoogleAdsException e a tupla de _InactiveRpcError (15/12).
     audit_erro=lambda exc, _r: _base_audit(
         action_type="mutate",
         operation="import_offline_conversions",
         target_count=2,
         params_summary={"conversion_count": 2},
         status="error",
-        error_message="boom do sdk" if not isinstance(exc, QuotaExhausted) else str(exc),
+        error_message=_r["error_message"] if not isinstance(exc, QuotaExhausted) else str(exc),
     ),
     erro_vira_retorno=True,
     evento_cota="conversion_upload_quota_reconcile_failed",

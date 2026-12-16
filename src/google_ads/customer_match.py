@@ -363,7 +363,6 @@ async def run_offline_user_data_job(
         original_error = None
     except Exception as e:
         status = "error"
-        error_message = str(e)
         log.exception(
             "run_offline_user_data_job_failed",
             customer_id=customer_id,
@@ -375,6 +374,9 @@ async def run_offline_user_data_job(
         )
         friendly_error = to_friendly(e)
         original_error = e
+        # O audit grava o que o gestor recebe: o str() cru da GoogleAdsException
+        # e a tupla de _InactiveRpcError. O traceback fica no log.exception.
+        error_message = str(friendly_error)
     finally:
         duration_ms = int((time.monotonic() - started) * 1000)
         # Reconcile counters SO se a reserva foi persistida — sem reserva nao ha

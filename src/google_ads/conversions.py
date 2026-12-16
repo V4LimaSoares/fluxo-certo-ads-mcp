@@ -166,7 +166,6 @@ async def run_conversion_upload(
         err_text = str(e)
     except Exception as e:
         status = "error"
-        error_message = str(e)
         # log.exception (not log.error) captures the raw traceback before
         # to_friendly() may swallow the original diagnostic. Mirrors
         # mutations.py pattern.
@@ -176,6 +175,9 @@ async def run_conversion_upload(
             customer_id=customer_id,
         )
         err_text = str(to_friendly(e))
+        # O audit grava o que o gestor recebe: o str() cru da GoogleAdsException
+        # e a tupla de _InactiveRpcError. O traceback fica no log.exception.
+        error_message = err_text
     finally:
         duration_ms = int((time.monotonic() - started) * 1000)
         # Reconcile counters SO se a reserva foi persistida — sem reserva nao ha
