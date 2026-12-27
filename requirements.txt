@@ -49,7 +49,7 @@ google-auth==2.63.1
     #   google-auth-oauthlib
     #   google-cloud-core
     #   google-cloud-storage
-google-auth-oauthlib==1.4.1
+google-auth-oauthlib==1.6.0
     # via google-ads
 google-cloud-core==2.8.0
     # via google-cloud-storage
