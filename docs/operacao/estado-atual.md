@@ -16,7 +16,8 @@
 > e prefixo `v4-` → `fc-` no CSS, JS e atributos (#307), com o guard `tests/unit/test_sem_marca_v4.py`.
 > 15/12: a mensagem de permissão do Google Ads aponta o login conectado e não o MCC (#313), e a auditoria
 > do planejador, do upload de conversões e do Customer Match grava o erro traduzido em vez da tupla crua
-> do SDK (#314, #315). 23/12: 5 bumps do Dependabot consolidados (#316).
+> do SDK (#314, #315). 23/12: 5 bumps do Dependabot consolidados (#316). 27/12: mais
+> 6 bumps consolidados (#325, no lugar de #317 a #322).
 >
 > Antes: [`session-2026-12-04-handoff.md`](session-2026-12-04-handoff.md) — 04/12: Meta passa a
 > complementar o MCP oficial; `meta_search_geolocation` em produção (#294).
@@ -51,8 +52,8 @@
 |---|---|
 | Projeto GCP | **`fluxo-certo-ads`** (número `505452482961`), sem organização, owner e faturamento do Gmail |
 | URL | **`https://v4-ads-mcp-505452482961.southamerica-east1.run.app`** — a única cadastrada no OAuth; o endereço alternativo `v4-ads-mcp-nbuw3bjhpq-rj.a.run.app` também responde, mas o login falha por ele |
-| Revisão | `v4-ads-mcp-00019-9tb`, 100% (CI + deploy `51366703249`, commit `2b756a75`, 23/12: #316 — grpcio, grpcio-status, google-api-core, pyyaml, idna, pycparser). Lido no log do deploy; **não medido** aqui: a leitura real e o dry-run de mutação que o #316 pede depois do deploy. A cadeia desde 10/12: `00012-9lr` (#304, bumps do Dependabot), `00013-868` (#305, docs), `00014-2r2` (#306), `00015-bsd` (#307), `00016-fk5` (#313), `00017-qp2` (#314), `00018-9rl` (#315), `00019-9tb` (#316). Prova do #307: assets `fc-*` 200, `v4-tailwind.css` 404, login e ajuda iguais às capturas de antes, clique real no "Copiar"; as páginas logadas não foram clicadas (cobertas pela equivalência byte a byte do CSS) |
-| Saúde | `/health?deep=1` ok (`db: ok`, 85 tools, medido pelo smoke do deploy em 23/12 na `00019-9tb`); `/mcp` sem token → 401 |
+| Revisão | `v4-ads-mcp-00020-tl9`, 100% (CI + deploy `52191554291`, commit `5c8ecaee`, 27/12 21:06 BRT: #325 — google-auth-oauthlib, protobuf, google-api-core, idna, pyyaml e a action `google-github-actions/auth`). Lido no log do deploy. **Não medido** depois do #316 nem do #325: leitura real no Google e dry-run de mutação. A cadeia desde 10/12: `00012-9lr` (#304, bumps do Dependabot), `00013-868` (#305, docs), `00014-2r2` (#306), `00015-bsd` (#307), `00016-fk5` (#313), `00017-qp2` (#314), `00018-9rl` (#315), `00019-9tb` (#316), `00020-tl9` (#325). Prova do #307: assets `fc-*` 200, `v4-tailwind.css` 404, login e ajuda iguais às capturas de antes, clique real no "Copiar"; as páginas logadas não foram clicadas (cobertas pela equivalência byte a byte do CSS) |
+| Saúde | `/health?deep=1` ok (`db: ok`, 85 tools, medido pelo smoke do deploy em 27/12 na `00020-tl9`); `/mcp` sem token → 401 |
 | Repositório | **`V4LimaSoares/fluxo-certo-ads-mcp`** (renomeado de `v4-ads-mcp` em 10/12; ID `1228102735`, no qual o WIF confia, então o deploy não mudou) |
 | Google Ads API | nível **Básico** (15.000 ops/dia) no projeto; medido com `plan_keyword_ideas` real |
 | Login-customer-id | **`7862230676`** (a própria MDO, acesso direto do Gmail) — **provisório**, sem MCC próprio |
@@ -103,7 +104,9 @@ Nenhum. Os quatro de 25/11 fecharam no mesmo dia:
       da sonda 4).
 3. **Domínio próprio** na frente do Cloud Run (F67) — pré-requisito da verificação de marca do OAuth
    com redirect em domínio autorizado; o Básico já saiu sem ele.
-4. Pendências menores da migração: M1/M5/M6 do bootstrap; logo definitivo no lugar da marca "FC" (o cabeçalho do painel ainda diz "Ads MCP" ao lado do logo);
+4. **`oauthlib` 4.0.0 → 4.0.1** (CVE-2026-49272, no servidor do fluxo `device_code`; aqui ela entra só como
+   dependência do `google-auth-oauthlib`).
+5. Pendências menores da migração: M1/M5/M6 do bootstrap; logo definitivo no lugar da marca "FC" (o cabeçalho do painel ainda diz "Ads MCP" ao lado do logo);
    revisar privacidade e termos (rascunho; a verificação de marca usa as páginas da Vercel em
    `www.fluxocerto.dev.br`).
 
